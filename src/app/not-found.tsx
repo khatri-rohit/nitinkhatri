@@ -6,7 +6,7 @@ import { Masthead } from "@/components/layout/Masthead";
 export default function NotFound() {
   return (
     <div className="site">
-      <Masthead page="gallery" />
+      <Masthead page="other" />
       <main className="notfound">
         <span className="kicker">404</span>
         <h1>This sheet never came off the press.</h1>

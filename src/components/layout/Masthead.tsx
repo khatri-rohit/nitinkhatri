@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon, Roll } from "@/components/ui/primitives";
 
-type Page = "home" | "gallery";
+type Page = "home" | "gallery" | "other";
 
 /**
  * On the home page, section links are plain hashes (smooth-scrolled by Lenis in HomeMotion).

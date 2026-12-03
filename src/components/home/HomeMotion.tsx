@@ -17,6 +17,8 @@ const HEADER_OFFSET = 64;
  * A real unmount (navigating away mid-intro) lets the timeout run.
  */
 let introTeardown: number | undefined;
+/** Set when the intro was hidden by the CSS failsafe before scripts ran; it then stays unseen. */
+let introSkipped = false;
 
 /**
  * Every animation on the home page: smooth scroll, intro, hero reveal, scroll reveals,
@@ -75,8 +77,17 @@ export function HomeMotion() {
     };
 
     // --- Intro (first visit per session) ----------------------------------------------------
-    const intro = document.querySelector<HTMLElement>(".intro");
+    // The CSS failsafe hides the overlay 4.5s after first paint. If scripts arrived later than
+    // that (slow network, dev compile), the visitor never saw the intro: skip it without
+    // marking it seen, so the next load plays it. Otherwise the timeline owns the overlay
+    // from here, so the failsafe must not cut its slide-out short.
+    const introEl = document.querySelector<HTMLElement>(".intro");
+    const introMissed =
+      !!introEl && root.classList.contains("intro-play") && getComputedStyle(introEl).visibility === "hidden";
+    if (introMissed) introSkipped = true;
+    const intro = introMissed ? null : introEl;
     if (intro && root.classList.contains("intro-play")) {
+      intro.style.animation = "none";
       lenis.stop();
       const counter = intro.querySelector<HTMLElement>("[data-count]");
       const count = { v: 0 };
@@ -252,7 +263,7 @@ export function HomeMotion() {
       cleanups.reverse().forEach((fn) => fn());
       introTeardown = window.setTimeout(() => {
         root.classList.remove("intro-play");
-        markIntroSeen();
+        if (!introSkipped) markIntroSeen();
       }, 0);
     };
   }, []);

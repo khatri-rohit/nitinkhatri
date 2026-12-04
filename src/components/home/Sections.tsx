@@ -148,11 +148,10 @@ export function ContactSection() {
         <Cross style={{ top: 24, left: 0 }} />
         <Cross style={{ top: 24, right: 0 }} />
         <h2 className="contact__title" data-reveal>
-          Have a role or project in mind?
+          Let’s make the next one.
         </h2>
         <p className="contact__lede" data-reveal>
-          I’m looking for senior graphic, visual, and motion design roles. If this work fits your team or a
-          project you have coming, I would like to hear from you.
+          Brand systems, campaigns, motion and 3D, from the first sketch to the final frame.
         </p>
         <div data-reveal>
           <a className="mail" href={`mailto:${EMAIL}`}>
@@ -161,10 +160,7 @@ export function ContactSection() {
         </div>
         <div className="contact__links" data-reveal>
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-            <Roll>Connect on LinkedIn</Roll>
-          </a>
-          <a href={`mailto:${EMAIL}?subject=Resume%20request`}>
-            <Roll>Request the resume</Roll>
+            <Roll>LinkedIn</Roll>
           </a>
         </div>
       </div>

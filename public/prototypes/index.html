@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare — Nitin Khatri homepage prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f2efe6; --ink: #17262a; --soft: #5b6a6d; --rule: rgba(23,38,42,.18); --ac: #e85a1e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); color: var(--ink); font: 400 15px/1.5 "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .mono { font: 500 11px/1.3 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+  header { padding: 40px 32px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-bottom: 1px solid var(--rule); }
+  h1 { font: 900 44px/.95 "Archivo"; letter-spacing: -.03em; }
+  header p { max-width: 60ch; }
+  header ul { margin: 10px 0 0 18px; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 28px 32px 60px; }
+  .col h2 { font: 800 24px/1.1 "Archivo"; letter-spacing: -.02em; margin: 6px 0 8px; }
+  .col h2 a { text-decoration: none; } .col h2 a:hover { color: var(--ac); }
+  .shot { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid var(--ink); background: #fff; margin-bottom: 16px; }
+  .shot iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .shot a { position: absolute; inset: 0; z-index: 2; }
+  .thesis { font-size: 17px; font-weight: 500; margin-bottom: 14px; }
+  dl { display: grid; gap: 12px; }
+  dt { margin-bottom: 2px; }
+  dd { color: var(--ink); }
+  dd ul { margin-left: 16px; }
+  .open { display: inline-block; margin-top: 16px; padding: 9px 14px; background: var(--ink); color: var(--paper); text-decoration: none; }
+  .open:hover { background: var(--ac); }
+  .col--pick { outline: 2px solid var(--ac); outline-offset: 12px; }
+  @media (max-width: 1000px) { .cols, header { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <span class="mono">Homepage prototypes · round 2 · 2026-12-03 · C dropped</span>
+    <h1>Three ways to make the work do the talking.</h1>
+  </div>
+  <div>
+    <p>Each one is a full homepage built on the same rules, so you're comparing <strong>feel</strong>, not content:</p>
+    <ul>
+      <li>The site never asks. No “looking for roles”, no “available for work”.</li>
+      <li>Work comes first. The first screen shows work, not a portrait.</li>
+      <li>Same IA: Work · About · Email. Every project leads to its own case-study page.</li>
+      <li>All artwork is <em>generated placeholder</em> until real projects arrive.</li>
+    </ul>
+  </div>
+</header>
+
+<main class="cols">
+  <section class="col">
+    <span class="mono">A</span>
+    <h2><a href="a-cinema.html">Cinema</a></h2>
+    <div class="shot"><iframe src="a-cinema.html" title="Prototype A preview" loading="lazy" tabindex="-1"></iframe><a href="a-cinema.html" aria-label="Open prototype A"></a></div>
+    <p class="thesis">He's a motion designer, so open on motion. A full-bleed showreel, then an editorial grid of selected work, on a dark stage.</p>
+    <dl>
+      <div><dt class="mono">Feels like</dt><dd>A production studio. Bold, cinematic, condensed type.</dd></div>
+      <div><dt class="mono">Wins</dt><dd><ul><li>Fastest proof of skill: work is moving within 1 second.</li><li>Shows range in one reel.</li><li>Dark frame makes colour work glow.</li></ul></dd></div>
+      <div><dt class="mono">Risks</dt><dd><ul><li>Needs a really good 30–60 s reel. A weak reel sinks the whole page.</li><li>Leaves the current paper-and-ink identity behind.</li><li>The reel is heavy to load on mobile data.</li></ul></dd></div>
+    </dl>
+    <a class="open" href="a-cinema.html">Open A</a>
+  </section>
+
+  <section class="col">
+    <span class="mono">B</span>
+    <h2><a href="b-index.html">Index</a></h2>
+    <div class="shot"><iframe src="b-index.html" title="Prototype B preview" loading="lazy" tabindex="-1"></iframe><a href="b-index.html" aria-label="Open prototype B"></a></div>
+    <p class="thesis">Confidence through restraint. One statement with the big client names in it, then the work as a typographic index. Hover a row to see the piece; switch to grid view any time.</p>
+    <dl>
+      <div><dt class="mono">Feels like</dt><dd>A senior designer's own site. Swiss, quiet, sure of itself.</dd></div>
+      <div><dt class="mono">Wins</dt><dd><ul><li>Client names are read in the first 3 seconds.</li><li>Scales from 8 to 80 projects with no redesign.</li><li>Filter + list/grid kept in the URL, so views can be shared.</li><li>Fastest to load; easiest to build well.</li></ul></dd></div>
+      <div><dt class="mono">Risks</dt><dd><ul><li>Imagery only shows on hover, so first impressions rest on type.</li><li>On touch devices the hover preview is lost (rows show thumbnails instead).</li><li>Least “wow” of the three.</li></ul></dd></div>
+    </dl>
+    <a class="open" href="b-index.html">Open B</a>
+  </section>
+
+  <section class="col col--pick">
+    <span class="mono" style="color:var(--ac)">D · recommended</span>
+    <h2><a href="d-home.html">A + B, merged</a></h2>
+    <div class="shot"><iframe src="d-home.html" title="Prototype D preview" loading="lazy" tabindex="-1"></iframe><a href="d-home.html" aria-label="Open prototype D"></a></div>
+    <p class="thesis">Opens like A, reads like B. A dark showreel, then the page turns to paper: brands, selected case studies as an index, disciplines that open the archive, about and experience, and a dark contact to close.</p>
+    <dl>
+      <div><dt class="mono">Order of the page</dt><dd><ul><li>Showreel (A)</li><li>Brands &amp; companies (current site, tighter)</li><li>Selected work index with hover preview and list/grid (B)</li><li>Disciplines, each linking into the archive (current site, fixed)</li><li>Archive filmstrip: every piece, moving (new)</li><li>About + experience (B layout)</li><li>Contact, dark bookend (A)</li></ul></dd></div>
+      <div><dt class="mono">Plus the full work page</dt><dd>Every piece by discipline and format, like the current gallery, with a viewer you can step through. <a href="d-work.html">Open the work page →</a></dd></div>
+      <div><dt class="mono">Watch for</dt><dd><ul><li>The page is longer; the reel and selected work have to earn the scroll.</li><li>Formats need real pieces, or they drop off the page.</li></ul></dd></div>
+    </dl>
+    <a class="open" href="d-home.html">Open D</a>
+  </section>
+</main>
+
+<script>
+  // Scale each 1440×900 preview to its column width.
+  const fit = () => document.querySelectorAll(".shot").forEach((s) => { s.querySelector("iframe").style.transform = `scale(${s.clientWidth / 1440})`; });
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

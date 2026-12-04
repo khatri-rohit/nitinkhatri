@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Work — Nitin Khatri prototype</title>
+<meta name="theme-color" content="#f2efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="d.css">
+<style>
+  .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding-block: clamp(56px, 12vh, 140px) clamp(36px, 6vh, 64px); }
+  .hero h1 { font: 900 clamp(64px, 13vw, 210px)/.8 "Archivo"; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; }
+  .hero p { font: 400 clamp(20px, 2vw, 30px)/1.15 "Inter Tight"; letter-spacing: -.02em; max-width: 22ch; margin-top: 18px; }
+  .hero aside { display: grid; gap: 10px; justify-items: end; text-align: right; color: var(--soft); }
+
+  /* filter bar: discipline first, then the formats inside it */
+  .filters { position: sticky; top: 53px; z-index: 20; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-block: 1px solid var(--ink); }
+  .filters__row { display: flex; gap: 4px 20px; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 12px var(--g); white-space: nowrap; }
+  .filters__row + .filters__row { border-top: 1px solid var(--rule); padding-block: 9px; }
+  .filters button, .filters a { color: var(--soft); padding: 2px 0; }
+  .filters button:hover, .filters a:hover { color: var(--ink); }
+  .filters [aria-pressed="true"] { color: var(--ink); }
+  .filters [aria-pressed="true"]::before { content: "●"; color: var(--ac); margin-right: 6px; font-size: 9px; vertical-align: 2px; }
+  .filters sup { font: 500 9px "JetBrains Mono"; margin-left: 3px; }
+  .filters .lbl { color: var(--soft); flex: none; min-width: 84px; }
+  .filters__row--formats a { font-size: 14px; }
+
+  /* category runs */
+  .run { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: clamp(20px, 3vw, 48px); padding-block: clamp(48px, 8vh, 90px); border-bottom: 1px solid var(--rule); }
+  .run__side { align-self: start; position: sticky; top: 150px; display: grid; gap: 10px; }
+  .run__n { color: var(--ac); }
+  .run__side h2 { font: 800 clamp(28px, 2.6vw, 40px)/1 "Archivo"; letter-spacing: -.025em; }
+  .run__side p { color: var(--soft); }
+  .run__meta { display: grid; gap: 4px; margin-top: 6px; color: var(--soft); }
+  .run__grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 24px 16px; align-content: start; }
+  .piece { text-align: left; display: grid; gap: 8px; }
+  .piece__media { position: relative; overflow: hidden; }
+  .piece__media .art { transition: transform .8s var(--e); }
+  .piece:hover .piece__media .art, .piece:focus-visible .piece__media .art { transform: scale(1.04); }
+  .piece__cap { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .piece__cap span { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 6; width: 54px; height: 54px; border-radius: 50%; background: rgba(242,239,230,.92); display: grid; place-items: center; transition: scale .3s var(--e); }
+  .play svg { width: 18px; fill: var(--ink); margin-left: 3px; }
+  .piece:hover .play { scale: 1.12; }
+
+  /* lightbox */
+  dialog { border: 0; padding: 0; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: rgba(12,13,12,.96); color: var(--paper); overscroll-behavior: contain; }
+  dialog::backdrop { background: transparent; }
+  .lb { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: 18px var(--g); gap: 16px; }
+  .lb__top, .lb__bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .lb__stage { position: relative; display: grid; place-items: center; min-height: 0; }
+  .lb__media { position: relative; max-width: 100%; max-height: 100%; height: 100%; }
+  .lb button { border: 1px solid rgba(242,239,230,.3); border-radius: 99px; padding: 10px 16px; }
+  .lb button:hover { border-color: var(--paper); }
+  .lb__cap b { font-weight: 600; font-size: 18px; display: block; }
+  .lb__cap span { color: rgba(242,239,230,.6); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; } .hero aside { justify-items: start; text-align: left; }
+    .run { grid-template-columns: 1fr; } .run__side { position: static; }
+    .run__grid { --cols: 2 !important; }
+    .filters { top: 49px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#runs">Skip to the work</a>
+<header class="hdr hdr--solid">
+  <a class="wm" href="d-home.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="d-work.html" aria-current="page">Work</a>
+    <a href="d-home.html#about" class="hide-s">About</a>
+    <a class="pill" href="d-home.html#contact">Email</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>All work</h1>
+      <p id="lede"></p>
+    </div>
+    <aside class="mono">
+      <span>Looking for the stories behind the work?</span>
+      <a class="cta" href="d-home.html#work" style="font-family:'Inter Tight';letter-spacing:0;text-transform:none;color:var(--ink)">Selected case studies →</a>
+    </aside>
+  </section>
+
+  <div class="filters">
+    <div class="filters__row mono" id="discRow" role="group" aria-label="Filter by discipline"></div>
+    <div class="filters__row filters__row--formats" id="fmtRow" aria-label="Jump to format"></div>
+  </div>
+
+  <div class="wrap" id="runs"></div>
+</main>
+<footer class="foot mono"><span>Nitin Khatri · India</span><span>Alone FX</span><span>© 2026</span></footer>
+
+<dialog id="lb" aria-label="Work viewer">
+  <div class="lb">
+    <div class="lb__top"><span class="mono" id="lbCount"></span><button type="button" id="lbClose" class="mono">Close (Esc)</button></div>
+    <div class="lb__stage"><div class="lb__media" id="lbMedia"></div></div>
+    <div class="lb__bot">
+      <button type="button" id="lbPrev" aria-label="Previous piece">←</button>
+      <div class="lb__cap" style="text-align:center"><b id="lbTitle"></b><span class="mono" id="lbMeta"></span></div>
+      <button type="button" id="lbNext" aria-label="Next piece">→</button>
+    </div>
+  </div>
+</dialog>
+<div class="proto-badge"><a href="d-home.html">← Home</a> D · Work <a href="index.html">Compare</a></div>
+
+<script src="shared.js"></script>
+<script>
+  const { DISC, CATS, pieces, art, esc } = NK;
+  const catBy = (s) => CATS.find((c) => c.slug === s);
+  const discOf = (slug) => DISC.find((d) => d.cats.includes(slug));
+  const count = (d) => d.cats.reduce((a, s) => a + catBy(s).n, 0);
+  const total = CATS.reduce((a, c) => a + c.n, 0);
+  lede.textContent = `${total} pieces across ${CATS.length} formats, 2022 — 2026.`;
+
+  // Columns from the format's aspect ratio: tall → 4, wide → 2, otherwise 3 (as in the current gallery).
+  const cols = (ratio) => { const [w, h] = ratio.split("/").map(parseFloat); const r = w / h; return r < 0.7 ? 4 : r > 1.4 ? 2 : 3; };
+  const PLAY = `<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>`;
+
+  const params = new URLSearchParams(location.search);
+  let d = params.get("d") || (params.get("c") ? discOf(params.get("c"))?.n : null) || "all";
+  let flat = [];
+
+  function render() {
+    const disc = DISC.find((k) => k.n === d);
+    const shown = disc ? disc.cats.map(catBy) : DISC.flatMap((k) => k.cats.map(catBy));
+    discRow.innerHTML = `<span class="lbl">Discipline</span><button type="button" data-d="all">All<sup>${total}</sup></button>` +
+      DISC.map((k) => `<button type="button" data-d="${k.n}">${esc(k.short)}<sup>${count(k)}</sup></button>`).join("");
+    discRow.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d));
+    fmtRow.innerHTML = `<span class="lbl mono">Formats</span>` + shown.map((c) => `<a href="#${c.slug}">${esc(c.name)} <sup class="soft">${c.n}</sup></a>`).join("");
+
+    flat = [];
+    runs.innerHTML = shown.map((c) => {
+      const k = discOf(c.slug);
+      const items = pieces(c).map((p) => { flat.push({ p, c }); return { p, i: flat.length - 1 }; });
+      return `<section class="run" id="${c.slug}" aria-labelledby="h-${c.slug}">
+        <div class="run__side">
+          <span class="mono run__n">${k.n} · ${esc(k.short)}</span>
+          <h2 id="h-${c.slug}">${esc(c.name)}</h2>
+          <div class="run__meta mono"><span>${c.n} pieces</span><span>${c.video ? "Video" : "Still"} · ${c.ratio.replace(/ /g, "")}</span></div>
+        </div>
+        <div class="run__grid" style="--cols:${cols(c.ratio)}">
+          ${items.map(({ p, i }) => `<button type="button" class="piece" data-i="${i}" aria-label="Open ${esc(p.title)} for ${esc(p.client)}">
+              <span class="piece__media" style="aspect-ratio:${c.ratio}">${art(p)}${c.video ? PLAY : ""}</span>
+              <span class="piece__cap"><b style="font-weight:500">${esc(p.client)}</b><span>${p.year}</span></span>
+            </button>`).join("")}
+        </div>
+      </section>`;
+    }).join("");
+
+    const q = new URLSearchParams(); if (d !== "all") q.set("d", d);
+    history.replaceState(null, "", (q.size ? `?${q}` : location.pathname) + location.hash);
+  }
+  discRow.onclick = (e) => { const b = e.target.closest("button"); if (b) { d = b.dataset.d; render(); scrollTo({ top: 0, behavior: "smooth" }); } };
+  render();
+  const c0 = params.get("c"); if (c0) document.getElementById(c0)?.scrollIntoView();
+
+  // Lightbox (native <dialog> gives focus trap + Esc).
+  let at = 0;
+  const openAt = (i) => {
+    at = (i + flat.length) % flat.length;
+    const { p, c } = flat[at];
+    lbMedia.style.aspectRatio = c.ratio; lbMedia.innerHTML = art(p) + (c.video ? PLAY : "");
+    lbTitle.textContent = `${p.client} — ${p.title}`; lbMeta.textContent = `${c.name} · ${p.year}`;
+    lbCount.textContent = `${String(at + 1).padStart(2, "0")} / ${flat.length}`;
+    if (!lb.open) lb.showModal();
+  };
+  runs.addEventListener("click", (e) => { const b = e.target.closest(".piece"); if (b) openAt(+b.dataset.i); });
+  lbPrev.onclick = () => openAt(at - 1); lbNext.onclick = () => openAt(at + 1); lbClose.onclick = () => lb.close();
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") openAt(at - 1); if (e.key === "ArrowRight") openAt(at + 1); });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb__stage")) lb.close(); });
+</script>
+</body>
+</html>

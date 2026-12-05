@@ -38,3 +38,37 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--g) 70px; border-top: 1px solid var(--rule); color: var(--soft); }
 @media (max-width: 860px) { .hdr nav .hide-s { display: none; } }
+
+/* ================= Stacked sheets (the live site's mechanic, shared by every D page) =================
+   Each section is a full screen of paper. On desktop a sheet pins at its bottom while the next slides
+   over it; the covered sheet eases back (scale .955) under a 22% ink shade. Driven by d.js. */
+.sheet { position: relative; min-height: 100svh; background: var(--paper); }
+.sheet + .sheet { box-shadow: 0 -1px 0 var(--rule); }
+.sheet__body { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 84px var(--g) clamp(22px, 4vh, 40px); transform-origin: 50% 0%; }
+.sheet-shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; z-index: 20; }
+.sheet .eyebrow { margin-bottom: 0; }
+.crosses i { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.crosses i::before, .crosses i::after { content: ""; position: absolute; background: var(--ink); opacity: .6; }
+.crosses i::before { left: 6.5px; top: 0; width: 1px; height: 14px; } .crosses i::after { top: 6.5px; left: 0; height: 1px; width: 14px; }
+
+/* ================= Contact sheet: the same closing page on every D page ================= */
+.s-contact .sheet__body { padding-bottom: 0; }
+.contact__top { display: grid; gap: 3vh; margin-top: 4vh; }
+.s-contact h2 { font: 900 min(12.5vw, 19vh)/.8 "Archivo"; font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; }
+.s-contact h2 span { color: var(--ac); }
+.mailrow { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.mail { display: inline-block; font: 500 min(3vw, 5vh)/1 "Inter Tight"; letter-spacing: -.02em; border-bottom: 2px solid var(--ac); padding-bottom: 6px; }
+.mail:hover { color: var(--ac); }
+.copy { border: 1px solid var(--rule); border-radius: 99px; padding: 10px 16px; }
+.copy:hover { border-color: var(--ink); }
+.contact__plate { position: relative; flex: 1; min-height: 160px; margin: 4vh calc(var(--g) * -1) 0; overflow: hidden; border-top: 1px solid var(--ink); }
+.contact__plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.contact__foot { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: 14px var(--g); margin-inline: calc(var(--g) * -1); background: var(--paper); border-top: 1px solid var(--ink); color: var(--soft); }
+.contact__foot a:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .sheet, .sheet__body { min-height: 0; }
+  .sheet__body { padding-top: 76px; padding-bottom: 56px; }
+  .s-contact h2 { font-size: 19vw; } .mail { font-size: 20px; }
+  .contact__plate { min-height: 220px; flex: none; }
+}

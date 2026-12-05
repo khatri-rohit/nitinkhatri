@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme round 2 · three design systems — Nitin Khatri prototypes</title>
+<meta name="theme-color" content="#f4f4f2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Anybody:wdth,wght@100..150,500..900&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+  /* A neutral reading page: it explains the systems, it is not one of them. */
+  :root { --paper: #f4f4f2; --ink: #161616; --grey: #5c5c58; --rule: #d6d6d0; --card: #fff; --g: clamp(20px, 4vw, 56px);
+    --y: #ffd60a; --c: #00a3e0; --c-ink: #00739f; --c-wash: #e3f4fb; --m: #e6007e; --m-ink: #b0005f; }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--g); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 9; }
+  header.top { padding: 28px 0 0; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--grey); }
+  header.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.03em; font-weight: 700; max-width: 18ch; margin: 56px 0 20px; }
+  h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; }
+  h3 { font-size: 17px; font-weight: 650; letter-spacing: -.005em; }
+  p.lede { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; max-width: 62ch; color: #2a2a28; }
+  .small { font-size: 14px; color: var(--grey); }
+  section { padding: 72px 0; border-top: 1px solid var(--rule); }
+  .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .span4 { grid-column: span 4; } .span5 { grid-column: span 5; } .span6 { grid-column: span 6; } .span7 { grid-column: span 7; } .span8 { grid-column: span 8; } .span12 { grid-column: 1 / -1; }
+  ul.plain { list-style: none; padding: 0; } ul.plain li { padding: 10px 0; border-top: 1px solid var(--rule); }
+  ul.plain li:last-child { border-bottom: 1px solid var(--rule); }
+  ol.num { padding-left: 1.3em; } ol.num li { margin: 8px 0; }
+
+  /* Recommendation */
+  .rec { background: var(--card); border: 1px solid var(--rule); border-left: 6px solid var(--m); padding: clamp(20px, 3vw, 40px); border-radius: 4px; }
+  .rec h2 { margin-bottom: 12px; }
+  .rec ol { margin-top: 16px; max-width: 72ch; }
+
+  /* Fixed vs. varies */
+  .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .kv > div { background: var(--card); border: 1px solid var(--rule); padding: 24px; border-radius: 4px; }
+  .kv h3 { margin-bottom: 10px; }
+  .kv ul { padding-left: 1.1em; } .kv li { margin: 6px 0; }
+
+  /* Side-by-side rules table */
+  .tbl { overflow-x: auto; margin-top: 28px; border: 1px solid var(--rule); border-radius: 4px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--rule); }
+  thead th { border-top: 0; font-size: 15px; }
+  tbody th { font-weight: 600; width: 13%; color: var(--grey); }
+  td { width: 29%; }
+  th .k { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+
+  /* A system */
+  .sys-h { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: baseline; margin-bottom: 28px; }
+  .ink { width: 56px; height: 56px; border-radius: 4px; grid-row: span 2; align-self: start; display: grid; place-items: center; font: 600 22px/1 system-ui; }
+  .sys-h p { grid-column: 2; }
+  dl.rules { display: grid; grid-template-columns: 12em 1fr; border-top: 1px solid var(--rule); }
+  dl.rules dt, dl.rules dd { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  dl.rules dt { font-weight: 600; padding-right: 16px; }
+  dl.rules dd { max-width: 72ch; }
+
+  /* Frame diagrams */
+  .frame { aspect-ratio: 16 / 10; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 6%; display: grid; gap: 4%; font-size: 12px; color: var(--grey); }
+  .frame i { display: flex; align-items: center; padding: 0 8px; border-radius: 2px; font-style: normal; }
+  .frame .sl { background: #ececea; } .frame .ti { background: #2a2a28; color: #fff; } .frame .bo { background: #e3e3df; } .frame .ac { border: 1px dashed #aaa; }
+  .frame.poster { grid-template-rows: 2.2fr 5fr .7fr; } .frame.spec { grid-template-rows: .5fr 1.4fr 5fr .7fr; } .frame.seq { grid-template-rows: .5fr 5fr 1.4fr; }
+  .frame .row2 { display: grid; grid-template-columns: 8fr 4fr; gap: 4%; } .frame .row2 i { height: 100%; }
+
+  /* Specimens */
+  .spec-box { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 24px; display: grid; gap: 14px; overflow: hidden; }
+  .spec-box .st { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; align-items: baseline; }
+  .spec-box .st > span:first-child { font: 12px/1.3 ui-monospace, monospace; color: var(--grey); }
+  .spec-box .st > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .poster-f .d { font: 400 56px/.9 "Tanker", Impact, sans-serif; text-transform: uppercase; }
+  .poster-f .h2 { font: 400 40px/.9 "Tanker", Impact, sans-serif; text-transform: uppercase; }
+  .poster-f .h3 { font: 700 24px/1.1 "Familjen Grotesk", sans-serif; letter-spacing: -.02em; }
+  .poster-f .tx { font: 500 18px/1.3 "Familjen Grotesk", sans-serif; }
+  .poster-f .sm { font: 500 14px/1.3 "Familjen Grotesk", sans-serif; }
+  .poster-f .pl { background: linear-gradient(var(--y), var(--y)) 0 58% / 100% 74% no-repeat; padding: 0 .05em; }
+  .spec-f { font-family: "Switzer", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .spec-f .d { font-size: 50px; font-weight: 600; line-height: .9; letter-spacing: -.05em; }
+  .spec-f .h2 { font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+  .spec-f .h3 { font-size: 21px; font-weight: 600; letter-spacing: -.015em; }
+  .spec-f .le { font-size: 18px; } .spec-f .tx { font-size: 15px; } .spec-f .sm { font-size: 13.5px; } .spec-f .da { font-size: 12.5px; font-weight: 500; }
+  .seq-f .d { font: 800 44px/.95 "Anybody", sans-serif; font-variation-settings: "wdth" 128; letter-spacing: -.025em; }
+  .seq-f .h2 { font: 760 38px/1 "Anybody", sans-serif; font-variation-settings: "wdth" 118; letter-spacing: -.02em; }
+  .seq-f .h3 { font: 600 21px/1.15 "Hanken Grotesk", sans-serif; } .seq-f .le { font: 400 18px/1.4 "Hanken Grotesk", sans-serif; }
+  .seq-f .tx { font: 400 16px/1.5 "Hanken Grotesk", sans-serif; } .seq-f .sm { font: 500 14px/1.4 "Hanken Grotesk", sans-serif; }
+  .seq-f .da { font: 400 12px/1.4 "DM Mono", monospace; }
+
+  /* Link language samples (static, labelled) */
+  .links { display: grid; gap: 10px; margin-top: 14px; }
+  .links > div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; align-items: center; }
+  .links > div > span:first-child { font: 12px/1.3 ui-monospace, monospace; color: var(--grey); }
+  .s-act { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1px solid var(--ink); font-size: 14px; margin-right: 6px; }
+  .poster-f .s-act { border-width: 2px; border-radius: 0; height: 40px; font-weight: 600; } .poster-f .s-act.on { background: var(--ink); color: var(--paper); }
+  .spec-f .s-act { height: 32px; border-color: #b9bfc3; border-radius: 2px; font-weight: 500; } .spec-f .s-act.on { background: var(--c-wash); border-color: var(--c); }
+  .seq-f .s-act { border-radius: 99px; border-color: #c4c4bc; } .seq-f .s-act.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .poster-f .s-go { text-decoration: underline 2px; text-underline-offset: .18em; font-weight: 700; }
+  .s-go { text-decoration: underline 1px; text-underline-offset: .2em; }
+  .s-item { display: inline-block; padding: 4px 10px; }
+  .poster-f .s-item { background: linear-gradient(var(--y), var(--y)) 0 60% / 100% 70% no-repeat; font-weight: 700; }
+  .spec-f .s-item { background: #eef1f2; box-shadow: inset 3px 0 0 var(--c); }
+  .seq-f .s-item { box-shadow: inset 3px 0 0 var(--m); background: #f5f5f2; }
+
+  /* Previews */
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+  .shot figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 14px; }
+  .vp { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; background: #ddd; }
+  .vp iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .25)); }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--rule); color: var(--grey); margin-left: 8px; vertical-align: 4px; }
+  .rk { background: var(--m); color: #fff; border-color: var(--m); }
+
+  footer { padding: 48px 0 80px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--grey); }
+
+  @media (max-width: 860px) {
+    .cols > * { grid-column: 1 / -1 !important; }
+    .kv, .shots { grid-template-columns: 1fr; }
+    dl.rules { grid-template-columns: 1fr; } dl.rules dt { border-bottom: 0; padding-bottom: 0; }
+    .spec-box .st, .links > div { grid-template-columns: 1fr; gap: 2px; }
+    .poster-f .d { font-size: 48px; } .spec-f .d, .seq-f .d { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <span>Nitin Khatri · prototypes · theme round 2</span>
+    <nav aria-label="Jump to">
+      <a href="#rules">Shared rules</a><a href="#poster">A · Poster</a><a href="#spec">B · Spec sheet</a><a href="#sequence">C · Sequence</a><a href="index.html">All prototypes →</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Three design systems for direction D</h1>
+    <p class="lede">Round 1 kept D's layout and changed its fonts and colours. That was a re-skin, and it was rejected. In round 2 each direction is a full rule set: what a frame says, how type is ranked, how much copy a sheet carries, what each kind of link looks like, what the one colour means and what moves. The systems come first here, the pictures after.</p>
+    <p class="small" style="margin-top:14px">The full audit with every measured number is in <code>docs/design-system-audit.md</code>. Round 1 is still at <a href="themes.html">themes.html</a>.</p>
+
+    <!-- Recommendation first: it is the decision this page asks for -->
+    <section style="border-top:0; padding-top:40px">
+      <div class="rec">
+        <h2>Recommendation: C · Sequence</h2>
+        <p class="lede">The site already behaves like an edit: full-screen sheets that cut from one to the next. Sequence is the only system where the structure, the motion and Nitin’s main craft say the same thing.</p>
+        <ol>
+          <li><b>The work comes first.</b> Each frame runs slate → picture → caption, so on the Home sheets the body form (reel, wall, index, plates, archive) is what you see before any heading. The exceptions are written down: sheets with a portrait, Contact and the long craft sheets lead with their caption.</li>
+          <li><b>It fixes a real problem.</b> The long Work page (11 sheets) had no sense of where you are. The docked timeline shows every sheet as a clip, with a playhead. It is the same object his audience knows from Premiere and After Effects, so nobody has to learn it.</li>
+          <li><b>One colour, one meaning.</b> Magenta means “now”: the playhead, the current shot, the current role on the career path. Emphasis is weight. Nothing else is coloured.</li>
+          <li><b>The extra motion has a reason.</b> Captions enter like title cards when their shot arrives. It is one kind of movement, it is part of the idea, and it switches off with reduced motion.</li>
+          <li><b>It holds the most content.</b> Seven type steps and a 30-word caption carry years, crafts and counts without the poster’s capitals or the spec sheet’s tables.</li>
+        </ol>
+        <p class="small" style="margin-top:16px">What it costs: the timeline is one more fixed element (34px on phones, names hidden), and Anybody’s expanded width needs the shorter “long title” step on About. Poster is the better pick if the owner wants the loudest first impression; Spec sheet if scanning and labelling matter more than character.</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-h">
+      <div class="cols">
+        <div class="span5"><h2 id="rules-h">Shared rules all three obey</h2><p class="small" style="margin-top:10px">These came out of the audit of D. A direction decides how to answer each one. It cannot skip one.</p></div>
+        <div class="span7">
+          <ul class="plain">
+            <li><b>Type scale.</b> At most seven named steps (display, h2, h3, lede, body, small, data). Display is used twice per page: the h1 and the closing line. The heading is the largest text on its sheet. D had 29 sizes.</li>
+            <li><b>Frame anatomy.</b> Every sheet has the same slots: slug, title, lede, body, action, meta, plus an optional picture. Each sheet declares its facts as data, and the system decides what the slug says.</li>
+            <li><b>Density budget.</b> Every system sets a word limit outside the body, a limit of one action per frame, and whether hover may reveal anything.</li>
+            <li><b>Link taxonomy.</b> One look per meaning. <i>Go</i> (takes you somewhere) is underlined text. <i>Act</i> (changes this frame) is a button. <i>Item</i> (opens a piece) has the system’s hover. <i>Contact</i> is the email. Arrows: → another page, ↓↑ this page, ↗ another site. D had 23 link looks.</li>
+            <li><b>Spacing and grid.</b> An 8px scale (4 to 64) and one 12-column grid with one gutter for every sheet.</li>
+            <li><b>Accent.</b> One process ink with black. It has exactly one meaning, written down. Grey is never a state. D’s orange carried seven meanings.</li>
+            <li><b>Motion.</b> The sheet slide is locked. Media moves because it is the work. A system may add one more movement and must say what it means.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="kv" style="margin-top:36px">
+        <div><h3>Fixed in all three (locked)</h3><ul><li>Every sheet, its order and its body form from D</li><li>The stacked-sheet slide: pin, scale .955, 22% shade, Lenis .11</li><li>One light theme with no dark sections</li><li>The copy rules: never asks for work, no invented facts</li><li>Same markup and data. Only the system changes.</li></ul></div>
+        <div><h3>What varies (the system)</h3><ul><li>What the frame says (slug or none, lede or none) and the order of its slots</li><li>Type families, number of steps, case</li><li>How much copy and how many labels</li><li>The shape of Go, Act and Item</li><li>What the one colour means, and the one added movement</li></ul></div>
+      </div>
+      <div class="tbl" role="region" aria-label="The three systems side by side" tabindex="0">
+        <table>
+          <thead><tr><th scope="col"><span class="small">Rule</span></th><th scope="col"><span class="k" style="background:var(--y)"></span>A · Poster</th><th scope="col"><span class="k" style="background:var(--c)"></span>B · Spec sheet</th><th scope="col"><span class="k" style="background:var(--m)"></span>C · Sequence <span class="tag rk">Recommended</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Idea</th><td>One message per sheet, read at a glance</td><td>Every frame documented, nothing hidden</td><td>The site plays like an edit; every sheet is a shot</td></tr>
+            <tr><th scope="row">Rooted in</th><td>His screenprints, campaign and sports posters</td><td>Exhibition drawings, print specs, his fintech work</td><td>Motion graphics, editing, storyboards</td></tr>
+            <tr><th scope="row">Frame order</th><td>Title → body → action</td><td>Slug → title + lede → body → action + meta</td><td>Slate → picture → caption</td></tr>
+            <tr><th scope="row">Slug</th><td>None</td><td>Four cells: section, fact, fact, “n of N”</td><td>One-line slate: shot number, name, facts</td></tr>
+            <tr><th scope="row">Lede</th><td>Opening sheets only, ≤ 20 words</td><td>Every sheet, ≤ 30 words</td><td>Every sheet, ≤ 20 words, as the caption</td></tr>
+            <tr><th scope="row">Type</th><td>5 steps. Tanker caps for display and h2; Familjen Grotesk for the rest</td><td>7 steps, all Switzer, tabular figures, no capitals</td><td>7 steps. Anybody (expanded) for titles, Hanken Grotesk for text, DM Mono only for time and counts</td></tr>
+            <tr><th scope="row">Density</th><td>≤ 20 words outside the body; lists show names only</td><td>≤ 60 words; every item labelled client · year · format</td><td>≤ 30 words; the caption only</td></tr>
+            <tr><th scope="row">Act</th><td>Square, 2px ink; on = ink fill</td><td>32px, 1px rule, radius 2; on = cyan wash</td><td>Transport pill; on = ink fill</td></tr>
+            <tr><th scope="row">Item hover</th><td>Yellow plate slides under the name</td><td>Cyan bar marks the row or frame</td><td>Magenta playhead bar on the item</td></tr>
+            <tr><th scope="row">Colour means</th><td><b>Look here</b>: the emphasised word, or what you point at</td><td><b>State and guides</b>: current, selected, focus, crop marks, dimension lines</td><td><b>Now</b>: playhead, current shot, current role</td></tr>
+            <tr><th scope="row">Emphasis</th><td>The yellow plate</td><td>Weight</td><td>Weight</td></tr>
+            <tr><th scope="row">Added motion</th><td>The plate wipes in as the sheet arrives</td><td>None</td><td>Captions enter like title cards; a timeline tracks the scroll</td></tr>
+            <tr><th scope="row">Signature</th><td>The yellow plate</td><td>Cyan dimension lines on format ratios</td><td>The docked timeline, and the career path as edit tracks</td></tr>
+            <tr><th scope="row">Risk</th><td>Loudest; caps limit long copy; hides years and crafts</td><td>Clearest, but closest to a product UI; least of his voice</td><td>One more fixed element; expanded type needs care on long titles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- A · POSTER -->
+    <section id="poster" aria-labelledby="poster-h">
+      <div class="sys-h"><span class="ink" style="background:var(--y)" aria-hidden="true">Y</span><h2 id="poster-h">A · Poster</h2><p class="lede">Every sheet is a poster pulled off the screen: one headline, one picture or form, one way out. No slug and no eyebrow. Yellow is printed under the one thing to look at.</p></div>
+      <div class="cols">
+        <div class="span5">
+          <div class="frame poster" aria-label="Poster frame: title, body, action" role="img"><i class="ti">Title (Tanker caps)</i><i class="bo">Body: the sheet’s form</i><i class="ac">One action</i></div>
+          <div class="spec-box poster-f" style="margin-top:20px">
+            <div class="st"><span>display</span><span class="d">Nitin <span class="pl">Khatri</span></span></div>
+            <div class="st"><span>h2</span><span class="h2">Selected work</span></div>
+            <div class="st"><span>h3</span><span class="h3">Graphic design &amp; print</span></div>
+            <div class="st"><span>lede / body</span><span class="tx">Brand, campaign, film and 3D.</span></div>
+            <div class="st"><span>small</span><span class="sm">Nitin Khatri · India</span></div>
+            <div class="links">
+              <div><span>go</span><span><span class="s-go">All work, by craft →</span></span></div>
+              <div><span>act</span><span><span class="s-act on">All</span><span class="s-act">Print</span></span></div>
+              <div><span>item</span><span><span class="s-item">Chennai Super Kings</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="span7">
+          <dl class="rules">
+            <dt>Frame</dt><dd>Three slots: title, body, action. Ledes appear only on the three opening sheets (Reel, About, Work cover). Craft sheets on Work use their numeral, set at display size, as the picture.</dd>
+            <dt>Type</dt><dd>Five steps. Display and h2 are Tanker in capitals, the only capitals on the site. Everything else is Familjen Grotesk. It has no mono and no tracked labels, and data is set as small text. The brand wall is type used as a picture, in Familjen 700.</dd>
+            <dt>Density</dt><dd>No more than 20 words outside the body. Rows in Selected work show only the client name; the frame beside them carries the rest. Plates show a name when closed.</dd>
+            <dt>Links</dt><dd>Go links are underlined at 2px, and the frame’s action is set at h3 size. Acts are square buttons with a 2px ink border, ink fill when on, and they join edge to edge in a group. On an item, a yellow plate slides under the name.</dd>
+            <dt>Colour</dt><dd>Yellow means <b>look here</b>: one plate per sheet under the emphasised word, plus the plate under whatever you point at. Rules are solid ink, never grey hairlines.</dd>
+            <dt>Motion</dt><dd>The plate wipes in when its sheet arrives, like a second pass of the print. That is the only added movement.</dd>
+            <dt>Strengths</dt><dd>The strongest first impression of the three, and the closest to his campaign and sports work.</dd>
+            <dt>Costs</dt><dd>Capitals limit how long titles can be (About needs a shorter “long title” size). The most detail is hidden: there are no years or crafts in lists. The loud yellow competes with colourful artwork.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="shots" data-sys="poster"></div>
+    </section>
+
+    <!-- B · SPEC SHEET -->
+    <section id="spec" aria-labelledby="spec-h">
+      <div class="sys-h"><span class="ink" style="background:var(--c);color:#fff" aria-hidden="true">C</span><h2 id="spec-h">B · Spec sheet</h2><p class="lede">Every frame is a page of a production spec: a row of facts, a title with its lede, the body, then the action. Everything is labelled where it sits. Hover highlights and never reveals.</p></div>
+      <div class="cols">
+        <div class="span5">
+          <div class="frame spec" aria-label="Spec frame: slug row, title and lede, body, action and meta" role="img"><i class="sl">01 Brands · 14 names · fintech to aviation · 02 of 06</i><span class="row2"><i class="ti">Title</i><i class="sl">Lede</i></span><i class="bo">Body: the sheet’s form</i><i class="ac">Action · meta</i></div>
+          <div class="spec-box spec-f" style="margin-top:20px">
+            <div class="st"><span>display</span><span class="d">Nitin Khatri</span></div>
+            <div class="st"><span>h2</span><span class="h2">Selected work</span></div>
+            <div class="st"><span>h3</span><span class="h3">Graphic design &amp; print</span></div>
+            <div class="st"><span>lede</span><span class="le">Brand, campaign, film and 3D.</span></div>
+            <div class="st"><span>body</span><span class="tx">Product explainers and launch visuals.</span></div>
+            <div class="st"><span>small</span><span class="sm">Nitin Khatri · India</span></div>
+            <div class="st"><span>data</span><span class="da">08 projects · 2022–2025 · 03 of 06</span></div>
+            <div class="links">
+              <div><span>go</span><span><span class="s-go">All work, by craft →</span></span></div>
+              <div><span>act</span><span><span class="s-act on">All</span><span class="s-act">Print</span></span></div>
+              <div><span>item</span><span><span class="s-item">03 &nbsp;FYNXT · Product explainers · 2025</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="span7">
+          <dl class="rules">
+            <dt>Frame</dt><dd>Every slot is on every sheet. The slug is a four-cell data row on the 12 columns (section, two facts, and “n of N”) under an ink rule. The title sits on columns 1–7 and the lede on 9–12. The foot carries the action and the meta above a hairline.</dd>
+            <dt>Type</dt><dd>Seven steps, all Switzer, with tabular figures and no capitals anywhere. Weight carries the hierarchy (600 for headings, 500 for data, 400 for text).</dd>
+            <dt>Density</dt><dd>Up to 60 words outside the body. Every item is labelled client · year · format, and the index has a column header row. Craft sheets list their formats and counts.</dd>
+            <dt>Links</dt><dd>Go links are underlined at 1px and turn cyan on hover. Acts are 32px rectangles with a 1px rule; when on, they get a cyan wash and a cyan rule. On an item, a cyan bar marks the row or a cyan outline marks the frame.</dd>
+            <dt>Colour</dt><dd>Cyan means <b>state and guides</b>: what is current, selected or focused, plus the non-printing layer (crop marks, and dimension lines that draw each format’s ratio). It is never used for emphasis.</dd>
+            <dt>Motion</dt><dd>Nothing is added beyond the locked slide. State changes are instant.</dd>
+            <dt>Strengths</dt><dd>The easiest to scan and the most honest about what is there. It scales best to real case-study data.</dd>
+            <dt>Costs</dt><dd>It is the closest of the three to a product or dashboard UI, and it shows the least of his personality. Cyan carries so little that the pages read mostly black and white.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="shots" data-sys="spec"></div>
+    </section>
+
+    <!-- C · SEQUENCE -->
+    <section id="sequence" aria-labelledby="seq-h">
+      <div class="sys-h"><span class="ink" style="background:var(--m);color:#fff" aria-hidden="true">M</span><h2 id="seq-h">C · Sequence <span class="tag rk">Recommended</span></h2><p class="lede">The site plays like an edit. Every sheet is a shot: a slate on top, the picture, then the caption (title, one sentence, one action). A timeline docked at the bottom shows every sheet on the page as a clip.</p></div>
+      <div class="cols">
+        <div class="span5">
+          <div class="frame seq" aria-label="Sequence frame: slate, picture, caption" role="img"><i class="sl">03 · Selected work · 8 projects · 2022–2025</i><i class="bo">Picture: the sheet’s form</i><span class="row2"><i class="ti">Caption title + lede</i><i class="ac">Action</i></span></div>
+          <div class="spec-box seq-f" style="margin-top:20px">
+            <div class="st"><span>display</span><span class="d">Nitin Khatri</span></div>
+            <div class="st"><span>h2</span><span class="h2">Selected work</span></div>
+            <div class="st"><span>h3</span><span class="h3">Graphic design &amp; print</span></div>
+            <div class="st"><span>lede</span><span class="le">Brand, campaign, film and 3D.</span></div>
+            <div class="st"><span>body</span><span class="tx">Product explainers and launch visuals.</span></div>
+            <div class="st"><span>small</span><span class="sm">Nitin Khatri · India</span></div>
+            <div class="st"><span>data</span><span class="da">00:00:18 · 03 / 06</span></div>
+            <div class="links">
+              <div><span>go</span><span><span class="s-go">All work, by craft →</span></span></div>
+              <div><span>act</span><span><span class="s-act on">All</span><span class="s-act">Print</span></span></div>
+              <div><span>item</span><span><span class="s-item">FYNXT · Product explainers</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="span7">
+          <dl class="rules">
+            <dt>Frame</dt><dd>The order is slate → picture → caption. The slate is one line (shot number, name, facts in mono). The caption sits under a rule at the foot of the frame: title on columns 1–10 and the action on 11–12. Some sheets put the caption before the body, like a title card: About and Studio (caption beside the picture), Contact, the Work cover and the tall craft sheets on Work.</dd>
+            <dt>Type</dt><dd>Seven steps. Titles are Anybody, set expanded with the variable width axis (128 for display, 118 for h2). Text is Hanken Grotesk. DM Mono is used only for time, counts and positions. There are no capitals.</dd>
+            <dt>Density</dt><dd>Up to 30 words outside the body: the caption only. Items show what a viewer needs (client, project, year). Nothing is hidden behind hover.</dd>
+            <dt>Links</dt><dd>Go links are underlined at 1px. Acts are rounded transport pills, with ink fill when on. On an item, a magenta playhead bar marks it. Each timeline clip is a Go link to its sheet.</dd>
+            <dt>Colour</dt><dd>Magenta means <b>now</b>: the timeline playhead, the current shot, the reel’s progress and the current role on the career path. Emphasis is weight.</dd>
+            <dt>Motion</dt><dd>Captions enter like title cards when their shot arrives, and the playhead follows the scroll. Reduced motion removes both and keeps the state.</dd>
+            <dt>Signature</dt><dd>The docked timeline on every page, and About’s career path drawn as edit tracks with a now-line.</dd>
+            <dt>Costs</dt><dd>The timeline is one more fixed element (34px, numbers only on phones). Expanded type needs the shorter “long title” step for About’s h1.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="shots" data-sys="sequence"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Previews are live pages at 1440 × 900, scaled down. Scroll inside one to move through its sheets, or open it full size. Each prototype has a switcher at the top to change system or page. All artwork, counts and case studies are placeholders.</p>
+  </footer>
+</div>
+<script>
+  // Live previews: each system × each page, rendered at 1440×900 and scaled to the card.
+  const PAGES = [["sys-home.html", "Home"], ["sys-about.html", "About"], ["sys-work.html", "Work"]];
+  document.querySelectorAll(".shots").forEach((box) => {
+    const s = box.dataset.sys;
+    box.innerHTML = PAGES.map(([h, l]) => `
+      <figure class="shot">
+        <div class="vp"><iframe src="${h}?sys=${s}" title="${l} page in this system" loading="lazy" tabindex="-1"></iframe></div>
+        <figcaption><span>${l}</span><a href="${h}?sys=${s}">Open full size →</a></figcaption>
+      </figure>`).join("");
+  });
+  const fit = () => document.querySelectorAll(".vp").forEach((v) => v.style.setProperty("--k", (v.clientWidth / 1440).toFixed(4)));
+  new ResizeObserver(fit).observe(document.body);
+  fit();
+</script>
+</body>
+</html>

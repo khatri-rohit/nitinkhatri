@@ -1,6 +1,35 @@
 # UX direction: from idea to production portfolio
 
-Status: proposal, 2026-12-03. Not locked: three competing directions are being prototyped in `public/prototypes/` before anything is chosen.
+Status: **layout locked 2026-12-04 — direction D.** Theme (type, colour) is still open and is being explored next.
+
+## Locked: direction D (2026-12-04)
+
+The owner approved D as the design to build: `public/prototypes/d-home.html`, `d-about.html`, `d-work.html`, with shared chrome in `d.css` and `d.js`. Headings, eyebrows, copy and some visual elements will still change during production; the structure and behaviour below will not.
+
+- **Pages:** Home is the proof, About is the person, and Work is the catalogue. Email goes to the shared contact sheet.
+- **Motion:** every section is a full-screen sheet. On desktop each one pins at its bottom while the next slides over (scale .955, 22% shade). Smooth scroll uses Lenis.
+- **Home (6 sheets):**
+  - Reel on paper
+  - Brands type wall
+  - Selected work (index + proof frame, Index/Grid)
+  - Expertise (nine plates)
+  - Archive strips
+  - Contact
+- **About (5 sheets):**
+  - Maker (binary portrait, numbers)
+  - Path timeline (overlapping roles)
+  - Alone FX studio
+  - Toolkit as a table of elements
+  - Contact
+- **Work:**
+  - Cover: proof sheet, title and contents.
+  - One sheet per discipline, with its format runs.
+  - A docked running index and a Stills / Motion switch, kept in `?kind=`.
+  - A paper viewer.
+  - Deep links: `?d=NN` and `?c=slug`.
+- **One consistent theme on every page.** No section switches to a dark mode.
+
+The rest of this document is the audit and proposal that led here.
 
 **Positioning rule (set by the owner):** the site never asks. No "looking for roles", no "available for freelance", no "hire me". The work and the brand carry the authority, and the visitor reaches out on their own. Every line of copy has to read as a confident studio, not a candidate.
 

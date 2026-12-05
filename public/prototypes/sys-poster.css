@@ -1,0 +1,136 @@
+/*
+ * A · POSTER (process yellow). "One message per sheet."
+ * Every sheet is a poster pulled off the screen: one headline, one picture or form, one way out. No slug, no eyebrow.
+ * Accent = LOOK HERE: a yellow plate printed under the one emphasised word, and under whatever you point at.
+ * Five type steps: display and h2 in Tanker caps; h3, text and small in Familjen Grotesk. No mono, no tracked labels.
+ * Rules are solid ink (3px frames, 1px lists), never grey hairlines.
+ */
+[data-sys="poster"] {
+  --paper: #f2f2ee; --panel: #e7e7e1; --ink: #111111; --grey: #4b4b47; --rule: #111111; --hair: 1px; --frame-rule: 3px;
+  --ac: #ffd60a; --ac-ink: #111111; --mark: #111111; --shadow: rgba(17,17,17,.2);
+  --f-display: "Tanker", Impact, "Arial Narrow", sans-serif; --f-head: "Familjen Grotesk", system-ui, sans-serif; --f-text: "Familjen Grotesk", system-ui, sans-serif; --f-data: "Familjen Grotesk", system-ui, sans-serif;
+  --t-display: min(16vw, 25vh); --w-display: 400; --lh-display: .84; --ls-display: .005em; --tt-display: uppercase;
+  --t-h2: min(8vw, 12.6vh); --w-h2: 400; --lh-h2: .86; --ls-h2: .008em; --tt-h2: uppercase;
+  --t-h3: clamp(20px, 1.75vw, 28px); --w-h3: 700; --lh-h3: 1.05; --ls-h3: -.02em;
+  --t-lede: clamp(18px, 1.4vw, 22px); --w-lede: 500; --lh-lede: 1.3;
+  --t-body: 17px; --t-small: 14px; --w-small: 500;
+  --t-data: 14px; --w-data: 500; /* Poster has no data step: data is set as small */
+  --t-wall: min(5.4vw, 8.8vh); --f-wall: var(--f-head); --w-wall: 700; --ls-wall: -.035em;
+  --t-sym: min(8vw, 13vh);
+  --act-h: 40px; --act-r: 0px; --act-b: 2px; --mail-r: 0px;
+  --act-hover: var(--ac); --act-on-bg: var(--ink); --act-on-fg: var(--paper);
+  --go-t: 2px; --go-hover: var(--ink);
+  --plate: linear-gradient(var(--ac), var(--ac));
+}
+
+/* ---- Frame: title → body → action. No slug. Lede only on opening sheets. ---- */
+[data-sys="poster"] .f { grid-template-rows: auto minmax(0, 1fr) auto; row-gap: clamp(14px, 2.6vh, 28px); }
+[data-sys="poster"] .f-slug { display: none; }
+[data-sys="poster"] .f-head { grid-row: 1; }
+[data-sys="poster"] .f-body { grid-row: 2; }
+[data-sys="poster"] .f-foot { grid-row: 3; justify-content: flex-start; }
+[data-sys="poster"] .f-title { grid-column: 1 / span 10; }
+[data-sys="poster"] .f-lede { display: none; }
+[data-sys="poster"] :is(.s-reel, .s-maker, .s-cover) .f-lede { display: block; }
+[data-sys="poster"] .f-foot .f-action { font-weight: 700; font-size: var(--t-h3); letter-spacing: -.02em; }
+
+/* ---- The yellow plate: the one way to emphasise; it wipes in when the sheet arrives ---- */
+[data-sys="poster"] .f-title em { background: var(--plate) 0 58% / 100% 74% no-repeat; padding: 0 .05em; margin: 0 -.05em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+[data-sys="poster"] .f-head.card-in .f-title em { background-size: 0% 74%; transition: background-size .8s var(--e) .15s; }
+[data-sys="poster"] .f-head.card-in.is-in .f-title em { background-size: 100% 74%; }
+/* Items: the plate slides under what you point at */
+[data-sys="poster"] :is(.wall a, .row__client, .plate__spine span, .toc .nm, .psheet .cap span:first-child) { background: var(--plate) 0 60% / 0% 70% no-repeat; transition: background-size .35s var(--e); }
+[data-sys="poster"] :is(.wall a:hover, .wall a:focus-visible, .row:hover .row__client, .row.is-on .row__client, .plate:hover .plate__spine span, .toc a:hover .nm, .psheet a:hover .cap span:first-child) { background-size: 100% 70%; }
+[data-sys="poster"] .plate__spine span { background-position: 60% 0; background-size: 70% 0%; }
+[data-sys="poster"] .plate:hover .plate__spine span { background-size: 70% 100%; }
+
+/* ---- Reel ---- */
+[data-sys="poster"] .s-reel .f-head { align-items: end; }
+[data-sys="poster"] .s-reel .f-title { grid-column: 1 / span 9; }
+[data-sys="poster"] .s-reel .f-lede { grid-column: 10 / -1; align-self: end; padding-bottom: .4em; }
+[data-sys="poster"] .s-reel .f-foot { display: none; }
+[data-sys="poster"] .reel__frames { outline: var(--frame-rule) solid var(--ink); }
+[data-sys="poster"] .reel__bar { background: var(--ac); height: 6px; }
+
+/* ---- Brands: the names are the poster ---- */
+[data-sys="poster"] .wall { --wall-sep: " / "; --wall-sep-c: var(--ink); }
+[data-sys="poster"] .wall a { text-decoration-thickness: .07em; }
+
+/* ---- Selected work: names only, the frame carries the rest ---- */
+[data-sys="poster"] .row { grid-template-columns: 2.4em minmax(0, 1fr); padding-block: min(1.7vh, 14px); }
+[data-sys="poster"] .row__y, [data-sys="poster"] .row__title { display: none; }
+[data-sys="poster"] .row__n { grid-row: auto; }
+[data-sys="poster"] .row__client { justify-self: start; }
+[data-sys="poster"] .list { border-top: var(--frame-rule) solid var(--ink); }
+[data-sys="poster"] .frame__media { outline: var(--frame-rule) solid var(--ink); }
+[data-sys="poster"] .filters .acts { gap: 0; }
+[data-sys="poster"] .filters .acts .act + .act { margin-left: -2px; }
+[data-sys="poster"] .act .t-data { display: none; }
+
+/* ---- Expertise ---- */
+[data-sys="poster"] .plate { border-left-width: 1px; border-left-color: var(--ink); }
+[data-sys="poster"] .plate__open .tags { display: none; }
+
+/* ---- Archive ---- */
+[data-sys="poster"] .formats { font-weight: 500; }
+
+/* ---- Contact ---- */
+[data-sys="poster"] .s-contact .f { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+[data-sys="poster"] .s-contact .f-head { grid-row: 1; }
+[data-sys="poster"] .s-contact .f-body { grid-row: 2 / 4; }
+[data-sys="poster"] .s-contact .f-foot { grid-row: 4; justify-content: space-between; font-weight: 500; }
+[data-sys="poster"] .s-contact .f-foot .go { font-size: var(--t-small); }
+[data-sys="poster"] .mail { font-weight: 700; text-decoration-thickness: 3px; }
+
+/* ---- About ---- */
+[data-sys="poster"] .t-display.t-long { font-size: min(8.4vw, 13.4vh); }
+[data-sys="poster"] .s-maker .f, [data-sys="poster"] .s-studio .f { grid-template-rows: auto minmax(0, 1fr) auto; }
+[data-sys="poster"] .s-maker .f-head, [data-sys="poster"] .s-studio .f-head { grid-row: 1; }
+[data-sys="poster"] .s-maker .f-body, [data-sys="poster"] .s-studio .f-body { grid-row: 2 / -1; }
+[data-sys="poster"] .s-maker .f-lede + .f-lede { display: none; }
+[data-sys="poster"] .f-pic { grid-row: 1 / -1; }
+[data-sys="poster"] .portrait { outline: var(--frame-rule) solid var(--ink); }
+[data-sys="poster"] .stats dd { font: 400 var(--t-h2)/.86 var(--f-display); }
+[data-sys="poster"] .clip { border: 2px solid var(--ink); background: var(--paper); }
+[data-sys="poster"] .clip.now { background: var(--ink); color: var(--paper); }
+[data-sys="poster"] .clip.now span { color: inherit; opacity: .75; }
+[data-sys="poster"] .clip:hover, [data-sys="poster"] .clip.is-on { background: var(--ac); color: var(--ink); }
+[data-sys="poster"] .clip:hover span, [data-sys="poster"] .clip.is-on span { color: var(--ink); opacity: 1; }
+[data-sys="poster"] .before { background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(0,0,0,.08) 7px 8px); }
+[data-sys="poster"] .detail { border-top: var(--frame-rule) solid var(--ink); padding-top: var(--s3); }
+[data-sys="poster"] .letter__top b { font: 400 min(3.6vw, 5.8vh)/.86 var(--f-display); text-transform: uppercase; } /* the studio's wordmark: a picture, kept below h2 */
+[data-sys="poster"] .el__sym { font-weight: 400; letter-spacing: 0; }
+[data-sys="poster"] .el:hover .el__sym { background: var(--plate) 0 60% / 100% 70% no-repeat; }
+[data-sys="poster"] .el__n span:last-child { display: none; }
+
+/* ---- Work ---- */
+[data-sys="poster"] .s-cover .f { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+[data-sys="poster"] .s-cover .f-pic { grid-row: 1; }
+[data-sys="poster"] .s-cover .f-head { grid-row: 2; }
+[data-sys="poster"] .s-cover .f-title { grid-column: 1 / span 8; }
+[data-sys="poster"] .s-cover .f-lede { grid-column: 9 / -1; align-self: end; padding-bottom: .5em; }
+[data-sys="poster"] .s-cover .f-body { grid-row: 3; }
+[data-sys="poster"] .s-cover .f-foot { grid-row: 4; }
+[data-sys="poster"] .psheet .fr { outline: 2px solid var(--ink); }
+[data-sys="poster"] .toc .fm, [data-sys="poster"] .toc .lead { display: none; }
+[data-sys="poster"] .toc a, [data-sys="poster"] .toc .off { grid-template-columns: 2.4em 1fr auto; }
+[data-sys="poster"] .toc li { border-top-color: var(--ink); }
+/* craft sheets: the numeral is the picture; the facts move into the run headings */
+[data-sys="poster"] .s-disc .f { grid-template-rows: auto auto auto; }
+[data-sys="poster"] .s-disc .f-head { grid-row: 1; align-items: end; }
+[data-sys="poster"] .s-disc .f-body { grid-row: 2; }
+[data-sys="poster"] .s-disc .f-foot { grid-row: 3; justify-content: space-between; border-top: var(--frame-rule) solid var(--ink); }
+[data-sys="poster"] .disc__n { display: block; grid-column: 1 / span 3; font: 400 var(--t-display)/.8 var(--f-display); }
+[data-sys="poster"] .s-disc .f-title { grid-column: 4 / -1; }
+[data-sys="poster"] .disc__facts { display: none; }
+[data-sys="poster"] .run { border-top: var(--frame-rule) solid var(--ink); }
+[data-sys="poster"] .piece__cap span { display: none; }
+[data-sys="poster"] .rail { border-width: 2px; }
+
+@media (max-width: 860px) {
+  [data-sys="poster"] .disc__n { font-size: 34vw; }
+  [data-sys="poster"] .s-reel .f-title { font-size: 25vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sys="poster"] .f-head.card-in .f-title em { background-size: 100% 74%; transition: none; }
+}

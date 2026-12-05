@@ -1,0 +1,105 @@
+/*
+ * B · SPEC SHEET (process cyan). "Every frame documented."
+ * Every sheet is a page of a production spec: a slug row of facts, a title with its lede, the body, the action.
+ * Everything is labelled where it sits; hover only highlights, it never reveals.
+ * Accent = STATE + GUIDES: current, selected, focus; crop marks and dimension lines. Never emphasis (emphasis = weight).
+ * Seven steps, one family (Switzer), tabular figures, no uppercase anywhere.
+ */
+[data-sys="spec"] {
+  --paper: #fafaf8; --panel: #eef1f2; --ink: #17191b; --grey: #5f656a; --rule: #d3d7da; --hair: 1px; --frame-rule: 1px;
+  --ac: #00a3e0; --ac-ink: #00739f; --ac-wash: #e3f4fb; --mark: #00a3e0; --shadow: rgba(23,25,27,.12);
+  --f-display: "Switzer", system-ui, sans-serif; --f-head: "Switzer", system-ui, sans-serif; --f-text: "Switzer", system-ui, sans-serif; --f-data: "Switzer", system-ui, sans-serif;
+  --t-display: min(8.4vw, 13vh); --w-display: 600; --lh-display: .9; --ls-display: -.05em;
+  --t-h2: clamp(34px, 3.4vw, 54px); --w-h2: 600; --lh-h2: 1; --ls-h2: -.04em;
+  --t-h3: clamp(18px, 1.4vw, 22px); --w-h3: 600; --lh-h3: 1.15; --ls-h3: -.015em;
+  --t-lede: clamp(17px, 1.25vw, 19px); --w-lede: 400; --lh-lede: 1.4;
+  --t-body: 15px; --t-small: 13.5px; --w-small: 400;
+  --t-data: 12.5px; --w-data: 500; --ls-data: 0;
+  --t-wall: min(4.9vw, 8vh); --f-wall: var(--f-head); --w-wall: 500; --ls-wall: -.035em;
+  --t-sym: min(5.2vw, 8.4vh);
+  --act-h: 32px; --act-r: 2px; --act-b: 1px; --mail-r: 2px; --act-line: #b9bfc3;
+  --act-hover: var(--panel); --act-on-bg: var(--ac-wash); --act-on-fg: var(--ink); --act-on-line: var(--ac);
+  --go-hover: var(--ac);
+}
+[data-sys="spec"] :focus-visible { outline-color: var(--ac); }
+[data-sys="spec"] .act { font-weight: 500; }
+
+/* ---- Frame: slug row → title + lede → body → action + meta, all on the 12 columns ---- */
+[data-sys="spec"] .f { row-gap: clamp(12px, 2.2vh, 22px); }
+[data-sys="spec"] .slug { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--cg); padding-top: var(--s2); border-top: 1px solid var(--ink); color: var(--grey); }
+[data-sys="spec"] .slug b { color: var(--ink); font-weight: 600; margin-right: .5em; }
+[data-sys="spec"] .slug span:last-child { text-align: right; }
+[data-sys="spec"] .f-title { grid-column: 1 / span 7; }
+[data-sys="spec"] .f-lede { grid-column: 9 / -1; align-self: end; color: var(--ink); }
+[data-sys="spec"] .f-foot { border-top: 1px solid var(--rule); padding-top: var(--s3); }
+[data-sys="spec"] .f-title em { font-style: normal; }
+
+/* ---- Items: a cyan bar marks the one you are on ---- */
+[data-sys="spec"] .row { position: relative; grid-template-columns: 3em minmax(0, 1fr) minmax(0, 1.25fr) 3.5em; padding: var(--s3) var(--s2) var(--s3) var(--s3); }
+[data-sys="spec"] .row > .row__n { grid-column: 1; grid-row: 1; } [data-sys="spec"] .row > .row__client { grid-column: 2; grid-row: 1; }
+[data-sys="spec"] .row > .row__title { grid-column: 3; grid-row: 1; } [data-sys="spec"] .row > .row__y { grid-column: 4; grid-row: 1; text-align: right; }
+[data-sys="spec"] .row--head { display: grid; padding-block: var(--s2); border-bottom: 1px solid var(--ink); }
+[data-sys="spec"] .row--head > * { font: inherit; color: var(--grey); }
+[data-sys="spec"] .row[data-i]:hover, [data-sys="spec"] .row.is-on { background: var(--panel); box-shadow: inset 3px 0 0 var(--ac); }
+[data-sys="spec"] .row.is-on .row__n { color: var(--ac-ink); }
+[data-sys="spec"] .split .list { grid-column: 1 / span 7; }
+[data-sys="spec"] .split .frame { grid-column: 8 / -1; }
+[data-sys="spec"] .frame__media { outline: 1px solid var(--rule); }
+[data-sys="spec"] .frame:hover .frame__media, [data-sys="spec"] .card:hover .card__media { outline: 2px solid var(--ac); outline-offset: 2px; }
+[data-sys="spec"] .frame__cap b { font-weight: 600; }
+
+/* ---- Brands: names as a set list; linked ones are plainly links ---- */
+[data-sys="spec"] .wall { --wall-sep: " / "; --wall-sep-c: var(--rule); }
+[data-sys="spec"] .wall a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
+[data-sys="spec"] .wall a:hover { text-decoration-color: var(--ac); }
+
+/* ---- Expertise: every plate labelled (name, count) even when closed ---- */
+[data-sys="spec"] .plates { border-color: var(--ink); }
+[data-sys="spec"] .plate.is-open { box-shadow: inset 0 2px 0 var(--ac); }
+[data-sys="spec"] .plate.is-open .plate__n { color: var(--ac-ink); }
+
+/* ---- Archive ---- */
+[data-sys="spec"] .formats { gap: var(--s1) var(--s5); }
+
+/* ---- Guides: crop marks and dimension lines are cyan, like a non-printing layer ---- */
+[data-sys="spec"] .crosses i::before, [data-sys="spec"] .crosses i::after { background: var(--ac); }
+[data-sys="spec"] .run__ratio { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: var(--s2); margin-top: var(--s2); color: var(--ac-ink); }
+[data-sys="spec"] .run__ratio i { display: block; width: 56px; aspect-ratio: var(--rw) / var(--rh); max-height: 72px; max-width: 56px; border: 1px solid var(--ac); position: relative; }
+[data-sys="spec"] .run__ratio i::before, [data-sys="spec"] .run__ratio i::after { content: ""; position: absolute; background: var(--ac); }
+[data-sys="spec"] .run__ratio i::before { left: 0; right: 0; bottom: -6px; height: 1px; }
+[data-sys="spec"] .run__ratio i::after { top: 0; bottom: 0; right: -6px; width: 1px; }
+
+/* ---- Contact ---- */
+[data-sys="spec"] .mail { font-weight: 500; text-decoration-thickness: 1px; }
+[data-sys="spec"] .mail:hover { text-decoration-color: var(--ac); }
+[data-sys="spec"] .contact__plate { border-top-color: var(--ink); }
+
+/* ---- About ---- */
+[data-sys="spec"] .t-display.t-long { font-size: min(6vw, 9.6vh); letter-spacing: -.045em; }
+/* beside a picture the head has only 7 columns: title and lede stack */
+[data-sys="spec"] :is(.s-maker, .s-studio) :is(.f-title, .f-lede) { grid-column: 1 / -1; }
+[data-sys="spec"] .stats dd { font-weight: 600; }
+[data-sys="spec"] .clip { background: var(--paper); border-color: var(--ink); }
+[data-sys="spec"] .clip:hover, [data-sys="spec"] .clip.is-on { background: var(--ac-wash); color: var(--ink); border-color: var(--ac); box-shadow: inset 3px 0 0 var(--ac); }
+[data-sys="spec"] .clip:hover span, [data-sys="spec"] .clip.is-on span { color: var(--grey); opacity: 1; }
+[data-sys="spec"] .before { background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(0,0,0,.045) 7px 8px); }
+[data-sys="spec"] .detail { border-top: 1px solid var(--rule); padding-top: var(--s3); }
+[data-sys="spec"] .el:hover { background: var(--panel); }
+
+/* ---- Work ---- */
+[data-sys="spec"] .s-cover .f-title { grid-column: 1 / span 7; }
+[data-sys="spec"] .psheet .fr { outline-color: var(--rule); }
+[data-sys="spec"] .psheet a:hover .fr { outline: 2px solid var(--ac); }
+[data-sys="spec"] .toc a:hover .nm { color: var(--ac-ink); }
+[data-sys="spec"] .disc__facts { display: flex; padding-top: var(--s2); }
+[data-sys="spec"] .s-disc .f-foot { border-top-color: var(--ink); }
+[data-sys="spec"] .piece:hover .piece__media { outline: 2px solid var(--ac); outline-offset: 2px; }
+[data-sys="spec"] .rail a[aria-current] { background: var(--ac-wash); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ac); }
+[data-sys="spec"] .lb__media .crosses i::before, [data-sys="spec"] .lb__media .crosses i::after { background: var(--ac); }
+
+@media (max-width: 860px) {
+  [data-sys="spec"] .slug { grid-template-columns: 1fr 1fr; row-gap: 2px; }
+  [data-sys="spec"] .row { grid-template-columns: 2.6em minmax(0, 1fr) 3em; }
+  [data-sys="spec"] .row > .row__title { grid-column: 2 / -1; grid-row: 2; }
+  [data-sys="spec"] .row--head > .row__title { display: none; }
+}

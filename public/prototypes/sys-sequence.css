@@ -1,0 +1,167 @@
+/*
+ * C · SEQUENCE (process magenta). "The site plays like an edit."
+ * Every sheet is a shot: a slate on top, the picture, then the caption (title + one sentence + one action).
+ * Accent = NOW: the playhead, the current shot, the current role, the reel's progress. Nothing else.
+ * Emphasis = weight. Type: Anybody (expanded) for title cards, Hanken Grotesk for captions, DM Mono for time and counts only.
+ */
+[data-sys="sequence"] {
+  --paper: #e8e8e4; --panel: #f5f5f2; --ink: #121212; --grey: #57574f; --rule: #c4c4bc; --hair: 1px; --frame-rule: 1px;
+  --ac: #e6007e; --ac-ink: #b0005f; --mark: #121212; --shadow: rgba(18,18,18,.16);
+  --f-display: "Anybody", "Hanken Grotesk", sans-serif; --f-head: "Hanken Grotesk", system-ui, sans-serif; --f-text: "Hanken Grotesk", system-ui, sans-serif; --f-data: "DM Mono", ui-monospace, monospace;
+  --t-display: min(8.6vw, 13.6vh); --w-display: 800; --lh-display: .9; --ls-display: -.025em; --wd-display: 128%;
+  --t-h2: clamp(30px, 3.2vw, 50px); --w-h2: 760; --lh-h2: 1; --ls-h2: -.02em; --wd-h2: 118%;
+  --t-h3: clamp(18px, 1.45vw, 23px); --w-h3: 600; --lh-h3: 1.15; --ls-h3: -.01em;
+  --t-lede: clamp(17px, 1.22vw, 19px); --lh-lede: 1.4;
+  --t-body: 16px; --t-small: 14px; --w-small: 500;
+  --t-data: 12px; --w-data: 400; --ls-data: .01em;
+  --t-wall: min(3.7vw, 6.2vh); --f-wall: var(--f-display); --w-wall: 700; --ls-wall: -.015em;
+  --t-sym: min(5.4vw, 8.6vh);
+  --act-h: 34px; --act-r: 99px; --act-b: 1px; --mail-r: 99px;
+  --act-hover: var(--panel);
+  --hdr: 72px;
+}
+[data-sys="sequence"] .t-display, [data-sys="sequence"] .t-h2, [data-sys="sequence"] .el__sym { font-variation-settings: "wdth" 128; }
+[data-sys="sequence"] .t-h2 { font-variation-settings: "wdth" 118; }
+
+/* ---- Go: underlined text; hover thickens the line (no colour: magenta only means "now") ---- */
+[data-sys="sequence"] .go:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+[data-sys="sequence"] .go--list:hover { text-decoration-thickness: 1px; }
+
+/* ---- Frame: slate → picture → caption ---- */
+[data-sys="sequence"] .f { grid-template-rows: auto minmax(0, 1fr) auto; row-gap: clamp(10px, 2vh, 20px); padding-bottom: clamp(56px, 9vh, 84px); }
+[data-sys="sequence"] .f-slug { grid-row: 1; }
+[data-sys="sequence"] .f-body { grid-row: 2; }
+[data-sys="sequence"] .f-head { grid-row: 3; grid-column: 1 / span 10; align-items: baseline; padding-top: var(--s3); border-top: 1px solid var(--ink); }
+[data-sys="sequence"] .f-title { grid-column: 1 / span 6; }
+[data-sys="sequence"] .f-lede { grid-column: 7 / -1; max-width: 44ch; }
+[data-sys="sequence"] .f-foot { grid-row: 3; grid-column: 11 / -1; align-self: stretch; justify-content: flex-end; align-items: baseline; padding-top: var(--s3); border-top: 1px solid var(--ink); }
+[data-sys="sequence"] .f-head:only-of-type { grid-column: 1 / -1; }
+/* slate */
+[data-sys="sequence"] .slug { gap: var(--s4); }
+[data-sys="sequence"] .slug__n { padding: 3px 7px; border: 1px solid var(--ink); border-radius: 4px; }
+[data-sys="sequence"] .slug__name { font-weight: 600; margin-right: var(--s2); }
+/* title cards enter when their shot arrives (sys-frame.js adds .card-in / .is-in) */
+[data-sys="sequence"] .f-head.card-in > * { opacity: 0; translate: 0 14px; transition: opacity .5s var(--e), translate .6s var(--e); }
+[data-sys="sequence"] .f-head.card-in > :nth-child(2) { transition-delay: .08s; }
+[data-sys="sequence"] .f-head.is-in > * { opacity: 1; translate: 0 0; }
+
+/* ---- Reel: the picture first, the name as the opening title card ---- */
+[data-sys="sequence"] .s-reel .f-title { grid-column: 1 / span 9; }
+[data-sys="sequence"] .s-reel .f-lede { grid-column: 10 / -1; align-self: end; }
+[data-sys="sequence"] .s-reel .f-head { grid-column: 1 / -1; }
+[data-sys="sequence"] .s-reel .f-foot { display: none; }
+[data-sys="sequence"] .reel__frames { border-radius: 6px; }
+[data-sys="sequence"] .reel__hud { border-radius: 0 0 6px 6px; }
+[data-sys="sequence"] .reel__bar { border-radius: 0 0 0 6px; }
+
+/* ---- Brands as end credits ---- */
+[data-sys="sequence"] .s-brands .f-body { display: grid; place-items: center; }
+[data-sys="sequence"] .wall { text-align: center; max-width: 30ch; --wall-sep: "  ·  "; --wall-sep-c: var(--grey); font-stretch: 112%; font-variation-settings: "wdth" 112; text-wrap: balance; }
+[data-sys="sequence"] .wall a { text-decoration-thickness: 1px; text-underline-offset: .14em; }
+
+/* ---- Selected work: picture left, shot list right ---- */
+[data-sys="sequence"] .split .frame { grid-column: 1 / span 7; grid-row: 1; }
+[data-sys="sequence"] .split .list { grid-column: 8 / -1; grid-row: 1; }
+[data-sys="sequence"] .frame__media { border-radius: 6px; }
+[data-sys="sequence"] .row { position: relative; padding-left: var(--s3); }
+[data-sys="sequence"] .row::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--ac); scale: 1 0; transition: scale .3s var(--e); }
+[data-sys="sequence"] .row.is-on::before { scale: 1 1; }
+[data-sys="sequence"] .list:hover .row:not(:hover):not(.is-on) { color: var(--grey); }
+[data-sys="sequence"] .card__media { border-radius: 6px; }
+[data-sys="sequence"] .acts .act .t-data { margin-left: 2px; }
+[data-sys="sequence"] .act[aria-pressed="true"] .grey { color: inherit; opacity: .7; }
+
+/* ---- Expertise: nine frames of a strip; the open one carries the playhead ---- */
+[data-sys="sequence"] .plates { border: 0; gap: 6px; }
+[data-sys="sequence"] .plate { border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+[data-sys="sequence"] .plate:first-child { border-left: 1px solid var(--rule); }
+[data-sys="sequence"] .plate:hover:not(.is-open) { background: #fff; }
+[data-sys="sequence"] .plate.is-open { border-color: var(--ink); box-shadow: inset 0 3px 0 var(--ac); }
+[data-sys="sequence"] .plate__art { border-radius: 4px; }
+
+/* ---- Archive ---- */
+[data-sys="sequence"] .strip a { border-radius: 4px; }
+[data-sys="sequence"] .formats { gap: var(--s1) var(--s4); font-size: var(--t-small); }
+
+/* ---- Contact: the end card (closing sheets lead with their title) ---- */
+[data-sys="sequence"] .s-contact .f { grid-template-rows: auto auto minmax(0, 1fr) auto; padding-bottom: 0; }
+[data-sys="sequence"] .s-contact .f-head { grid-row: 2; grid-column: 1 / -1; border-top: 0; padding-top: 0; }
+[data-sys="sequence"] .s-contact .f-title { grid-column: 1 / -1; }
+[data-sys="sequence"] .s-contact .f-body { grid-row: 3; }
+[data-sys="sequence"] .s-contact .f-foot { grid-row: 4; grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: var(--s3); align-items: center; padding-bottom: 60px; }
+[data-sys="sequence"] .contact__plate { border-top: 0; margin-inline: 0; border-radius: 6px; }
+
+/* ---- About ---- */
+[data-sys="sequence"] .s-maker .f, [data-sys="sequence"] .s-studio .f { grid-template-rows: auto auto minmax(0, 1fr); }
+[data-sys="sequence"] .s-maker .f-head, [data-sys="sequence"] .s-studio .f-head { grid-row: 2; grid-column: 6 / -1; border-top: 0; padding-top: 0; }
+[data-sys="sequence"] .s-maker .f-body, [data-sys="sequence"] .s-studio .f-body { grid-row: 3; }
+[data-sys="sequence"] .s-maker .f-title, [data-sys="sequence"] .s-maker .f-lede, [data-sys="sequence"] .s-studio .f-title, [data-sys="sequence"] .s-studio .f-lede { grid-column: 1 / -1; }
+[data-sys="sequence"] .s-maker .f-head { row-gap: var(--s2); }
+/* display lines longer than two words drop to normal width so they stay a title card, not a wall */
+[data-sys="sequence"] .t-display.t-long { font-variation-settings: "wdth" 100; font-size: min(6.4vw, 10.4vh); }
+[data-sys="sequence"] .f-pic { grid-row: 2 / -1; }
+[data-sys="sequence"] .portrait img, [data-sys="sequence"] .studio__mark .art { border-radius: 6px; }
+[data-sys="sequence"] .stats div { border-top-color: var(--rule); }
+/* the path as edit tracks; "now" is the playhead */
+[data-sys="sequence"] .chart { border-block-color: var(--rule); }
+[data-sys="sequence"] .before { border-right-color: var(--rule); background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(0,0,0,.05) 7px 8px); }
+[data-sys="sequence"] .lane { border-top-color: transparent; }
+[data-sys="sequence"] .clip { border-radius: 5px; background: var(--panel); border-color: var(--rule); top: 16%; bottom: 16%; }
+[data-sys="sequence"] .clip:hover, [data-sys="sequence"] .clip.is-on { background: var(--ink); border-color: var(--ink); }
+[data-sys="sequence"] .now-line { display: block; position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ac); z-index: 3; pointer-events: none; }
+[data-sys="sequence"] .now-line span { position: absolute; top: -26px; left: 50%; translate: -50% 0; color: var(--ac-ink); background: var(--paper); padding: 0 4px; }
+[data-sys="sequence"] .letter { border-color: var(--rule); background: var(--panel); border-radius: 6px; }
+[data-sys="sequence"] .table { border: 0; gap: 6px; }
+[data-sys="sequence"] .el { border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+
+/* ---- Work ---- */
+[data-sys="sequence"] .s-cover .f, [data-sys="sequence"] .s-disc .f { grid-template-rows: auto auto auto 1fr auto; }
+[data-sys="sequence"] .s-cover .f-pic { grid-row: 2; grid-column: 1 / -1; }
+[data-sys="sequence"] .s-cover .f-head { grid-row: 3; grid-column: 1 / -1; }
+[data-sys="sequence"] .s-cover .f-title { grid-column: 1 / span 8; }
+[data-sys="sequence"] .s-cover .f-lede { grid-column: 9 / -1; }
+[data-sys="sequence"] .s-cover .f-body { grid-row: 4; }
+[data-sys="sequence"] .s-cover .f-foot { grid-row: 5; grid-column: 1 / -1; border-top: 0; justify-content: flex-start; }
+[data-sys="sequence"] .psheet .fr { border-radius: 4px; outline: 0; }
+[data-sys="sequence"] .contents { border-top-color: var(--rule); }
+/* sheets taller than a screen open with their title card, like a chapter card */
+[data-sys="sequence"] .s-disc .f-head { grid-row: 2; grid-column: 1 / -1; }
+[data-sys="sequence"] .s-disc .f-body { grid-row: 3; }
+[data-sys="sequence"] .s-disc .f-foot { grid-row: 4; grid-column: 1 / -1; justify-content: space-between; }
+[data-sys="sequence"] .disc__facts { grid-column: 1 / -1; }
+[data-sys="sequence"] .piece__media { border-radius: 4px; }
+[data-sys="sequence"] .rail { display: none; }
+
+/* ---- The timeline: docked on every page; every sheet is a clip, the magenta line is where you are ---- */
+[data-sys="sequence"] .tl { display: flex; align-items: center; gap: var(--s3); position: fixed; left: var(--g); right: var(--g); bottom: 12px; z-index: 45; height: 40px; padding: 4px 12px 4px 4px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--ink); border-radius: 8px; box-shadow: 0 10px 30px var(--shadow); }
+[data-sys="sequence"] .tl__clips { list-style: none; position: relative; flex: 1; min-width: 0; display: flex; gap: 3px; height: 100%; }
+[data-sys="sequence"] .tl__clips li { flex: 1 1 0; min-width: 0; }
+[data-sys="sequence"] .tl__clips a { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 8px; border-radius: 5px; background: var(--panel); border: 1px solid var(--rule); overflow: hidden; white-space: nowrap; color: var(--grey); }
+[data-sys="sequence"] .tl__clips a:hover { color: var(--ink); border-color: var(--ink); }
+[data-sys="sequence"] .tl__clips a[aria-current] { color: var(--ink); border-color: var(--ink); background: #fff; }
+[data-sys="sequence"] .tl__nm { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+[data-sys="sequence"] .tl__head { position: absolute; top: -5px; bottom: -5px; left: calc(4px + var(--ph, 0px)); width: 2px; background: var(--ac); pointer-events: none; transition: left .08s linear; }
+[data-sys="sequence"] .tl__head::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; border: 5px solid transparent; border-top: 6px solid var(--ac); }
+[data-sys="sequence"] .tl__tc { color: var(--grey); flex: none; }
+
+@media (max-width: 860px) {
+  [data-sys="sequence"] .f-head, [data-sys="sequence"] .f-foot { border-top: 0; padding-top: 0; }
+  [data-sys="sequence"] .f-head { border-top: 1px solid var(--ink) !important; padding-top: var(--s3); }
+  [data-sys="sequence"] .f-foot { justify-content: flex-start; }
+  [data-sys="sequence"] .s-reel .f-body, [data-sys="sequence"] .s-work .f-body, [data-sys="sequence"] .s-archive .f-body, [data-sys="sequence"] .s-craft .f-body, [data-sys="sequence"] .s-brands .f-body { order: 1; }
+  [data-sys="sequence"] .f-slug { order: 0; }
+  [data-sys="sequence"] .f-head { order: 2; } [data-sys="sequence"] .f-foot { order: 3; }
+  [data-sys="sequence"] .s-contact .f-head { border-top: 0 !important; }
+  [data-sys="sequence"] .f { padding-bottom: 72px; }
+  [data-sys="sequence"] .tl { left: 8px; right: 8px; bottom: 8px; height: 34px; }
+  [data-sys="sequence"] .tl__nm { display: none; }
+  [data-sys="sequence"] .tl__clips a { padding: 0 4px; justify-content: center; }
+  [data-sys="sequence"] .tl__tc { display: none; }
+  [data-sys="sequence"] .plates { gap: 4px; }
+  [data-sys="sequence"] .table { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sys="sequence"] .f-head.card-in > * { opacity: 1; translate: none; transition: none; }
+  [data-sys="sequence"] .tl__head { transition: none; }
+}

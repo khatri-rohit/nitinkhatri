@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes — Nitin Khatri prototype D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=League+Gothic:wdth@75..100&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Space+Mono:wght@400;700&family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&f[]=general-sans@400,500,600&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="themes.css">
+<style>
+  /* This page stays neutral grey so no theme gets a home advantage. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #e4e4e2; color: #161616; font: 400 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .k { font: 500 11px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 32px; }
+  header.top { padding: 44px 0 36px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; border-bottom: 1px solid #c9c9c6; }
+  h1 { font: 700 46px/1 system-ui, sans-serif; letter-spacing: -.035em; margin-top: 10px; max-width: 15ch; }
+  .top p + p { margin-top: 12px; }
+  .top ol { margin: 10px 0 0 18px; display: grid; gap: 6px; }
+  .rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: #c9c9c6; border: 1px solid #c9c9c6; margin: 28px 0 8px; }
+  .rules div { background: #e4e4e2; padding: 14px; }
+  .rules b { display: block; font-size: 15px; margin: 6px 0 4px; }
+  .rec { margin: 28px 0 10px; padding: 18px 20px; background: #161616; color: #f1f1ef; display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+  .rec .k { color: #9a9a9a; }
+  .rec b { font-size: 18px; }
+
+  /* one block per theme; each block wears its own theme tokens via data-theme */
+  .theme { margin: 40px 0 0; border: 1px solid #c9c9c6; background: #ececea; }
+  .theme__head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding: 22px 24px 18px; border-bottom: 1px solid #c9c9c6; }
+  .theme__head h2 { font: 700 30px/1 system-ui, sans-serif; letter-spacing: -.03em; }
+  .theme__head h2 small { font-weight: 400; color: #6b6b6b; font-size: 18px; margin-left: 8px; letter-spacing: -.01em; }
+  .theme__head .open { display: flex; gap: 8px; flex-wrap: wrap; }
+  .theme__head .open a { text-decoration: none; padding: 8px 12px; border: 1px solid #161616; border-radius: 99px; font-size: 13px; }
+  .theme__head .open a:hover { background: #161616; color: #fff; }
+  .pick { outline: 3px solid #161616; outline-offset: 6px; }
+  .tag { display: inline-block; background: #161616; color: #fff; padding: 4px 8px; margin-left: 10px; vertical-align: 6px; font: 500 11px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+
+  .theme__body { display: grid; grid-template-columns: minmax(360px, 1fr) 1.15fr; }
+  .why { padding: 22px 24px; display: grid; gap: 16px; align-content: start; border-right: 1px solid #c9c9c6; }
+  .why .idea { font-size: 19px; line-height: 1.35; letter-spacing: -.01em; }
+  .why dl { display: grid; gap: 12px; }
+  .why dd { margin-top: 3px; }
+  .why ul { margin-left: 18px; }
+
+  /* specimen = the theme itself */
+  .spec { position: relative; background: var(--paper); color: var(--ink); padding: 34px 34px 28px; display: grid; gap: 18px; align-content: start; overflow: hidden; }
+  .spec .poster { font: var(--poster-w) calc(118px * var(--poster-k))/calc(.8 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-shadow: var(--poster-shadow); text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
+  .spec .head { font: 800 44px/.95 var(--f-head); letter-spacing: -.035em; }
+  .spec .head em { font-style: normal; color: var(--ac); }
+  .spec .text { font: 400 17px/1.45 var(--f-text); max-width: 52ch; }
+  .spec .label { font: var(--label-w) 11px/1.3 var(--f-label); letter-spacing: var(--label-ls); text-transform: uppercase; color: var(--soft); display: flex; justify-content: space-between; gap: 12px; }
+  .spec .label b { font-weight: inherit; color: var(--ac-text, var(--ac)); }
+  .spec .rule { height: 1px; background: var(--rule); }
+  .spec .cta { justify-self: start; font: 500 16px/1 var(--f-text); border-bottom: 2px solid var(--ac); padding-bottom: 6px; }
+  .spec .mk { position: absolute; width: 14px; height: 14px; }
+  .spec .mk::before, .spec .mk::after { content: ""; position: absolute; background: var(--mark); opacity: .6; }
+  .spec .mk::before { left: 6.5px; top: 0; width: 1px; height: 14px; } .spec .mk::after { top: 6.5px; left: 0; height: 1px; width: 14px; }
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .sw div { background: var(--paper); padding: 10px; display: grid; gap: 6px; font: 500 10px/1.3 ui-monospace, monospace; letter-spacing: .04em; color: var(--soft); }
+  .sw i { display: block; height: 34px; border: 1px solid var(--rule); }
+  .sw b { color: var(--ink); font-weight: 600; }
+  .faces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; font: 400 12px/1.4 var(--f-text); color: var(--soft); }
+  .faces b { color: var(--ink); font-weight: 600; }
+
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 18px 24px 24px; border-top: 1px solid #c9c9c6; }
+  .shot { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid #161616; background: #fff; }
+  .shot iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .shot a { position: absolute; inset: 0; z-index: 2; }
+  .shots figcaption { margin-top: 6px; }
+
+  /* Persimmon (current) has no block in themes.css: d.css holds it as the default. */
+  [data-theme="persimmon"] {
+    --paper: #f2efe6; --paper-2: #e9e4d6; --ink: #17262a; --soft: #5f6f72; --rule: rgba(23,38,42,.16); --ac: #e85a1e; --mark: var(--ink);
+    --f-poster: "Archivo", sans-serif; --poster-w: 900; --poster-stretch: 62%; --poster-k: 1; --poster-lh: 1; --poster-shadow: none;
+    --f-head: "Archivo", sans-serif; --f-text: "Inter Tight", sans-serif; --f-label: "JetBrains Mono", monospace; --label-w: 500; --label-ls: .1em;
+  }
+  footer { padding: 40px 0 60px; color: #6b6b6b; }
+  @media (max-width: 1100px) { header.top, .theme__body { grid-template-columns: 1fr; } .why { border-right: 0; border-bottom: 1px solid #c9c9c6; } .rules { grid-template-columns: 1fr 1fr; } .shots { grid-template-columns: 1fr; } .spec .poster { font-size: calc(17vw * var(--poster-k)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="k">Prototype D · Theme round 1 · 2026-12-04 · Layout locked</span>
+      <h1>A theme should be his, not a default.</h1>
+    </div>
+    <div>
+      <p><strong>What’s wrong with the current theme (Persimmon).</strong> Nobody decided it. It is the palette and type stack an agent reaches for when it wants to look tasteful:</p>
+      <ol>
+        <li><strong>Cream, orange and near-black</strong> is the stock “editorial portfolio” palette. It says <em>tasteful</em>, not <em>Nitin</em>.</li>
+        <li><strong>Inter Tight + JetBrains Mono</strong> is a developer’s stack. Mono captions everywhere read as code, not as a designer who prints.</li>
+        <li><strong>Archivo</strong> does the heavy lifting, but it’s a utility face with no point of view.</li>
+        <li><strong>The orange has no single job.</strong> It underlines, numbers and highlights at equal volume, so it means nothing.</li>
+        <li><strong>Nothing in it comes from his work.</strong> His signatures (screenprints, halftones, crop marks, the binary portrait) live in the images, and the system around them ignores them.</li>
+      </ol>
+      <p><strong>The principle for the new themes:</strong> build the theme from his materials. He is a maker who prints and moves, so the colours and type should come from print and motion production. Then the system around the work is itself a piece of his work.</p>
+    </div>
+  </header>
+
+  <div class="rules">
+    <div><span class="k">Rule 1</span><b>One paper</b>Every page and section shares one ground colour. No section switches mode.</div>
+    <div><span class="k">Rule 2</span><b>Paper, ink, one accent</b>Plus a soft grey. The work brings all the other colour.</div>
+    <div><span class="k">Rule 3</span><b>The accent has one job</b>It marks what’s alive: the open item, the current place, the emphasis word.</div>
+    <div><span class="k">Rule 4</span><b>Four type roles</b>Poster (giant caps), head, text and label. Each theme fills every role.</div>
+    <div><span class="k">Rule 5</span><b>Photos are re-inked</b>The portrait and the desk print are re-printed in the theme’s inks, so they belong.</div>
+  </div>
+
+  <div class="rec"><span class="k">My recommendation</span><b>Two-Ink.</b><span>It is the only one that couldn’t belong to anyone else: it is his medium, and its misregistered headlines give the motion a print-born signature. If you want quieter, take Proof. Edit Suite is the strongest showcase for colour work, but it drops the print half of who he is.</span></div>
+
+  <div id="themes"></div>
+
+  <footer class="k">All three new themes run on the real D pages. Use the switcher at the bottom left of any page, or add ?theme=proof · twoink · edit · persimmon to the address. <a href="index.html">← Layout comparison</a></footer>
+</div>
+
+<script>
+  const THEMES = [
+    { id: "twoink", name: "Two-Ink", sub: "a two-colour screenprint", pick: true,
+      idea: "The whole site is printed in one deep Riso-blue ink, not black, with fluorescent pink as the second pass. The giant headlines land a hair out of register, the way a two-pass print does.",
+      why: ["Screenprint is already his signature: the desk print, the overprints, the halftones.", "Misregistration links print and motion. On load, the two passes can slide into register, so his motion work and his print work become one gesture.", "Ink blue carries the seriousness fintech and airline clients expect, and the pink keeps it human."],
+      type: [["Poster + head", "Bricolage Grotesque", "Ink traps, built for print; condensed for the poster role"], ["Text", "Instrument Sans", "Quiet, readable, slightly narrow"], ["Label", "Space Mono", "A rubber-stamp feel, like the codes on a zine"]],
+      photos: "The portrait prints in blue ink; the desk print becomes a blue and pink duotone.",
+      risk: "The loudest of the three. Pink stays large (headlines, marks); small accent text uses a darker pink, #B8106A, to stay readable.",
+      sw: [["Paper", "#eae6dc"], ["Ink · Riso blue", "#1d2a62"], ["Soft", "#59628c"], ["Second ink · fluoro pink", "#ff4f9f"]],
+      cr: "Ink on paper 10.8 : 1 · pink 2.5 : 1 (large only) · small-text pink 5 : 1" },
+    { id: "proof", name: "Proof", sub: "a press proof",
+      idea: "White stock, carbon black and one spot ink: Reflex Blue, the colour of proof marks, blueprints and cyanotypes. Crop marks print in the spot ink.",
+      why: ["Print is where his craft starts; a proof is the moment a designer checks the work.", "Blue sits furthest from his clients’ colours (CSK yellow, Qatar burgundy, Turkish red), so the frame never fights the work.", "The type comes from the Indian Type Foundry: an Indian designer set in Indian type."],
+      type: [["Poster", "League Gothic", "Wood-type poster face, from the 1903 Alternate Gothic"], ["Head", "Cabinet Grotesk", "Indian Type Foundry; sturdy, warm, confident"], ["Text + label", "General Sans", "Indian Type Foundry; captions drop the mono entirely"]],
+      photos: "The portrait and the desk print come out as blue-on-white cyanotypes.",
+      risk: "The quietest of the three. League Gothic reads vintage if it’s used anywhere other than the giant caps.",
+      sw: [["Paper · white stock", "#f4f3ef"], ["Ink · carbon", "#111113"], ["Soft", "#5e5e66"], ["Spot · Reflex Blue", "#2337e6"]],
+      cr: "Ink on paper 17 : 1 · blue on paper 6.9 : 1 (usable as text)" },
+    { id: "edit", name: "Edit Suite", sub: "the room where motion is made",
+      idea: "Graphite, bone and chroma-key green. A grading suite is dark so colour reads true, and green is the screen behind every composite.",
+      why: ["Half his output is motion, film and CGI. This frames it the way he sees it while he makes it.", "Colour work glows on graphite.", "Timecode-style mono labels earn their place here."],
+      type: [["Poster", "Big Shoulders Display", "Condensed and cinematic, like end credits"], ["Head + text", "Satoshi", "Indian Type Foundry; clean and screen-native"], ["Label", "IBM Plex Mono", "Timecode"]],
+      photos: "The portrait inverts to light code on dark; the desk print is graded down.",
+      risk: "It drops the paper and print half of his identity. Dark is the motion-designer cliché, and print work (posters, brochures) looks less natural on black. Better kept as a possible dark mode later than as the main theme.",
+      sw: [["Paper · graphite", "#121413"], ["Ink · bone", "#ece9e1"], ["Soft", "#8e948f"], ["Accent · chroma green", "#3fe07a"]],
+      cr: "Ink on paper 15.2 : 1 · green on paper 10.7 : 1" },
+    { id: "persimmon", name: "Persimmon", sub: "current, for reference",
+      idea: "Cream, near-black teal and persimmon orange; Archivo, Inter Tight and JetBrains Mono.",
+      why: ["Kept so you can compare. Pleasant and competent, but generic (see the top of this page)."],
+      type: [["Poster + head", "Archivo", "Condensed to 62% for the caps"], ["Text", "Inter Tight", ""], ["Label", "JetBrains Mono", ""]],
+      photos: "Shown as they are.",
+      risk: "Looks like many other portfolios.",
+      sw: [["Paper", "#f2efe6"], ["Ink", "#17262a"], ["Soft", "#5f6f72"], ["Accent", "#e85a1e"]],
+      cr: "Ink on paper 13.6 : 1 · orange on paper 3.1 : 1" },
+  ];
+  const PAGES = [["d-home.html", "Home"], ["d-about.html", "About"], ["d-work.html", "Work"]];
+  document.getElementById("themes").innerHTML = THEMES.map((t) => `
+    <section class="theme${t.pick ? " pick" : ""}" aria-labelledby="t-${t.id}">
+      <div class="theme__head">
+        <h2 id="t-${t.id}">${t.name}<small>${t.sub}</small>${t.pick ? `<span class="tag">Recommended</span>` : ""}</h2>
+        <div class="open">${PAGES.map(([p, l]) => `<a href="${p}?theme=${t.id}">Open ${l} →</a>`).join("")}</div>
+      </div>
+      <div class="theme__body">
+        <div class="why">
+          <p class="idea">${t.idea}</p>
+          <dl>
+            <div><dt class="k">Why it’s his</dt><dd><ul>${t.why.map((w) => `<li>${w}</li>`).join("")}</ul></dd></div>
+            <div><dt class="k">Photographs</dt><dd>${t.photos}</dd></div>
+            <div><dt class="k">Watch for</dt><dd>${t.risk}</dd></div>
+            <div><dt class="k">Contrast</dt><dd>${t.cr}</dd></div>
+          </dl>
+        </div>
+        <div class="spec" data-theme="${t.id}">
+          <span class="mk" style="left:12px;top:12px"></span><span class="mk" style="right:12px;top:12px"></span>
+          <div class="label"><span>Graphic &amp; motion designer · India</span><b>01 / 09</b></div>
+          <div class="poster">Nitin Khatri</div>
+          <div class="head">Nine crafts. One <em>eye.</em></div>
+          <p class="text">Brand systems, campaigns, film, motion and 3D for fintech, sport, gaming and travel. From the first sketch to the final frame.</p>
+          <a class="cta" href="d-work.html?theme=${t.id}">See all work →</a>
+          <div class="rule"></div>
+          <div class="sw">${t.sw.map(([n, h]) => `<div><i style="background:${h}"></i><b>${n}</b>${h}</div>`).join("")}</div>
+          <div class="faces">${t.type.map(([r, f, d]) => `<span><b>${r}</b> · ${f}${d ? ` — ${d}` : ""}</span>`).join("")}</div>
+        </div>
+      </div>
+      <div class="shots">${PAGES.map(([p, l]) => `<figure>
+          <div class="shot"><iframe src="${p}?theme=${t.id}" title="${t.name} on ${l}" loading="lazy" tabindex="-1"></iframe><a href="${p}?theme=${t.id}" aria-label="Open ${l} in ${t.name}"></a></div>
+          <figcaption class="k">${l}</figcaption></figure>`).join("")}</div>
+    </section>`).join("");
+  const fit = () => document.querySelectorAll(".shot").forEach((s) => { s.querySelector("iframe").style.transform = `scale(${s.clientWidth / 1440})`; });
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · system prototype — Nitin Khatri</title>
+<meta name="theme-color" content="#f6f6f4">
+<script src="sys.js"></script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="sys.css">
+<link rel="stylesheet" href="sys-poster.css">
+<link rel="stylesheet" href="sys-spec.css">
+<link rel="stylesheet" href="sys-sequence.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <a class="wm" href="sys-home.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="sys-work.html">Work</a>
+    <a href="sys-about.html" class="hide-s">About</a>
+    <a class="hdr__mail" href="#contact">Email</a>
+  </nav>
+</header>
+
+<!--
+  Every sheet uses the same slots: .f-slug · .f-head (.f-title + .f-lede) · .f-body · .f-foot (.f-action + .f-meta).
+  data-name / data-facts are the sheet's own facts; the active system decides how (and whether) the slug says them.
+-->
+<main id="main">
+  <!-- 1 · Reel (opening) -->
+  <section class="sheet s-reel" data-sheet data-name="Showreel" data-facts="Graphic & motion|India" style="z-index:1" aria-labelledby="h1">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h1 class="f-title t-display" id="h1">Nitin Khatri</h1>
+        <p class="f-lede t-lede">Graphic and motion designer from India. Brand, campaign, film and 3D for fintech, sport, gaming and travel.</p>
+      </header>
+      <div class="f-body">
+        <div class="reel__frame">
+          <div class="reel__frames" id="reelFrames"></div>
+          <div class="reel__hud">
+            <div><span class="t-data" id="nowClient"></span><b class="t-body" id="nowTitle"></b></div>
+            <div class="reel__ctrl"><span class="t-data" id="tc">00:00:00</span><button type="button" class="act" id="pause" aria-label="Pause showreel">❚❚</button></div>
+          </div>
+          <div class="reel__bar" id="bar"></div>
+          <div class="crosses crosses--4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <footer class="f-foot"><a class="go f-action t-body" href="#work">Selected work ↓</a></footer>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · Brands (proof) -->
+  <section class="sheet s-brands" data-sheet data-name="Brands" data-facts="14 names|Fintech to aviation" style="z-index:2" aria-labelledby="brands-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="brands-h">Brands and <em>companies</em></h2>
+        <p class="f-lede t-lede">Fintech, sport, gaming, aviation, hospitality and industry. Underlined names have a case study.</p>
+      </header>
+      <div class="f-body"><ul class="wall" id="wall"></ul></div>
+      <footer class="f-foot"><a class="go f-action t-body" href="#work">Selected work ↓</a></footer>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · Selected work (proof) -->
+  <section id="work" class="sheet s-work" data-sheet data-name="Selected work" data-facts="8 projects|2022–2025" style="z-index:3" aria-labelledby="idx-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="idx-h">Selected <em>work</em></h2>
+        <p class="f-lede t-lede">Eight projects, each told as a case study: the brief, his part and what shipped.</p>
+      </header>
+      <div class="f-body work">
+        <div class="filters">
+          <div class="acts" id="chips" role="group" aria-label="Filter by craft"></div>
+          <div class="acts" role="group" aria-label="View">
+            <button type="button" class="act" data-view="list" aria-pressed="true">Index</button>
+            <button type="button" class="act" data-view="grid" aria-pressed="false">Grid</button>
+          </div>
+        </div>
+        <div class="split">
+          <ol class="list" id="list"></ol>
+          <a class="frame" id="frame" href="#">
+            <div class="frame__media" id="frameMedia"></div>
+            <div class="frame__cap"><b class="t-h3" id="frameTitle"></b><span class="go t-body">View case study →</span></div>
+          </a>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 4 · Expertise (statement) -->
+  <section id="expertise" class="sheet s-craft" data-sheet data-name="Crafts" data-facts="9 crafts|13 formats" style="z-index:4" aria-labelledby="craft-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="craft-h">Nine crafts. One <em>eye.</em></h2>
+        <p class="f-lede t-lede">Each craft has its own shelf on the work page. Open one to see what is on it.</p>
+      </header>
+      <div class="f-body"><div class="plates" id="plates"></div></div>
+      <footer class="f-foot"><a class="go f-action t-body" href="sys-work.html">All work, by craft →</a></footer>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5 · Archive (proof) -->
+  <section class="sheet s-archive" data-sheet data-name="All work" data-facts="13 formats|2022–2026" style="z-index:5" aria-labelledby="arc-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="arc-h"><span id="arcTotal"></span> <em>pieces</em></h2>
+        <p class="f-lede t-lede">Flyers, feeds, films, booths and screens, 2022 to 2026.</p>
+      </header>
+      <div class="f-body archive">
+        <div class="strips" aria-hidden="true"><div class="strip" id="strip1"></div><div class="strip rev" id="strip2"></div></div>
+        <nav class="formats t-body" id="formats" aria-label="Formats"></nav>
+      </div>
+      <footer class="f-foot"><a class="go f-action t-body" href="sys-work.html">Browse all work →</a></footer>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 6 · Contact (closing, mounted by sys-frame.js) -->
+  <section id="contact" class="sheet s-contact" data-sheet data-contact style="z-index:6"></section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="sys-frame.js"></script>
+<script>
+  const { PROJECTS, CLIENTS, DISC, CATS, DISCIPLINES, pieces, art, esc } = NK;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const catBy = (s) => CATS.find((c) => c.slug === s);
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // 1 · Reel
+  reelFrames.innerHTML = PROJECTS.map((p) => `<div>${art(p)}</div>`).join("");
+  const els = [...reelFrames.children], SHOT = 3200;
+  let shot = -1, playing = !reduce, t0 = performance.now(), elapsed = 0;
+  const show = (n) => { els.forEach((e, k) => e.classList.toggle("on", k === n)); nowTitle.textContent = PROJECTS[n].title; nowClient.textContent = PROJECTS[n].client; };
+  show(0);
+  (function tick(now) {
+    if (playing) {
+      elapsed += Math.max(0, now - t0);
+      const tot = SHOT * els.length, n = Math.floor(elapsed / SHOT) % els.length;
+      if (n !== shot) { shot = n; show(n); }
+      const s = (elapsed % tot) / 1000;
+      tc.textContent = `00:${pad(Math.floor(s))}:${pad(Math.floor((s % 1) * 25))}`;
+      bar.style.width = `${((elapsed % tot) / tot) * 100}%`;
+    }
+    t0 = now; requestAnimationFrame(tick);
+  })(performance.now());
+  const syncBtn = () => { pause.textContent = playing ? "❚❚" : "▶"; pause.setAttribute("aria-label", playing ? "Pause showreel" : "Play showreel"); pause.setAttribute("aria-pressed", String(!playing)); };
+  pause.onclick = () => { playing = !playing; syncBtn(); }; syncBtn();
+
+  // 2 · Brands: names with a case study are links (Go), and jump to the selected work below.
+  const caseFor = (name) => PROJECTS.findIndex((p) => p.client.startsWith(name));
+  wall.innerHTML = CLIENTS.map((c) => {
+    const pi = caseFor(c);
+    return `<li>${pi >= 0 ? `<a href="#work" data-case="${pi}">${esc(c)}</a>` : `<span>${esc(c)}</span>`}</li>`;
+  }).join("");
+  let x = 0, y = 0, px = 0, py = 0, cur = "";
+  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; });
+  wall.addEventListener("pointerover", (e) => {
+    const a = e.target.closest("[data-case]");
+    if (!a) { peek.classList.remove("on"); cur = ""; return; }
+    if (cur !== a.dataset.case) { cur = a.dataset.case; peek.innerHTML = art(PROJECTS[+cur]); }
+    peek.classList.add("on");
+  });
+  wall.addEventListener("pointerleave", () => { peek.classList.remove("on"); cur = ""; });
+  (function loop() { px += (x - px) * 0.16; py += (y - py) * 0.16; peek.style.transform = `translate(${px + 24}px, ${py - 120}px)`; requestAnimationFrame(loop); })();
+
+  // 3 · Selected work: hover or focus a row and the frame shows it.
+  const params = new URLSearchParams(location.search);
+  let filter = params.get("d") || "All", view = params.get("view") || "list", active = 0;
+  const used = ["All", ...DISCIPLINES.filter((d) => PROJECTS.some((p) => p.d.includes(d)))];
+  chips.innerHTML = used.map((d) => `<button type="button" class="act" data-d="${d}">${d}<span class="t-data grey">${d === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.d.includes(d)).length}</span></button>`).join("");
+  const setActive = (i) => {
+    active = i; const p = PROJECTS[i];
+    list.querySelectorAll(".row[data-i]").forEach((r) => r.classList.toggle("is-on", +r.dataset.i === i));
+    frameMedia.innerHTML = art(p); frameTitle.textContent = `${p.client} — ${p.title}`;
+    frame.dataset.ratio = "4 : 3";
+  };
+  function render() {
+    const items = PROJECTS.map((p, i) => ({ p, i })).filter(({ p }) => filter === "All" || p.d.includes(filter));
+    list.innerHTML = `<li aria-hidden="true"><span class="row row--head t-data grey"><span class="row__n">No.</span><span class="row__client">Client</span><span class="row__y">Year</span><span class="row__title">Project · craft</span></span></li>` + items.map(({ p, i }) => `
+      <li><a class="row" href="#" data-i="${i}">
+        <span class="row__n t-data">${pad(i + 1)}</span>
+        <span class="row__client t-h3">${esc(p.client)}</span><span class="row__y t-data">${p.year}</span>
+        <span class="row__title t-small">${esc(p.title)} · ${p.d.join(", ")}</span>
+      </a></li>`).join("");
+    grid.innerHTML = items.map(({ p }) => `<a class="card" href="#"><span class="card__media">${art(p)}</span><b class="t-body">${esc(p.client)}</b><span class="t-small grey">${esc(p.title)} · ${p.year}</span></a>`).join("");
+    document.querySelector(".s-work").classList.toggle("is-grid", view === "grid");
+    chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === filter));
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    if (items.length) setActive(items.some(({ i }) => i === active) ? active : items[0].i);
+    const q = new URLSearchParams(location.search); q.delete("d"); q.delete("view");
+    if (filter !== "All") q.set("d", filter); if (view !== "list") q.set("view", view);
+    history.replaceState(null, "", (q.size ? `?${q}` : location.pathname) + location.hash);
+    window.NKD && NKD.refresh();
+  }
+  chips.onclick = (e) => { const b = e.target.closest("button"); if (b) { filter = b.dataset.d; render(); } };
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { view = b.dataset.view; render(); }));
+  const pick = (e) => { const r = e.target.closest(".row[data-i]"); if (r && +r.dataset.i !== active) setActive(+r.dataset.i); };
+  list.addEventListener("pointerover", pick); list.addEventListener("focusin", pick);
+  render();
+
+  // 4 · Expertise plates: one open at a time; hover, focus or tap opens, a click on the open plate goes to that craft.
+  const countOf = (d) => d.cats.reduce((a, s) => a + catBy(s).n, 0);
+  plates.innerHTML = DISC.map((d, i) => `
+    <a class="plate${i === 0 ? " is-open" : ""}" href="sys-work.html?d=${d.n}" data-k="${i}" aria-label="${esc(d.name)}, ${countOf(d)} pieces">
+      <span class="plate__n t-data">${d.n}</span>
+      <span class="plate__spine"><span class="t-h3">${esc(d.short)}</span></span>
+      <span class="plate__count t-data">${countOf(d)}</span>
+      <span class="plate__open">
+        <span class="plate__art">${art(pieces(catBy(d.cats[0]))[i % catBy(d.cats[0]).n])}</span>
+        <span class="plate__text">
+          <h3 class="t-h3">${esc(d.name)}</h3>
+          <p class="t-small">${esc(d.desc)}</p>
+          <span class="tags t-data">${d.cats.map((s) => `<span>${esc(catBy(s).name)} ${catBy(s).n}</span>`).join("")}</span>
+          <span class="plate__go go t-body">${countOf(d)} pieces →</span>
+        </span>
+      </span>
+    </a>`).join("");
+  const plateEls = [...plates.children];
+  const openPlate = (el) => plateEls.forEach((p) => p.classList.toggle("is-open", p === el));
+  plates.addEventListener("pointerover", (e) => { const p = e.target.closest(".plate"); if (p && !p.classList.contains("is-open")) openPlate(p); });
+  plates.addEventListener("focusin", (e) => { const p = e.target.closest(".plate"); if (p) openPlate(p); });
+  plates.addEventListener("click", (e) => { const p = e.target.closest(".plate"); if (p && !p.classList.contains("is-open")) { e.preventDefault(); openPlate(p); } });
+
+  // 5 · Archive
+  const all = CATS.flatMap((c) => pieces(c).map((p) => ({ p, c })));
+  arcTotal.textContent = all.length;
+  const tile = ({ p, c }) => `<a href="sys-work.html?c=${c.slug}" style="aspect-ratio:${c.ratio}" tabindex="-1">${art(p)}</a>`;
+  strip1.innerHTML = all.filter((_, i) => i % 2 === 0).slice(0, 18).map(tile).join("").repeat(2);
+  strip2.innerHTML = all.filter((_, i) => i % 2).slice(0, 18).map(tile).join("").repeat(2);
+  formats.innerHTML = CATS.map((c) => `<a class="go go--list" href="sys-work.html?c=${c.slug}">${esc(c.name)}<span class="n t-data">${c.n}</span></a>`).join("");
+
+  NKD.init({ page: "home" });
+</script>
+</body>
+</html>

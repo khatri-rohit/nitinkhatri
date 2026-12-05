@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Nitin Khatri</title>
+<meta name="theme-color" content="#f2efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="v1.css">
+<style>
+  /* ================= 1 · The maker: portrait + statement ================= */
+  .s-maker .sheet__body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: 2.4vh clamp(28px, 4vw, 72px); }
+  .s-maker .eyebrow { grid-column: 1 / -1; }
+  .portrait { position: relative; min-height: 0; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  .portrait .crosses i:nth-child(1) { left: -18px; top: -18px; } .portrait .crosses i:nth-child(2) { right: -18px; bottom: -18px; }
+  .portrait figcaption { position: absolute; right: 0; bottom: -22px; color: var(--soft); }
+  .maker__text { display: flex; flex-direction: column; justify-content: space-between; gap: 3vh; }
+  .maker__text h1 { font: 900 min(8.4vw, 12.6vh)/.86 var(--f-head); letter-spacing: -.04em; text-wrap: balance; }
+  .maker__text h1 em { font-style: normal; color: var(--ac); }
+  .maker__lede { font: 400 min(1.75vw, 2.8vh)/1.32 var(--f-text); letter-spacing: -.012em; max-width: 46ch; }
+  .maker__lede + .maker__lede { color: var(--soft); font-size: min(1.35vw, 2.3vh); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .stats div { padding: 12px 12px 0 0; }
+  .stats b { display: block; font: 900 min(4.2vw, 6.6vh)/1 var(--f-head); letter-spacing: -.03em; }
+  .stats b sup { font-size: .4em; color: var(--ac-text); vertical-align: 1.1em; }
+
+  /* ================= 2 · The path: a production schedule of a career ================= */
+  .s-path .sheet__body { gap: 2.6vh; }
+  .path__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .path__head h2 { font: 900 min(6.4vw, 10vh)/.88 var(--f-head); letter-spacing: -.035em; max-width: 14ch; }
+  .path__head p { max-width: 34ch; color: var(--soft); text-align: right; }
+  .chart { position: relative; flex: 1; display: grid; grid-template-columns: 18% 1fr; min-height: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .axis { position: absolute; left: 18%; right: 0; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+  .axis span { border-left: 1px dashed var(--rule); padding: 8px 0 0 8px; color: var(--soft); }
+  .before { grid-row: 1 / -1; position: relative; border-right: 1px solid var(--ink); padding: 34px 16px 16px 0; display: flex; flex-direction: column; justify-content: space-between;
+    background: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, var(--ink) 7%, transparent) 7px 8px); }
+  .before b { font: 800 min(1.6vw, 2.6vh)/1.1 var(--f-head); letter-spacing: -.01em; }
+  .before p { color: var(--soft); font-size: 14px; }
+  .lanes { position: relative; display: grid; grid-auto-rows: 1fr; padding-top: 34px; }
+  .lane { position: relative; border-top: 1px solid var(--rule); }
+  .bar { position: absolute; top: 18%; bottom: 18%; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--paper-2); border: 1px solid var(--ink); text-align: left; overflow: hidden; white-space: nowrap; transition: background .25s, color .25s; }
+  .bar b { font: 700 min(1.2vw, 2vh)/1 var(--f-head); }
+  .bar span { color: var(--soft); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+  .bar.now::after { content: ""; position: absolute; right: -1px; top: -1px; bottom: -1px; width: 6px; background: var(--ac); }
+  .bar:hover, .bar.is-on { background: var(--ink); color: var(--paper); }
+  .bar:hover span, .bar.is-on span { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+  .path__detail { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: baseline; min-height: 3.2em; }
+  .path__detail b { font: 800 20px/1.1 var(--f-head); }
+  .path__detail p { max-width: 70ch; }
+  .path__detail span { color: var(--soft); }
+
+  /* ================= 3 · The studio: Alone FX as a letterhead ================= */
+  .s-studio .sheet__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr; gap: 2.6vh clamp(28px, 4vw, 72px); }
+  .s-studio .eyebrow { grid-column: 1 / -1; }
+  .studio__mark { position: relative; min-height: 0; }
+  .letter { display: flex; flex-direction: column; gap: 2.4vh; border: 1px solid var(--ink); padding: clamp(18px, 2.4vw, 36px); background:
+    linear-gradient(var(--paper), var(--paper)) padding-box; position: relative; }
+  .letter__top { display: flex; justify-content: space-between; align-items: start; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+  .letter__top b { font: 900 min(3vw, 4.8vh)/1 var(--f-head); letter-spacing: -.03em; }
+  .letter__top span { text-align: right; color: var(--soft); }
+  .letter h2 { font: 500 min(2.4vw, 3.8vh)/1.15 var(--f-text); letter-spacing: -.025em; max-width: 26ch; text-wrap: balance; }
+  .letter h2 em { font-style: normal; color: var(--ac); }
+  .ledger { list-style: none; border-top: 1px solid var(--ink); margin-top: auto; }
+  .ledger li { display: grid; grid-template-columns: minmax(140px, .8fr) 1.4fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .ledger b { font-weight: 600; }
+  .ledger span { color: var(--soft); }
+  .letter__sign { display: flex; justify-content: space-between; color: var(--soft); }
+
+  /* ================= 4 · The toolkit: a table of elements ================= */
+  .s-tools .sheet__body { gap: 2.6vh; }
+  .tools__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .tools__head h2 { font: 900 min(6.4vw, 10vh)/.88 var(--f-head); letter-spacing: -.035em; }
+  .tools__head h2 em { font-style: normal; color: var(--ac); }
+  .tools__head p { color: var(--soft); max-width: 32ch; text-align: right; }
+  .table { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); min-height: 0; }
+  .el { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .3s, color .3s; overflow: hidden; }
+  .el__n { display: flex; justify-content: space-between; color: var(--soft); }
+  .el__sym { font: 900 min(7.4vw, 12vh)/.85 var(--f-head); letter-spacing: -.05em; }
+  .el__sym::first-letter { color: var(--ac); }
+  .el__name { font: 600 min(1.4vw, 2.3vh)/1.1 var(--f-text); }
+  .el__tag { color: var(--soft); font-size: 14px; }
+  .el:hover { background: var(--ink); color: var(--paper); }
+  .el:hover .el__n, .el:hover .el__tag { color: color-mix(in srgb, var(--paper) 65%, transparent); }
+  .el__crafts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .el__crafts i { font: 500 9px/1 var(--f-label); font-style: normal; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; padding: 4px 6px; border-radius: 99px; opacity: .6; }
+
+  @media (max-width: 860px) {
+    .s-maker .sheet__body, .s-studio .sheet__body { grid-template-columns: 1fr; }
+    .portrait, .studio__mark { aspect-ratio: 900 / 1110; }
+    .studio__mark { aspect-ratio: 1; }
+    .maker__text h1 { font-size: 15vw; } .maker__lede { font-size: 18px; } .maker__lede + .maker__lede { font-size: 16px; }
+    .stats { grid-template-columns: repeat(2, 1fr); } .stats b { font-size: 44px; }
+    .path__head, .tools__head { grid-template-columns: 1fr; } .path__head p, .tools__head p { text-align: left; }
+    .path__head h2, .tools__head h2 { font-size: 13vw; }
+    .chart { grid-template-columns: 1fr; height: auto; flex: none; } .axis { display: none; }
+    .before { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--ink); padding: 16px; }
+    .lanes { padding-top: 0; grid-auto-rows: auto; }
+    .bar { position: static; margin: 8px 0; width: auto !important; }
+    .path__detail { grid-template-columns: 1fr; }
+    .letter__top b { font-size: 26px; } .letter h2 { font-size: 22px; }
+    .table { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; flex: none; } .el { min-height: 180px; } .el__sym { font-size: 64px; } .el__name { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <a class="wm" href="index.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="work.html">Work</a>
+    <a href="about.html" class="hide-s">About</a>
+    <a class="pill" href="#contact">Email</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1 · The maker -->
+  <section class="sheet s-maker" data-sheet style="z-index:1" aria-labelledby="about-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">About</span><span class="mono soft">Graphic &amp; motion · India</span></div>
+      <figure class="portrait duo">
+        <img src="../../assets/portrait-binary.webp" alt="Nitin Khatri, drawn in binary code">
+        <div class="crosses" aria-hidden="true"><i></i><i></i></div>
+        <figcaption class="mono">Self-portrait · binary</figcaption>
+      </figure>
+      <div class="maker__text">
+        <h1 id="about-h">Making images since <em>childhood.</em></h1>
+        <div>
+          <p class="maker__lede">Nitin Khatri is a graphic and motion designer from India. Print, brand, campaign, film, motion, 3D, exhibition, web and concept: nine crafts, practised as one.</p>
+          <p class="maker__lede" style="margin-top:1.6vh">Today he is Design Marketing Specialist at FYNXT, turning fintech products into film, feed and floor space. Alone FX is his own studio for branding and motion.</p>
+        </div>
+        <div class="stats">
+          <div><b>09</b><span class="mono soft">Crafts</span></div>
+          <div><b>13</b><span class="mono soft">Formats</span></div>
+          <div><b id="statBrands"></b><span class="mono soft">Brands</span></div>
+          <div><b id="statPieces"></b><span class="mono soft">Pieces</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · The path -->
+  <section class="sheet s-path" data-sheet style="z-index:2" aria-labelledby="path-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">The path</span><span class="mono soft">Hover a bar for the detail</span></div>
+      <div class="path__head">
+        <h2 id="path-h">Many rooms. Often at once.</h2>
+        <p>Studio, in-house and freelance have overlapped since day one. The schedule below is the honest version.</p>
+      </div>
+      <div class="chart">
+        <div class="before">
+          <span class="mono soft">Before 2022</span>
+          <div><b>Self-taught, by making.</b><p>Sketchbooks first, then edits, posters and 3D, long before the job titles.</p></div>
+        </div>
+        <div class="lanes" id="lanes"></div>
+        <div class="axis" aria-hidden="true"><span class="mono">2022</span><span class="mono">2023</span><span class="mono">2024</span><span class="mono">2025</span><span class="mono">2026</span></div>
+      </div>
+      <div class="path__detail" aria-live="polite" id="detail"></div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · The studio: hidden for now. To restore, remove this comment's opening and closing lines
+       and uncomment the studio mark in the script below.
+  <section class="sheet s-studio" data-sheet style="z-index:3" aria-labelledby="studio-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">The studio</span><span class="mono soft">Since 2022</span></div>
+      <div class="studio__mark" id="studioMark"></div>
+      <article class="letter">
+        <div class="letter__top"><b>Alone FX</b><span class="mono">Branding &amp; motion studio<br>India · worldwide</span></div>
+        <h2 id="studio-h">Where the side projects become <em>identities</em>, and the identities start to move.</h2>
+        <ul class="ledger" aria-label="Selected studio clients">
+          <li><b>Zeebu</b><span>Freelance</span></li>
+          <li><b>BigWaterProtocol</b><span>Freelance</span></li>
+          <li><b>ABC Conclave</b><span>Freelance</span></li>
+        </ul>
+        <p class="soft">Social templates, infographics, presentations and event identity.</p>
+        <div class="letter__sign mono"><span>Founder &amp; lead creative</span><span>N.K.</span></div>
+      </article>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+  end of the hidden studio sheet -->
+
+  <!-- 4 · The toolkit -->
+  <section class="sheet s-tools" data-sheet style="z-index:4" aria-labelledby="tools-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">The toolkit</span><span class="mono soft">08 elements</span></div>
+      <div class="tools__head">
+        <h2 id="tools-h">Tools change.<br>The <em>eye</em> doesn’t.</h2>
+        <p>The software behind the nine crafts, and which crafts each one serves.</p>
+      </div>
+      <div class="table" id="table"></div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5 · Contact (mounted by d.js) -->
+  <section id="contact" class="sheet s-contact" data-sheet data-contact style="z-index:5"></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="v1.js"></script>
+<script>
+  const { CLIENTS, CATS, art, esc } = NK;
+  statBrands.textContent = CLIENTS.length;
+  statPieces.textContent = CATS.reduce((a, c) => a + c.n, 0);
+
+  // The path: each role as a bar on a 2022 → end-2026 axis (decimal years).
+  const START = 2022, END = 2027;
+  const PATH = [
+    { co: "FYNXT", title: "Graphic Designer, then Design Marketing Specialist", from: 2025.08, to: 2026.95, now: true, years: "Feb 2025 — now",
+      text: "Product explainers, launch visuals and brand campaigns for a fintech audience, plus booth graphics and event collateral for the exhibition floor." },
+    { co: "Togwe", title: "Senior Graphic Designer & Motion Artist", from: 2023.0, to: 2025.08, years: "2023 — 2025",
+      text: "Joined as a graphic designer and moved into motion. Digital campaigns, animated graphics and video edits for gaming and sports brands." },
+    { co: "Satguru Travel", title: "Graphic Designer", from: 2022.35, to: 2023.0, years: "2022 — 2023",
+      text: "Travel brochures and itineraries, campaign visuals, and branding for events." },
+    { co: "Credo Planters", title: "Video Production Manager", from: 2022.08, to: 2022.4, years: "Feb — May 2022",
+      text: "3D product films, from scripting and animation through sound design and the final edit." },
+    { co: "Alone FX", title: "Founder & lead creative", from: 2022.0, to: 2026.95, now: true, years: "2022 — now",
+      text: "His own studio for branding and motion, plus freelance work for Zeebu, BigWaterProtocol and ABC Conclave." },
+  ];
+  const pct = (y) => ((y - START) / (END - START)) * 100;
+  lanes.innerHTML = PATH.map((r, i) => `
+    <div class="lane"><button type="button" class="bar${r.now ? " now" : ""}" data-i="${i}" style="left:${pct(r.from)}%;width:${pct(r.to) - pct(r.from)}%">
+      <b>${esc(r.co)}</b><span>${esc(r.title)}</span></button></div>`).join("");
+  const showRole = (i) => {
+    const r = PATH[i];
+    lanes.querySelectorAll(".bar").forEach((b) => b.classList.toggle("is-on", +b.dataset.i === i));
+    detail.innerHTML = `<b>${esc(r.co)}</b><p>${esc(r.text)}</p><span class="mono">${r.years}</span>`;
+  };
+  lanes.addEventListener("pointerover", (e) => { const b = e.target.closest(".bar"); if (b) showRole(+b.dataset.i); });
+  lanes.addEventListener("focusin", (e) => { const b = e.target.closest(".bar"); if (b) showRole(+b.dataset.i); });
+  showRole(0);
+
+  // The studio mark, drawn with the shared plate art. (Studio sheet hidden for now.)
+  // const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  // studioMark.innerHTML =art({ art: "brand", c: [tok("--ink"), tok("--paper"), tok("--ac")] }) + `<div class="crosses" aria-hidden="true"><i style="left:-18px;top:-18px"></i><i style="right:-18px;bottom:-18px"></i></div>`;
+
+  // The toolkit as a table of elements.
+  const TOOLS = [
+    ["Ps", "Photoshop", "Image editing", ["Print", "Campaign"]], ["Ai", "Illustrator", "Vector graphics", ["Branding", "Print"]],
+    ["Fg", "Figma", "UI and UX", ["UI/UX", "Exhibition"]], ["Ae", "After Effects", "Motion graphics", ["Motion", "Campaign"]],
+    ["Pr", "Premiere Pro", "Video editing", ["Video"]], ["Bl", "Blender", "3D and CGI", ["3D & CGI"]],
+    ["Ac", "AutoCAD", "Technical drawing", ["Exhibition"]], ["Mj", "Midjourney", "Concept exploration", ["Concept"]],
+  ];
+  table.innerHTML = TOOLS.map(([sym, name, tag, crafts], i) => `
+    <div class="el">
+      <div class="el__n mono"><span>${String(i + 1).padStart(2, "0")}</span><span>${esc(tag)}</span></div>
+      <div class="el__sym" aria-hidden="true">${sym}</div>
+      <div><div class="el__name">${esc(name)}</div><div class="el__crafts">${crafts.map((c) => `<i>${esc(c)}</i>`).join("")}</div></div>
+    </div>`).join("");
+
+  NKD.init({ page: "about" });
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · system prototype — Nitin Khatri</title>
+<meta name="theme-color" content="#f6f6f4">
+<script src="sys.js"></script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="sys.css">
+<link rel="stylesheet" href="sys-poster.css">
+<link rel="stylesheet" href="sys-spec.css">
+<link rel="stylesheet" href="sys-sequence.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <a class="wm" href="sys-home.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="sys-work.html">Work</a>
+    <a href="sys-about.html" class="hide-s">About</a>
+    <a class="hdr__mail" href="#contact">Email</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1 · The maker (opening) -->
+  <section class="sheet s-maker" data-sheet data-name="About" data-facts="Graphic & motion|India" style="z-index:1" aria-labelledby="about-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <figure class="f-pic portrait duo">
+        <img src="/assets/portrait-binary.webp" alt="Nitin Khatri, drawn in binary code" width="900" height="1110">
+        <div class="crosses" aria-hidden="true"><i></i><i></i></div>
+      </figure>
+      <header class="f-head">
+        <h1 class="f-title t-display t-long" id="about-h">Making images since <em>childhood.</em></h1>
+        <p class="f-lede t-lede">A graphic and motion designer from India. Print, brand, campaign, film, motion, 3D, exhibition, web and concept: nine crafts, practised as one.</p>
+        <p class="f-lede t-lede">Today he is Design Marketing Specialist at FYNXT, turning fintech products into film, feed and floor space. Alone FX is his own studio for branding and motion.</p>
+      </header>
+      <div class="f-body">
+        <dl class="stats">
+          <div><dt class="t-small grey">Crafts</dt><dd class="t-h2">9</dd></div>
+          <div><dt class="t-small grey">Formats</dt><dd class="t-h2">13</dd></div>
+          <div><dt class="t-small grey">Brands</dt><dd class="t-h2" id="statBrands"></dd></div>
+          <div><dt class="t-small grey">Pieces</dt><dd class="t-h2" id="statPieces"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · The path (statement) -->
+  <section class="sheet s-path" data-sheet data-name="Path" data-facts="5 roles|2022 – now" style="z-index:2" aria-labelledby="path-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="path-h">Many rooms, often at <em>once.</em></h2>
+        <p class="f-lede t-lede">Studio, in-house and freelance work have overlapped from the start. Point at a role for the detail.</p>
+      </header>
+      <div class="f-body path">
+        <div class="chart">
+          <div class="before">
+            <span class="t-data grey">Before 2022</span>
+            <div><b class="t-h3">Self-taught, by making.</b><p class="t-small grey">Sketchbooks first, then edits, posters and 3D, long before the job titles.</p></div>
+          </div>
+          <div class="lanes" id="lanes"></div>
+          <div class="axis" aria-hidden="true"><span class="t-data">2022</span><span class="t-data">2023</span><span class="t-data">2024</span><span class="t-data">2025</span><span class="t-data">2026</span></div>
+        </div>
+        <div class="detail" aria-live="polite" id="detail"></div>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · The studio (statement) -->
+  <section class="sheet s-studio" data-sheet data-name="Studio" data-facts="Alone FX|Since 2022" style="z-index:3" aria-labelledby="studio-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <div class="f-pic studio__mark" id="studioMark"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="studio-h">His own <em>studio</em></h2>
+        <p class="f-lede t-lede">Alone FX is where the side projects become identities, and the identities start to move.</p>
+      </header>
+      <div class="f-body">
+        <article class="letter" aria-label="Alone FX letterhead">
+          <div class="letter__top"><b class="t-h3">Alone FX</b><span class="t-small">Branding &amp; motion studio<br>India · worldwide</span></div>
+          <ul class="ledger" aria-label="Selected studio clients">
+            <li><b class="t-body">Zeebu</b><span class="t-body">Freelance</span></li>
+            <li><b class="t-body">BigWaterProtocol</b><span class="t-body">Freelance</span></li>
+            <li><b class="t-body">ABC Conclave</b><span class="t-body">Freelance</span></li>
+          </ul>
+          <p class="t-small grey">Social templates, infographics, presentations and event identity.</p>
+          <div class="letter__sign t-small"><span>Founder &amp; lead creative</span><span>N.K.</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 4 · The toolkit (statement) -->
+  <section class="sheet s-tools" data-sheet data-name="Toolkit" data-facts="8 tools" style="z-index:4" aria-labelledby="tools-h">
+    <div class="sheet__body f" data-sheet-body>
+      <div class="f-slug"></div>
+      <header class="f-head">
+        <h2 class="f-title t-h2" id="tools-h">Tools change. The eye <em>doesn’t.</em></h2>
+        <p class="f-lede t-lede">The software behind the nine crafts, and which crafts each one serves.</p>
+      </header>
+      <div class="f-body"><div class="table" id="table"></div></div>
+      <footer class="f-foot"><a class="go f-action t-body" href="sys-work.html">See it in the work →</a></footer>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5 · Contact (closing, mounted by sys-frame.js) -->
+  <section id="contact" class="sheet s-contact" data-sheet data-contact style="z-index:5"></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="sys-frame.js"></script>
+<script>
+  const { CLIENTS, CATS, art, esc } = NK;
+  statBrands.textContent = CLIENTS.length;
+  statPieces.textContent = CATS.reduce((a, c) => a + c.n, 0);
+
+  // The path: each role as a clip on a 2022 → end-2026 axis (decimal years).
+  const START = 2022, END = 2027, NOW = 2026.92; // today: December 2026
+  const PATH = [
+    { co: "FYNXT", title: "Graphic Designer, then Design Marketing Specialist", from: 2025.08, to: NOW, now: true, years: "Feb 2025 – now",
+      text: "Product explainers, launch visuals and brand campaigns for a fintech audience, plus booth graphics and event collateral for the exhibition floor." },
+    { co: "Togwe", title: "Senior Graphic Designer & Motion Artist", from: 2023.0, to: 2025.08, years: "2023 – 2025",
+      text: "Joined as a graphic designer and moved into motion. Digital campaigns, animated graphics and video edits for gaming and sports brands." },
+    { co: "Satguru Travel", title: "Graphic Designer", from: 2022.35, to: 2023.0, years: "2022 – 2023",
+      text: "Travel brochures and itineraries, campaign visuals, and branding for events." },
+    { co: "Credo Planters", title: "Video Production Manager", from: 2022.08, to: 2022.4, years: "Feb – May 2022",
+      text: "3D product films, from scripting and animation through sound design and the final edit." },
+    { co: "Alone FX", title: "Founder & lead creative", from: 2022.0, to: NOW, now: true, years: "2022 – now",
+      text: "His own studio for branding and motion, plus freelance work for Zeebu, BigWaterProtocol and ABC Conclave." },
+  ];
+  const pct = (y) => ((y - START) / (END - START)) * 100;
+  lanes.innerHTML = PATH.map((r, i) => `
+    <div class="lane"><button type="button" class="clip${r.now ? " now" : ""}" data-i="${i}" style="left:${pct(r.from)}%;width:${pct(r.to) - pct(r.from)}%" aria-pressed="false">
+      <b class="t-small">${esc(r.co)}</b><span class="t-small">${esc(r.title)}</span></button></div>`).join("")
+    + `<i class="now-line" style="left:${pct(NOW)}%" aria-hidden="true"><span class="t-data">Now</span></i>`;
+  const showRole = (i) => {
+    const r = PATH[i];
+    lanes.querySelectorAll(".clip").forEach((b) => { const on = +b.dataset.i === i; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+    detail.innerHTML = `<b class="t-h3">${esc(r.co)}</b><p class="t-body">${esc(r.text)}</p><span class="t-data grey">${r.years}</span>`;
+  };
+  lanes.addEventListener("pointerover", (e) => { const b = e.target.closest(".clip"); if (b) showRole(+b.dataset.i); });
+  lanes.addEventListener("focusin", (e) => { const b = e.target.closest(".clip"); if (b) showRole(+b.dataset.i); });
+  lanes.addEventListener("click", (e) => { const b = e.target.closest(".clip"); if (b) showRole(+b.dataset.i); });
+  showRole(0);
+
+  // The studio mark, drawn with the shared plate art in this system's own colours.
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  studioMark.innerHTML = art({ art: "brand", c: [tok("--ink"), tok("--paper"), tok("--ac")] }) + `<div class="crosses" aria-hidden="true"><i style="left:-18px;top:-18px"></i><i style="right:-18px;bottom:-18px"></i></div>`;
+
+  // The toolkit as a table of elements. Crafts are tags (plain text), never buttons.
+  const TOOLS = [
+    ["Ps", "Photoshop", "Image editing", ["Print", "Campaign"]], ["Ai", "Illustrator", "Vector graphics", ["Branding", "Print"]],
+    ["Fg", "Figma", "UI and UX", ["UI/UX", "Exhibition"]], ["Ae", "After Effects", "Motion graphics", ["Motion", "Campaign"]],
+    ["Pr", "Premiere Pro", "Video editing", ["Video"]], ["Bl", "Blender", "3D and CGI", ["3D & CGI"]],
+    ["Ac", "AutoCAD", "Technical drawing", ["Exhibition"]], ["Mj", "Midjourney", "Concept exploration", ["Concept"]],
+  ];
+  table.innerHTML = TOOLS.map(([sym, name, tag, crafts], i) => `
+    <div class="el">
+      <div class="el__n t-data"><span>${String(i + 1).padStart(2, "0")}</span><span>${esc(tag)}</span></div>
+      <div class="el__sym" aria-hidden="true">${sym}</div>
+      <div><div class="t-h3">${esc(name)}</div><div class="tags t-small">${crafts.map((c) => `<span>${esc(c)}</span>`).join("")}</div></div>
+    </div>`).join("");
+
+  NKD.init({ page: "about" });
+</script>
+</body>
+</html>

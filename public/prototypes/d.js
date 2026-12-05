@@ -23,7 +23,7 @@ window.NKD = (() => {
             <span aria-live="polite" class="mono" data-copied style="color:var(--ac)"></span>
           </div>
         </div>
-        <div class="contact__plate"><img src="/assets/desk-closeup.webp" alt=""></div>
+        <div class="contact__plate duo"><img src="/assets/desk-closeup.webp" alt=""></div>
         <footer class="contact__foot mono">
           <span>Nitin Khatri · India</span>
           <span>${page === "about" ? `<a href="d-work.html">All work →</a>` : `<a href="d-about.html">About Nitin →</a>`}</span>
@@ -51,7 +51,7 @@ window.NKD = (() => {
   function docY(el) {
     let y = 0, n = el;
     while (n && !n.matches("[data-sheet]")) { y += n.offsetTop; n = n.offsetParent; }
-    if (!n) return el.getBoundingClientRect().top + scrollY - 72;
+    if (!n || !n.parentElement) return el.getBoundingClientRect().top + scrollY - 72;
     const box = n.parentElement.classList.contains("pin-spacer") ? n.parentElement : n;
     return box.getBoundingClientRect().top + scrollY + y - (el === n ? 0 : 72);
   }

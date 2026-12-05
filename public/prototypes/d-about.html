@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D · About — Nitin Khatri prototype</title>
 <meta name="theme-color" content="#f2efe6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="d.css">
+<link rel="stylesheet" href="themes.css">
 <style>
   /* ================= 1 · The maker: portrait + statement ================= */
   .s-maker .sheet__body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: 2.4vh clamp(28px, 4vw, 72px); }
@@ -19,37 +18,37 @@
   .portrait .crosses i:nth-child(1) { left: -18px; top: -18px; } .portrait .crosses i:nth-child(2) { right: -18px; bottom: -18px; }
   .portrait figcaption { position: absolute; right: 0; bottom: -22px; color: var(--soft); }
   .maker__text { display: flex; flex-direction: column; justify-content: space-between; gap: 3vh; }
-  .maker__text h1 { font: 900 min(8.4vw, 13.5vh)/.86 "Archivo"; letter-spacing: -.04em; text-wrap: balance; }
+  .maker__text h1 { font: 900 min(8.4vw, 13.5vh)/.86 var(--f-head); letter-spacing: -.04em; text-wrap: balance; }
   .maker__text h1 em { font-style: normal; color: var(--ac); }
-  .maker__lede { font: 400 min(1.75vw, 2.8vh)/1.32 "Inter Tight"; letter-spacing: -.012em; max-width: 46ch; }
+  .maker__lede { font: 400 min(1.75vw, 2.8vh)/1.32 var(--f-text); letter-spacing: -.012em; max-width: 46ch; }
   .maker__lede + .maker__lede { color: var(--soft); font-size: min(1.35vw, 2.3vh); }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
   .stats div { padding: 12px 12px 0 0; }
-  .stats b { display: block; font: 900 min(4.2vw, 6.6vh)/1 "Archivo"; letter-spacing: -.03em; }
-  .stats b sup { font-size: .4em; color: var(--ac); vertical-align: 1.1em; }
+  .stats b { display: block; font: 900 min(4.2vw, 6.6vh)/1 var(--f-head); letter-spacing: -.03em; }
+  .stats b sup { font-size: .4em; color: var(--ac-text); vertical-align: 1.1em; }
 
   /* ================= 2 · The path: a production schedule of a career ================= */
   .s-path .sheet__body { gap: 2.6vh; }
   .path__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
-  .path__head h2 { font: 900 min(6.4vw, 10vh)/.88 "Archivo"; letter-spacing: -.035em; max-width: 14ch; }
+  .path__head h2 { font: 900 min(6.4vw, 10vh)/.88 var(--f-head); letter-spacing: -.035em; max-width: 14ch; }
   .path__head p { max-width: 34ch; color: var(--soft); text-align: right; }
   .chart { position: relative; flex: 1; display: grid; grid-template-columns: 18% 1fr; min-height: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .axis { position: absolute; left: 18%; right: 0; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
   .axis span { border-left: 1px dashed var(--rule); padding: 8px 0 0 8px; color: var(--soft); }
   .before { grid-row: 1 / -1; position: relative; border-right: 1px solid var(--ink); padding: 34px 16px 16px 0; display: flex; flex-direction: column; justify-content: space-between;
-    background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(23,38,42,.07) 7px 8px); }
-  .before b { font: 800 min(1.6vw, 2.6vh)/1.1 "Archivo"; letter-spacing: -.01em; }
+    background: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, var(--ink) 7%, transparent) 7px 8px); }
+  .before b { font: 800 min(1.6vw, 2.6vh)/1.1 var(--f-head); letter-spacing: -.01em; }
   .before p { color: var(--soft); font-size: 14px; }
   .lanes { position: relative; display: grid; grid-auto-rows: 1fr; padding-top: 34px; }
   .lane { position: relative; border-top: 1px solid var(--rule); }
   .bar { position: absolute; top: 18%; bottom: 18%; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--paper-2); border: 1px solid var(--ink); text-align: left; overflow: hidden; white-space: nowrap; transition: background .25s, color .25s; }
-  .bar b { font: 700 min(1.2vw, 2vh)/1 "Archivo"; }
+  .bar b { font: 700 min(1.2vw, 2vh)/1 var(--f-head); }
   .bar span { color: var(--soft); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
   .bar.now::after { content: ""; position: absolute; right: -1px; top: -1px; bottom: -1px; width: 6px; background: var(--ac); }
   .bar:hover, .bar.is-on { background: var(--ink); color: var(--paper); }
-  .bar:hover span, .bar.is-on span { color: rgba(242,239,230,.7); }
+  .bar:hover span, .bar.is-on span { color: color-mix(in srgb, var(--paper) 70%, transparent); }
   .path__detail { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: baseline; min-height: 3.2em; }
-  .path__detail b { font: 800 20px/1.1 "Archivo"; }
+  .path__detail b { font: 800 20px/1.1 var(--f-head); }
   .path__detail p { max-width: 70ch; }
   .path__detail span { color: var(--soft); }
 
@@ -60,9 +59,9 @@
   .letter { display: flex; flex-direction: column; gap: 2.4vh; border: 1px solid var(--ink); padding: clamp(18px, 2.4vw, 36px); background:
     linear-gradient(var(--paper), var(--paper)) padding-box; position: relative; }
   .letter__top { display: flex; justify-content: space-between; align-items: start; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
-  .letter__top b { font: 900 min(3vw, 4.8vh)/1 "Archivo"; letter-spacing: -.03em; }
+  .letter__top b { font: 900 min(3vw, 4.8vh)/1 var(--f-head); letter-spacing: -.03em; }
   .letter__top span { text-align: right; color: var(--soft); }
-  .letter h2 { font: 500 min(2.4vw, 3.8vh)/1.15 "Inter Tight"; letter-spacing: -.025em; max-width: 26ch; text-wrap: balance; }
+  .letter h2 { font: 500 min(2.4vw, 3.8vh)/1.15 var(--f-text); letter-spacing: -.025em; max-width: 26ch; text-wrap: balance; }
   .letter h2 em { font-style: normal; color: var(--ac); }
   .ledger { list-style: none; border-top: 1px solid var(--ink); margin-top: auto; }
   .ledger li { display: grid; grid-template-columns: minmax(140px, .8fr) 1.4fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
@@ -73,20 +72,20 @@
   /* ================= 4 · The toolkit: a table of elements ================= */
   .s-tools .sheet__body { gap: 2.6vh; }
   .tools__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
-  .tools__head h2 { font: 900 min(6.4vw, 10vh)/.88 "Archivo"; letter-spacing: -.035em; }
+  .tools__head h2 { font: 900 min(6.4vw, 10vh)/.88 var(--f-head); letter-spacing: -.035em; }
   .tools__head h2 em { font-style: normal; color: var(--ac); }
   .tools__head p { color: var(--soft); max-width: 32ch; text-align: right; }
   .table { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); min-height: 0; }
   .el { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .3s, color .3s; overflow: hidden; }
   .el__n { display: flex; justify-content: space-between; color: var(--soft); }
-  .el__sym { font: 900 min(7.4vw, 12vh)/.85 "Archivo"; letter-spacing: -.05em; }
+  .el__sym { font: 900 min(7.4vw, 12vh)/.85 var(--f-head); letter-spacing: -.05em; }
   .el__sym::first-letter { color: var(--ac); }
-  .el__name { font: 600 min(1.4vw, 2.3vh)/1.1 "Inter Tight"; }
+  .el__name { font: 600 min(1.4vw, 2.3vh)/1.1 var(--f-text); }
   .el__tag { color: var(--soft); font-size: 14px; }
   .el:hover { background: var(--ink); color: var(--paper); }
-  .el:hover .el__n, .el:hover .el__tag { color: rgba(242,239,230,.65); }
+  .el:hover .el__n, .el:hover .el__tag { color: color-mix(in srgb, var(--paper) 65%, transparent); }
   .el__crafts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-  .el__crafts i { font: 500 9px/1 "JetBrains Mono"; font-style: normal; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; padding: 4px 6px; border-radius: 99px; opacity: .6; }
+  .el__crafts i { font: 500 9px/1 var(--f-label); font-style: normal; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; padding: 4px 6px; border-radius: 99px; opacity: .6; }
 
   @media (max-width: 860px) {
     .s-maker .sheet__body, .s-studio .sheet__body { grid-template-columns: 1fr; }
@@ -122,7 +121,7 @@
   <section class="sheet s-maker" data-sheet style="z-index:1" aria-labelledby="about-h">
     <div class="sheet__body" data-sheet-body>
       <div class="eyebrow"><span class="mono">About</span><span class="mono soft">Graphic &amp; motion · India</span></div>
-      <figure class="portrait">
+      <figure class="portrait duo">
         <img src="/assets/portrait-binary.webp" alt="Nitin Khatri, drawn in binary code">
         <div class="crosses" aria-hidden="true"><i></i><i></i></div>
         <figcaption class="mono">Self-portrait · binary</figcaption>
@@ -241,7 +240,8 @@
   showRole(0);
 
   // The studio mark, drawn with the shared plate art.
-  studioMark.innerHTML = art({ art: "brand", c: ["#17262a", "#f2efe6", "#e85a1e"] }) + `<div class="crosses" aria-hidden="true"><i style="left:-18px;top:-18px"></i><i style="right:-18px;bottom:-18px"></i></div>`;
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  studioMark.innerHTML = art({ art: "brand", c: [tok("--ink"), tok("--paper"), tok("--ac")] }) + `<div class="crosses" aria-hidden="true"><i style="left:-18px;top:-18px"></i><i style="right:-18px;bottom:-18px"></i></div>`;
 
   // The toolkit as a table of elements.
   const TOOLS = [

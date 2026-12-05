@@ -79,8 +79,10 @@
   .table { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); min-height: 0; }
   .el { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .3s, color .3s; overflow: hidden; }
   .el__n { display: flex; justify-content: space-between; color: var(--soft); }
-  .el__sym { font: 900 min(7.4vw, 12vh)/.85 var(--f-head); letter-spacing: -.05em; }
-  .el__sym::first-letter { color: var(--ac); }
+  /* the tool's own icon, so it reads at a glance; all sit on one baseline, scaled to the same height */
+  .el__icon { display: flex; align-items: flex-end; height: min(6vw, 9.6vh); }
+  .el__icon svg { height: 100%; width: auto; max-width: 100%; transition: scale .45s var(--e); transform-origin: 0 100%; }
+  .el:hover .el__icon svg { scale: 1.06; }
   .el__name { font: 600 min(1.4vw, 2.3vh)/1.1 var(--f-text); }
   .el__tag { color: var(--soft); font-size: 14px; }
   .el:hover { background: var(--ink); color: var(--paper); }
@@ -102,7 +104,7 @@
     .bar { position: static; margin: 8px 0; width: auto !important; }
     .path__detail { grid-template-columns: 1fr; }
     .letter__top b { font-size: 26px; } .letter h2 { font-size: 22px; }
-    .table { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; flex: none; } .el { min-height: 180px; } .el__sym { font-size: 64px; } .el__name { font-size: 16px; }
+    .table { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; flex: none; } .el { min-height: 180px; } .el__icon { height: 52px; } .el__name { font-size: 16px; }
   }
 </style>
 </head>
@@ -208,6 +210,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="shared.js"></script>
+<script src="tool-icons.js"></script>
 <script src="v1.js"></script>
 <script>
   const { CLIENTS, CATS, art, esc } = NK;
@@ -247,15 +250,15 @@
 
   // The toolkit as a table of elements.
   const TOOLS = [
-    ["Ps", "Photoshop", "Image editing", ["Print", "Campaign"]], ["Ai", "Illustrator", "Vector graphics", ["Branding", "Print"]],
-    ["Fg", "Figma", "UI and UX", ["UI/UX", "Exhibition"]], ["Ae", "After Effects", "Motion graphics", ["Motion", "Campaign"]],
-    ["Pr", "Premiere Pro", "Video editing", ["Video"]], ["Bl", "Blender", "3D and CGI", ["3D & CGI"]],
-    ["Ac", "AutoCAD", "Technical drawing", ["Exhibition"]], ["Mj", "Midjourney", "Concept exploration", ["Concept"]],
+    ["Photoshop", "Image editing", ["Print", "Campaign"]], ["Illustrator", "Vector graphics", ["Branding", "Print"]],
+    ["Figma", "UI and UX", ["UI/UX", "Exhibition"]], ["After Effects", "Motion graphics", ["Motion", "Campaign"]],
+    ["Premiere Pro", "Video editing", ["Video"]], ["Blender", "3D and CGI", ["3D & CGI"]],
+    ["AutoCAD", "Technical drawing", ["Exhibition"]], ["Midjourney", "Concept exploration", ["Concept"]],
   ];
-  table.innerHTML = TOOLS.map(([sym, name, tag, crafts], i) => `
+  table.innerHTML = TOOLS.map(([name, tag, crafts], i) => `
     <div class="el">
       <div class="el__n mono"><span>${String(i + 1).padStart(2, "0")}</span><span>${esc(tag)}</span></div>
-      <div class="el__sym" aria-hidden="true">${sym}</div>
+      <div class="el__icon">${toolIcon(name)}</div>
       <div><div class="el__name">${esc(name)}</div><div class="el__crafts">${crafts.map((c) => `<i>${esc(c)}</i>`).join("")}</div></div>
     </div>`).join("");
 

@@ -16,8 +16,7 @@
   .s-maker .eyebrow { grid-column: 1 / -1; }
   .portrait { position: relative; min-height: 0; }
   .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-  .portrait .crosses i:nth-child(1) { left: -18px; top: -18px; } .portrait .crosses i:nth-child(2) { right: -18px; bottom: -18px; }
-  .portrait figcaption { position: absolute; right: 0; bottom: -22px; color: var(--soft); }
+  .portrait figcaption { position: absolute; left: 0; top: calc(100% + 14px); color: var(--soft); }
   .maker__text { display: flex; flex-direction: column; justify-content: space-between; gap: 3vh; }
   /* page title: the same poster voice as the home and work titles */
   .maker__text h1 { font: var(--poster-w) calc(min(9.6vw, 14.4vh) * var(--poster-k))/calc(.84 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
@@ -48,10 +47,11 @@
   .bar span { color: var(--soft); font-size: var(--fs-small); overflow: hidden; text-overflow: ellipsis; }
   .bar.now::after { content: ""; position: absolute; right: -1px; top: -1px; bottom: -1px; width: 6px; background: var(--ac); }
   .bar:hover, .bar.is-on { background: var(--ink); color: var(--paper); }
+  .bar.narrow { overflow: visible; } .bar.narrow b { position: absolute; left: calc(100% + 10px); color: var(--ink); }
   .bar:hover span, .bar.is-on span { color: color-mix(in srgb, var(--paper) 70%, transparent); }
   .path__detail { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: baseline; min-height: 3.2em; }
   .path__detail b { font: 800 var(--fs-lede)/1.1 var(--f-head); }
-  .path__detail p { max-width: 70ch; }
+  .path__detail p { max-width: 70ch; } .path__detail strong { font-weight: 600; }
   .path__detail span { color: var(--soft); }
 
   /* ================= 3 · The studio: Alone FX as a letterhead ================= */
@@ -89,7 +89,7 @@
   .el:hover { background: var(--ink); color: var(--paper); }
   .el:hover .el__n, .el:hover .el__tag { color: color-mix(in srgb, var(--paper) 65%, transparent); }
   .el__crafts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-  .el__crafts i { font: 500 var(--fs-label)/1 var(--f-label); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 99px; }
+  .el__crafts i { font: 500 var(--fs-label)/1 var(--f-label); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--rule); padding: 5px 8px; }
   .el:hover .el__crafts i { color: color-mix(in srgb, var(--paper) 70%, transparent); border-color: color-mix(in srgb, var(--paper) 30%, transparent); }
 
   @media (max-width: 860px) {
@@ -104,6 +104,7 @@
     .before { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--ink); padding: 16px; }
     .lanes { padding-top: 0; grid-auto-rows: auto; grid-template-columns: minmax(0, 1fr); }
     .bar { position: static; margin: 8px 0; width: 100% !important; }
+    .bar.narrow { overflow: hidden; } .bar.narrow b { position: static; color: inherit; }
     .path__detail { grid-template-columns: 1fr; }
     .letter__top b { font-size: 26px; } .letter h2 { font-size: 22px; }
     .table { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; flex: none; } .el { min-height: 180px; } .el__icon { height: 52px; }
@@ -128,7 +129,7 @@
       <div class="eyebrow"><span class="mono">Profile</span></div>
       <figure class="portrait duo">
         <img src="../../assets/portrait-binary.webp" alt="Nitin Khatri, drawn in binary code">
-        <div class="crosses" aria-hidden="true"><i></i><i></i></div>
+        <div class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <figcaption class="mono">Self-portrait · binary</figcaption>
       </figure>
       <div class="maker__text">
@@ -138,7 +139,7 @@
           <p class="maker__lede" style="margin-top:1.6vh">Today he is Design Marketing Specialist at FYNXT, turning fintech products into film, feed and floor space. Alone FX is his own studio for branding and motion.</p>
         </div>
         <div class="stats">
-          <div><b>09</b><span class="mono soft">Disciplines</span></div>
+          <div><b>9</b><span class="mono soft">Disciplines</span></div>
           <div><b>13</b><span class="mono soft">Formats</span></div>
           <div><b id="statBrands"></b><span class="mono soft">Brands</span></div>
           <div><b id="statPieces"></b><span class="mono soft">Pieces</span></div>
@@ -235,12 +236,12 @@
   ];
   const pct = (y) => ((y - START) / (END - START)) * 100;
   lanes.innerHTML = PATH.map((r, i) => `
-    <div class="lane"><button type="button" class="bar${r.now ? " now" : ""}" data-i="${i}" style="left:${pct(r.from)}%;width:${pct(r.to) - pct(r.from)}%">
-      <b>${esc(r.co)}</b><span>${esc(r.title)}</span></button></div>`).join("");
+    <div class="lane"><button type="button" class="bar${r.now ? " now" : ""}${pct(r.to) - pct(r.from) < 9 ? " narrow" : ""}" data-i="${i}" style="left:${pct(r.from)}%;width:${pct(r.to) - pct(r.from)}%">
+      <b>${esc(r.co)}</b></button></div>`).join("");
   const showRole = (i) => {
     const r = PATH[i];
     lanes.querySelectorAll(".bar").forEach((b) => b.classList.toggle("is-on", +b.dataset.i === i));
-    detail.innerHTML = `<b>${esc(r.co)}</b><p>${esc(r.text)}</p><span class="mono">${r.years}</span>`;
+    detail.innerHTML = `<b>${esc(r.co)}</b><p><strong>${esc(r.title)}.</strong> ${esc(r.text)}</p><span class="mono">${r.years}</span>`;
   };
   lanes.addEventListener("pointerover", (e) => { const b = e.target.closest(".bar"); if (b) showRole(+b.dataset.i); });
   lanes.addEventListener("focusin", (e) => { const b = e.target.closest(".bar"); if (b) showRole(+b.dataset.i); });

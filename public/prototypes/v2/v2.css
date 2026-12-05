@@ -38,10 +38,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--ink); color: var(--paper); padding: 8px 12px; }
 .mono { font: var(--label-w) var(--fs-label)/1.3 var(--f-label); letter-spacing: var(--label-ls); text-transform: uppercase; }
 .soft { color: var(--soft); }
-.eyebrow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+/* Running head: section name, a hairline, one fact. Reads like the head of a printed page and ties the
+   labels to both margins, so nothing floats. The fact is a count, a date range or a key; never an instruction. */
+.eyebrow { display: flex; align-items: center; gap: 14px; }
+.eyebrow > :first-child { flex: none; }
+.eyebrow::after { content: ""; flex: 1; min-width: 24px; height: 1px; background: var(--rule); order: 1; }
+.eyebrow > :nth-child(2) { order: 2; min-width: 0; text-align: right; }
 .eyebrow h2 { font-weight: 500; }
-/* tags: formats, disciplines. Mono caps at the label floor, soft, on a hairline */
-.tag { font: 500 var(--fs-label)/1 var(--f-label); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 99px; white-space: nowrap; }
+/* Shape says what it does. Round = you can press it (pill buttons, segmented toggles, the rail, media circles).
+   Square = you read it (tags, frames, bars, cards). A visitor never has to guess which is which. */
+.tag { font: 500 var(--fs-label)/1 var(--f-label); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 0; white-space: nowrap; }
+/* segmented toggle: one shape everywhere; the current option is filled ink */
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ink); border-radius: 99px; }
+.seg button { height: 30px; padding: 0 12px; border-radius: 99px; color: var(--soft); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .ul { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .cta { font: 500 var(--fs-body)/1 var(--f-text); border-bottom: 2px solid var(--ac); padding-bottom: 6px; white-space: nowrap; }
 .cta:hover { color: var(--ac-text); }
@@ -53,7 +64,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hdr nav a:not(.pill) { position: relative; }
 .hdr nav a:not(.pill)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; scale: 0 1; transform-origin: right; transition: scale .4s var(--e); }
 .hdr nav a:hover::after, .hdr nav a[aria-current]::after { scale: 1 1; transform-origin: left; }
-.pill { border: 1px solid currentColor; padding: 9px 14px; border-radius: 99px; }
+.pill { display: inline-flex; align-items: center; height: 36px; border: 1px solid currentColor; padding: 0 16px; border-radius: 99px; }
 
 /* cursor-following preview */
 .peek { position: fixed; left: 0; top: 0; width: 340px; aspect-ratio: 4/3; pointer-events: none; z-index: 30; overflow: hidden;
@@ -72,6 +83,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .crosses i { position: absolute; width: 14px; height: 14px; pointer-events: none; }
 .crosses i::before, .crosses i::after { content: ""; position: absolute; background: var(--mark); opacity: .6; }
 .crosses i::before { left: 6.5px; top: 0; width: 1px; height: 14px; } .crosses i::after { top: 6.5px; left: 0; height: 1px; width: 14px; }
+/* registration marks frame a plate (a picture shown as a printed piece): all four corners, centred on the corner */
+.crosses i:nth-child(1) { left: -7px; top: -7px; } .crosses i:nth-child(2) { right: -7px; top: -7px; }
+.crosses i:nth-child(3) { left: -7px; bottom: -7px; } .crosses i:nth-child(4) { right: -7px; bottom: -7px; }
 
 /* ================= Contact: the same light closing sheet on every page ================= */
 .s-contact .sheet__body { padding-bottom: 0; }
@@ -81,7 +95,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mailrow { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
 .mail { display: inline-block; font: 500 min(3vw, 5vh)/1 var(--f-text); letter-spacing: -.02em; border-bottom: 2px solid var(--ac); padding-bottom: 6px; }
 .mail:hover { color: var(--ac-text); }
-.copy { border: 1px solid var(--rule); border-radius: 99px; padding: 10px 16px; }
+.copy { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--rule); border-radius: 99px; padding: 0 16px; }
 .copy:hover { border-color: var(--ink); }
 .contact__plate { position: relative; flex: 1; min-height: 160px; margin: 4vh calc(var(--g) * -1) 0; overflow: hidden; border-top: 1px solid var(--ink); }
 .contact__plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }

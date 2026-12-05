@@ -25,7 +25,7 @@ window.NKD = (() => {
           </div>
         </div>
         <div class="contact__plate"><img src="../../assets/desk-closeup.webp" alt="" width="1600" height="1000"></div>
-        <footer class="contact__foot mono"><span>Nitin Khatri · India</span><span>${other}</span><span>© 2026</span></footer>
+        <footer class="contact__foot mono"><span>Nitin Khatri</span><span>${other}</span><span>© 2026</span></footer>
       </div>`;
     el.setAttribute("aria-labelledby", "c-h");
     const out = el.querySelector("[data-copied]");

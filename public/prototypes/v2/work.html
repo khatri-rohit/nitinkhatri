@@ -14,14 +14,15 @@
   /* ---------- Cover: a printed catalogue's title page + contents ---------- */
   .s-cover .sheet__body { gap: clamp(14px, 2.4vh, 32px); }
   /* proof sheet: one frame from every format, numbered like a contact print */
-  .proof { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; margin-top: clamp(8px, 3vh, 32px); }
-  .proof a { display: grid; gap: 6px; }
+  .proof { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; margin-top: clamp(8px, 3vh, 32px); }
+  .proof a { display: grid; gap: 6px; align-content: start; min-width: 0; }
   .proof .fr { position: relative; aspect-ratio: 4 / 5; overflow: hidden; outline: 1px solid var(--rule); }
   .proof .fr .art { transition: transform .6s var(--e); }
   .proof a:hover .fr .art, .proof a:focus-visible .fr .art { transform: scale(1.06); }
-  .proof .cap { display: flex; justify-content: space-between; font-size: var(--fs-label); color: var(--soft); }
+  .proof .cap { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; height: 2.4em; overflow: hidden; font: 400 var(--fs-small)/1.2 var(--f-text); letter-spacing: 0; text-transform: none; color: var(--soft); }
   .proof a:hover .cap { color: var(--ac-text); }
   .proof__head { display: flex; justify-content: space-between; margin-top: 10px; color: var(--soft); }
+  .proof__head span:first-child, .contents__head span:first-child { color: var(--ink); }
   .cover { margin-top: auto; display: grid; grid-template-columns: 1fr minmax(260px, 30%); align-items: end; gap: 32px; }
   .cover h1 { font: var(--poster-w) calc(min(16.6vw, 24vh) * var(--poster-k))/calc(.8 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-shadow: var(--poster-shadow); text-transform: uppercase; letter-spacing: -.01em; }
   .cover__side { display: grid; gap: 18px; padding-bottom: 6px; }
@@ -29,7 +30,7 @@
   .cover__side .cta { justify-self: start; }
 
   .kind { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ink); border-radius: 99px; justify-self: start; }
-  .kind button { padding: 7px 12px; border-radius: 99px; color: var(--soft); }
+  .kind button { height: 30px; padding: 0 12px; border-radius: 99px; color: var(--soft); }
   .kind button:hover { color: var(--ink); }
   .kind button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
@@ -95,9 +96,7 @@
   .lb__top, .lb__bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .lb__stage { position: relative; display: grid; place-items: center; min-height: 0; container-type: size; }
   .lb__media { position: relative; width: min(100cqw - 48px, (100cqh - 48px) * var(--r)); aspect-ratio: var(--ar); box-shadow: 0 30px 60px var(--shadow); }
-  .lb__media .crosses i:nth-child(1) { left: -24px; top: -24px; } .lb__media .crosses i:nth-child(2) { right: -24px; top: -24px; }
-  .lb__media .crosses i:nth-child(3) { left: -24px; bottom: -24px; } .lb__media .crosses i:nth-child(4) { right: -24px; bottom: -24px; }
-  .lb button { border: 1px solid var(--rule); border-radius: 99px; padding: 10px 16px; }
+  .lb button { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--rule); border-radius: 99px; padding: 0 16px; }
   .lb button:hover { border-color: var(--ink); }
   .lb__cap { text-align: center; display: grid; gap: 4px; }
   .lb__cap b { font-weight: 600; font-size: var(--fs-lede); }
@@ -105,7 +104,7 @@
 
   @media (max-width: 1100px) { .toc { grid-template-columns: repeat(2, 1fr); } .toc li:nth-child(3) { border-top: 1px solid var(--rule); } }
   @media (max-width: 860px) {
-    .proof { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+    .proof { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); } .proof .cap { display: none; }
     .cover { grid-template-columns: 1fr; margin-top: 4vh; } .cover h1 { font-size: calc(27vw * var(--poster-k)); }
     .toc { grid-template-columns: 1fr; } .toc li:nth-child(2) { border-top: 1px solid var(--rule); }
     .disc__head { grid-template-columns: 1fr; gap: 14px; } .disc__n { font-size: calc(34vw * var(--poster-k)); }
@@ -133,7 +132,6 @@
   <section class="sheet s-cover" data-sheet style="z-index:1" aria-labelledby="w-h">
     <div class="sheet__body" data-sheet-body>
       <div class="eyebrow"><span class="mono">Archive</span><span class="mono soft">2022 — 2026</span></div>
-      <div class="proof__head mono"><span>Proof sheet</span><span>One frame from every format</span></div>
       <div class="proof mono" id="proof"></div>
       <div class="cover">
         <h1 id="w-h">All work</h1>
@@ -221,7 +219,7 @@
     proof.style.setProperty("--n", fmts.length);
     proof.innerHTML = fmts.map((c, i) => `<a href="#${c.slug}" aria-label="${esc(c.name)}, ${c.n} pieces">
         <span class="fr">${art(pieces(c)[0])}</span>
-        <span class="cap"><span>${String(i + 1).padStart(2, "0")}</span><span>${c.video ? "▶" : ""}</span></span>
+        <span class="cap">${c.video ? "▶ " : ""}${esc(c.name)}</span>
       </a>`).join("");
 
     railList.innerHTML = shown.map(({ k }) => `<li><a href="#d-${k.n}" data-n="${k.n}">${k.n}<span class="nm">${esc(k.short)}</span></a></li>`).join("");
@@ -237,8 +235,8 @@
             <span class="disc__n" aria-hidden="true">${k.n}</span>
             <div class="disc__title"><h2 id="h-${k.n}">${esc(k.name)}</h2><p>${esc(k.desc)}</p></div>
             <dl class="disc__meta mono">
-              <div><dt>Formats</dt><dd>${String(cats.length).padStart(2, "0")}</dd></div>
-              <div><dt>Pieces</dt><dd>${String(n).padStart(2, "0")}</dd></div>
+              <div><dt>Formats</dt><dd>${cats.length}</dd></div>
+              <div><dt>Pieces</dt><dd>${n}</dd></div>
               <div><dt>Kind</dt><dd>${kindOf(cats)}</dd></div>
             </dl>
           </header>
@@ -316,7 +314,7 @@
     lbMedia.innerHTML = art(p) + (c.video ? PLAY : "") + `<span class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
     lbTitle.textContent = `${p.client} — ${p.title}`;
     lbMeta.textContent = `${k.n} ${k.short} · ${c.name} · ${p.year}`;
-    lbCount.textContent = `${String(at + 1).padStart(2, "0")} / ${flat.length}`;
+    lbCount.textContent = `${at + 1} / ${flat.length}`;
     if (!lb.open) lb.showModal();
   };
   discs.addEventListener("click", (e) => { const b = e.target.closest(".piece"); if (b) openAt(+b.dataset.i); });

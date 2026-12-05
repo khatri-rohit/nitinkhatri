@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Nitin Khatri</title>
+<meta name="theme-color" content="#f2efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="v2.css">
+<style>
+  /* ---------- Cover: a printed catalogue's title page + contents ---------- */
+  .s-cover .sheet__body { gap: clamp(14px, 2.4vh, 32px); }
+  /* proof sheet: one frame from every format, numbered like a contact print */
+  .proof { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; margin-top: clamp(8px, 3vh, 32px); }
+  .proof a { display: grid; gap: 6px; }
+  .proof .fr { position: relative; aspect-ratio: 4 / 5; overflow: hidden; outline: 1px solid var(--rule); }
+  .proof .fr .art { transition: transform .6s var(--e); }
+  .proof a:hover .fr .art, .proof a:focus-visible .fr .art { transform: scale(1.06); }
+  .proof .cap { display: flex; justify-content: space-between; font-size: var(--fs-label); color: var(--soft); }
+  .proof a:hover .cap { color: var(--ac-text); }
+  .proof__head { display: flex; justify-content: space-between; margin-top: 10px; color: var(--soft); }
+  .cover { margin-top: auto; display: grid; grid-template-columns: 1fr minmax(260px, 30%); align-items: end; gap: 32px; }
+  .cover h1 { font: var(--poster-w) calc(min(16.6vw, 24vh) * var(--poster-k))/calc(.8 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-shadow: var(--poster-shadow); text-transform: uppercase; letter-spacing: -.01em; }
+  .cover__side { display: grid; gap: 18px; padding-bottom: 6px; }
+  .cover__lede { font: 400 var(--fs-lede)/1.3 var(--f-text); letter-spacing: -.01em; }
+  .cover__side .cta { justify-self: start; }
+
+  .kind { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ink); border-radius: 99px; justify-self: start; }
+  .kind button { padding: 7px 12px; border-radius: 99px; color: var(--soft); }
+  .kind button:hover { color: var(--ink); }
+  .kind button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  .contents { border-top: 1px solid var(--ink); padding-top: 12px; }
+  .contents__head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .toc { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--g); }
+  .toc li { border-top: 1px solid var(--rule); }
+  .toc li:nth-child(-n+3) { border-top: 0; }
+  .toc a, .toc .off { display: grid; grid-template-columns: 2.4em auto 1fr auto; align-items: baseline; padding: 8px 0 7px; }
+  .toc .n { color: var(--ac-text); }
+  .toc .nm { font: 500 var(--fs-lede)/1.15 var(--f-text); letter-spacing: -.01em; text-transform: none; }
+  .toc .lead { border-bottom: 1px dotted var(--soft); margin: 0 10px; translate: 0 -4px; opacity: .6; }
+  .toc .ct { font: 500 var(--fs-label)/1 var(--f-label); font-variant-numeric: tabular-nums; }
+  .toc .fm { grid-column: 2 / -1; font-size: var(--fs-label); color: var(--soft); margin-top: 4px; }
+  .toc a:hover .nm, .toc a:focus-visible .nm { color: var(--ac-text); }
+  .toc .off { opacity: .32; }
+
+  /* ---------- One sheet per discipline ---------- */
+  .disc__head { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(20px, 3vw, 48px); align-items: end; padding-bottom: clamp(20px, 3vh, 32px); border-bottom: 1px solid var(--ink); margin-top: clamp(8px, 4vh, 48px); }
+  .disc__n { font: var(--poster-w) calc(min(17vw, 30vh) * var(--poster-k))/calc(.74 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-shadow: var(--poster-shadow); color: var(--ac); letter-spacing: -.02em; }
+  .disc__title { display: grid; gap: 12px; align-self: end; }
+  .disc__title h2 { font: 900 var(--fs-h2)/.9 var(--f-head); letter-spacing: -.035em; max-width: 14ch; }
+  .disc__title p { color: var(--soft); max-width: 46ch; font-size: var(--fs-lede); line-height: 1.38; }
+  .disc__meta { display: grid; gap: 6px; align-self: end; min-width: 180px; }
+  .disc__meta div { display: flex; justify-content: space-between; gap: 18px; }
+  .disc__meta dt { color: var(--soft); }
+
+  .run { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: clamp(20px, 3vw, 48px); padding-block: clamp(36px, 6vh, 72px); border-bottom: 1px solid var(--rule); }
+  .run__side { align-self: start; position: sticky; top: 96px; display: grid; gap: 10px; }
+  .run__side h3 { font: 800 var(--fs-h3)/1.05 var(--f-head); letter-spacing: -.025em; }
+  .run__meta { display: grid; gap: 4px; color: var(--soft); }
+  .run__grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 24px 16px; align-content: start; }
+  .piece { text-align: left; display: grid; gap: 8px; }
+  .piece__media { position: relative; overflow: hidden; }
+  .piece__media .art { transition: transform .8s var(--e); }
+  .piece:hover .piece__media .art, .piece:focus-visible .piece__media .art { transform: scale(1.04); }
+  .piece__cap { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-small); }
+  .piece__cap span { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 6; width: 54px; height: 54px; border-radius: 50%; background: color-mix(in srgb, var(--paper) 92%, transparent); display: grid; place-items: center; transition: scale .3s var(--e); }
+  .play svg { width: 18px; fill: var(--ink); margin-left: 3px; }
+  .piece:hover .play { scale: 1.12; }
+  .disc__next { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; margin-top: auto; color: var(--soft); }
+  .disc__next a { color: var(--ink); } .disc__next a:hover { color: var(--ac-text); }
+
+  /* ---------- Contents rail: the catalogue's running index, docked at the bottom ---------- */
+  .rail { position: fixed; left: 50%; bottom: 16px; z-index: 40; translate: -50% calc(100% + 24px); display: flex; align-items: center; gap: 6px;
+    background: var(--paper); border: 1px solid var(--ink); border-radius: 99px; padding: 4px; box-shadow: 0 14px 40px var(--shadow); transition: translate .5s var(--e); max-width: calc(100vw - 2 * var(--g)); }
+  .rail.on { translate: -50% 0; }
+  .rail ol { list-style: none; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .rail a { display: block; padding: 8px 10px; border-radius: 99px; color: var(--soft); white-space: nowrap; }
+  .rail a:hover { color: var(--ink); }
+  .rail a .nm { display: none; }
+  .rail a[aria-current] { background: var(--ink); color: var(--paper); }
+  .rail a[aria-current] .nm { display: inline; margin-left: 8px; }
+  .rail .kind { border-color: var(--rule); flex: none; }
+  .rail .kind button { padding: 6px 10px; }
+  .rail__sep { width: 1px; align-self: stretch; margin: 6px 2px; background: var(--rule); flex: none; }
+
+  /* ---------- Viewer: on paper, like every other page; crop marks frame the piece ---------- */
+  dialog { border: 0; padding: 0; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+  dialog::backdrop { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+  .lb { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: 18px var(--g); gap: 28px; }
+  .lb__top, .lb__bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .lb__stage { position: relative; display: grid; place-items: center; min-height: 0; container-type: size; }
+  .lb__media { position: relative; width: min(100cqw - 48px, (100cqh - 48px) * var(--r)); aspect-ratio: var(--ar); box-shadow: 0 30px 60px var(--shadow); }
+  .lb__media .crosses i:nth-child(1) { left: -24px; top: -24px; } .lb__media .crosses i:nth-child(2) { right: -24px; top: -24px; }
+  .lb__media .crosses i:nth-child(3) { left: -24px; bottom: -24px; } .lb__media .crosses i:nth-child(4) { right: -24px; bottom: -24px; }
+  .lb button { border: 1px solid var(--rule); border-radius: 99px; padding: 10px 16px; }
+  .lb button:hover { border-color: var(--ink); }
+  .lb__cap { text-align: center; display: grid; gap: 4px; }
+  .lb__cap b { font-weight: 600; font-size: var(--fs-lede); }
+  .lb__cap span { color: var(--soft); }
+
+  @media (max-width: 1100px) { .toc { grid-template-columns: repeat(2, 1fr); } .toc li:nth-child(3) { border-top: 1px solid var(--rule); } }
+  @media (max-width: 860px) {
+    .proof { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+    .cover { grid-template-columns: 1fr; margin-top: 4vh; } .cover h1 { font-size: calc(27vw * var(--poster-k)); }
+    .toc { grid-template-columns: 1fr; } .toc li:nth-child(2) { border-top: 1px solid var(--rule); }
+    .disc__head { grid-template-columns: 1fr; gap: 14px; } .disc__n { font-size: calc(34vw * var(--poster-k)); }
+    .disc__meta { grid-template-columns: repeat(3, auto); justify-content: start; } .disc__meta div { display: flex; gap: 8px; }
+    .run { grid-template-columns: 1fr; } .run__side { position: static; }
+    .run__grid { --cols: 2 !important; }
+    .rail { left: 10px; right: 10px; bottom: 10px; translate: 0 calc(100% + 24px); max-width: none; } .rail.on { translate: 0 0; }
+    .rail ol { flex: 1; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rail, .piece__media .art { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#d-01">Skip to the work</a>
+<header class="hdr">
+  <a class="wm" href="index.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="work.html">Work</a>
+    <a href="about.html" class="hide-s">About</a>
+    <a class="pill" href="#contact">Email</a>
+  </nav>
+</header>
+
+<main>
+  <section class="sheet s-cover" data-sheet style="z-index:1" aria-labelledby="w-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">Archive</span><span class="mono soft">2022 — 2026</span></div>
+      <div class="proof__head mono"><span>Proof sheet</span><span>One frame from every format</span></div>
+      <div class="proof mono" id="proof"></div>
+      <div class="cover">
+        <h1 id="w-h">All work</h1>
+        <div class="cover__side">
+          <p class="cover__lede" id="lede"></p>
+          <div class="kind mono" role="group" aria-label="Show" data-kind></div>
+          <a class="cta" href="index.html#work">Selected case studies →</a>
+        </div>
+      </div>
+      <nav class="contents" aria-labelledby="toc-h">
+        <div class="contents__head mono"><span id="toc-h">Contents</span><span class="soft">By discipline · pieces</span></div>
+        <ol class="toc mono" id="toc"></ol>
+      </nav>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <div id="discs"></div>
+
+  <section id="contact" class="sheet s-contact" data-sheet data-contact style="z-index:30"></section>
+</main>
+
+<nav class="rail mono" id="rail" aria-label="Disciplines" aria-hidden="true" inert>
+  <ol id="railList"></ol>
+  <span class="rail__sep" aria-hidden="true"></span>
+  <div class="kind" role="group" aria-label="Show" data-kind></div>
+</nav>
+
+<dialog id="lb" aria-label="Work viewer">
+  <div class="lb">
+    <div class="lb__top"><span class="mono" id="lbCount"></span><button type="button" id="lbClose" class="mono">Close (Esc)</button></div>
+    <div class="lb__stage"><div class="lb__media" id="lbMedia"></div></div>
+    <div class="lb__bot">
+      <button type="button" id="lbPrev" aria-label="Previous piece">←</button>
+      <div class="lb__cap"><b id="lbTitle"></b><span class="mono" id="lbMeta"></span></div>
+      <button type="button" id="lbNext" aria-label="Next piece">→</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="v2.js"></script>
+<script>
+  const { DISC, CATS, pieces, art, esc } = NK;
+  const catBy = (s) => CATS.find((c) => c.slug === s);
+  const KINDS = [["all", "All"], ["stills", "Stills"], ["motion", "Motion"]];
+  const fits = (c) => kind === "all" || (kind === "motion") === !!c.video;
+  const kindOf = (cats) => { const v = cats.filter((c) => c.video).length; return v === 0 ? "Stills" : v === cats.length ? "Motion" : "Stills + motion"; };
+
+  // Columns from the format's aspect ratio: tall → 4, wide → 2, otherwise 3 (as in the current gallery).
+  const cols = (ratio) => { const [w, h] = ratio.split("/").map(parseFloat); const r = w / h; return r < 0.7 ? 4 : r > 1.4 ? 2 : 3; };
+  const PLAY = `<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>`;
+
+  const params = new URLSearchParams(location.search);
+  let kind = KINDS.some(([k]) => k === params.get("kind")) ? params.get("kind") : "all";
+  let flat = [];
+
+  // Disciplines in view, with only the formats that match the Stills/Motion switch.
+  const view = () => DISC.map((k) => ({ k, cats: k.cats.map(catBy).filter(fits) })).filter((x) => x.cats.length);
+
+  function render() {
+    const shown = view();
+    const total = shown.reduce((a, x) => a + x.cats.reduce((b, c) => b + c.n, 0), 0);
+    const formats = shown.reduce((a, x) => a + x.cats.length, 0);
+    const what = { all: "pieces", stills: "stills", motion: "films and motion pieces" }[kind];
+    lede.textContent = `${total} ${what} across ${formats} formats, filed by discipline.`;
+
+    document.querySelectorAll("[data-kind]").forEach((g) => {
+      g.innerHTML = KINDS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${l}</button>`).join("");
+    });
+
+    // Contents keeps all nine crafts in place; ones with nothing in this view fade out.
+    toc.innerHTML = DISC.map((k) => {
+      const cats = k.cats.map(catBy).filter(fits);
+      const n = cats.reduce((a, c) => a + c.n, 0);
+      const inner = `<span class="n">${k.n}</span><span class="nm">${esc(k.short)}</span><i class="lead"></i><span class="ct">${n || "—"}</span>
+        <span class="fm">${cats.length ? cats.map((c) => esc(c.name)).join(" · ") : "None in this view"}</span>`;
+      return `<li>${n ? `<a href="#d-${k.n}">${inner}</a>` : `<span class="off" aria-disabled="true">${inner}</span>`}</li>`;
+    }).join("");
+
+    const fmts = shown.flatMap(({ cats }) => cats);
+    proof.style.setProperty("--n", fmts.length);
+    proof.innerHTML = fmts.map((c, i) => `<a href="#${c.slug}" aria-label="${esc(c.name)}, ${c.n} pieces">
+        <span class="fr">${art(pieces(c)[0])}</span>
+        <span class="cap"><span>${String(i + 1).padStart(2, "0")}</span><span>${c.video ? "▶" : ""}</span></span>
+      </a>`).join("");
+
+    railList.innerHTML = shown.map(({ k }) => `<li><a href="#d-${k.n}" data-n="${k.n}">${k.n}<span class="nm">${esc(k.short)}</span></a></li>`).join("");
+
+    flat = [];
+    discs.innerHTML = shown.map(({ k, cats }, si) => {
+      const n = cats.reduce((a, c) => a + c.n, 0);
+      const next = shown[si + 1];
+      return `<section id="d-${k.n}" class="sheet s-disc" data-sheet style="z-index:${si + 2}" aria-labelledby="h-${k.n}">
+        <div class="sheet__body" data-sheet-body>
+          <div class="eyebrow"><span class="mono">Discipline ${k.n} / 09</span><a class="mono soft" href="#w-h">Contents ↑</a></div>
+          <header class="disc__head">
+            <span class="disc__n" aria-hidden="true">${k.n}</span>
+            <div class="disc__title"><h2 id="h-${k.n}">${esc(k.name)}</h2><p>${esc(k.desc)}</p></div>
+            <dl class="disc__meta mono">
+              <div><dt>Formats</dt><dd>${String(cats.length).padStart(2, "0")}</dd></div>
+              <div><dt>Pieces</dt><dd>${String(n).padStart(2, "0")}</dd></div>
+              <div><dt>Kind</dt><dd>${kindOf(cats)}</dd></div>
+            </dl>
+          </header>
+          ${cats.map((c) => {
+            const items = pieces(c).map((p) => { flat.push({ p, c, k }); return { p, i: flat.length - 1 }; });
+            return `<section class="run" id="${c.slug}" aria-labelledby="h-${c.slug}">
+              <div class="run__side">
+                <h3 id="h-${c.slug}">${esc(c.name)}</h3>
+                <div class="run__meta mono"><span>${c.n} pieces</span><span>${c.video ? "Motion" : "Still"} · ${c.ratio.replace(/ /g, "")}</span></div>
+              </div>
+              <div class="run__grid" style="--cols:${cols(c.ratio)}">
+                ${items.map(({ p, i }) => `<button type="button" class="piece" data-i="${i}" aria-label="Open ${esc(p.title)} for ${esc(p.client)}">
+                    <span class="piece__media" style="aspect-ratio:${c.ratio}">${art(p)}${c.video ? PLAY : ""}</span>
+                    <span class="piece__cap"><b style="font-weight:500">${esc(p.client)}</b><span>${p.year}</span></span>
+                  </button>`).join("")}
+              </div>
+            </section>`;
+          }).join("")}
+          <div class="disc__next mono">
+            <span>End of ${esc(k.short)}</span>
+            ${next ? `<a href="#d-${next.k.n}">Next · ${next.k.n} ${esc(next.k.short)} ↓</a>` : `<a href="#contact">That’s the archive · Get in touch ↓</a>`}
+          </div>
+        </div>
+        <div class="sheet-shade" aria-hidden="true"></div>
+      </section>`;
+    }).join("");
+
+    const q = new URLSearchParams(); if (kind !== "all") q.set("kind", kind);
+    history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
+    spy();
+  }
+
+  // Stills/Motion switch: replaces the discipline sheets, so the pins are rebuilt around it.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-kind] button");
+    if (!b || b.dataset.k === kind) return;
+    const fromRail = !!b.closest(".rail");
+    kind = b.dataset.k;
+    NKD.rebuild(render);
+    const first = discs.querySelector(".s-disc");
+    if (fromRail && first) NKD.scrollTo(first, true);
+  });
+
+  // Running index: the craft whose sheet holds the reading line is current; the rail shows only inside the archive.
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    const line = innerHeight * 0.4;
+    const sheets = [...discs.querySelectorAll(".s-disc")]; // pinned sheets sit inside GSAP pin-spacers
+    let cur = null;
+    sheets.forEach((s) => { if (s.getBoundingClientRect().top <= line) cur = s.id.slice(2); });
+    railList.querySelectorAll("a").forEach((a) => (a.dataset.n === cur ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    const on = sheets.length && sheets[0].getBoundingClientRect().top < innerHeight * 0.5 && contact.getBoundingClientRect().top > innerHeight * 0.5;
+    rail.classList.toggle("on", !!on);
+    rail.inert = !on; rail.setAttribute("aria-hidden", String(!on));
+    if (on) railList.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener("resize", spy);
+
+  render();
+  NKD.init({ page: "work" });
+
+  // Deep links: ?d=02 from the home page's craft plates lands on that craft's sheet; ?c=slug on a format.
+  const target = params.get("d") ? document.getElementById(`d-${params.get("d")}`) : params.get("c") ? document.getElementById(params.get("c")) : null;
+  if (target) requestAnimationFrame(() => NKD.scrollTo(target, true));
+
+  // Viewer (native <dialog> gives focus trap + Esc). Steps through every piece in the current view.
+  let at = 0;
+  const openAt = (i) => {
+    at = (i + flat.length) % flat.length;
+    const { p, c, k } = flat[at];
+    const [w, h] = c.ratio.split("/").map(parseFloat);
+    lbMedia.style.setProperty("--r", w / h); lbMedia.style.setProperty("--ar", c.ratio);
+    lbMedia.innerHTML = art(p) + (c.video ? PLAY : "") + `<span class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
+    lbTitle.textContent = `${p.client} — ${p.title}`;
+    lbMeta.textContent = `${k.n} ${k.short} · ${c.name} · ${p.year}`;
+    lbCount.textContent = `${String(at + 1).padStart(2, "0")} / ${flat.length}`;
+    if (!lb.open) lb.showModal();
+  };
+  discs.addEventListener("click", (e) => { const b = e.target.closest(".piece"); if (b) openAt(+b.dataset.i); });
+  lbPrev.onclick = () => openAt(at - 1); lbNext.onclick = () => openAt(at + 1); lbClose.onclick = () => lb.close();
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") openAt(at - 1); if (e.key === "ArrowRight") openAt(at + 1); });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb__stage")) lb.close(); });
+</script>
+</body>
+</html>

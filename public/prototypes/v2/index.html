@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitin Khatri — Graphic &amp; motion designer</title>
+<meta name="description" content="Graphic and motion designer from India. Brand, campaign, motion and 3D for fintech, sport and travel.">
+<meta name="theme-color" content="#0c0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="v2.css">
+<style>
+  .sheet:not(.s-contact) .sheet__body { gap: clamp(14px, 2.4vh, 24px); }
+
+  /* ================= 1 · Reel: the full screen is the showreel ================= */
+  .s-reel .sheet__body { padding: 0; height: 100svh; min-height: 560px; background: var(--night); color: var(--paper); overflow: hidden; }
+  .reel__frames { position: absolute; inset: 0; }
+  .reel__frames > div { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+  .reel__frames > div.on { opacity: 1; }
+  .reel__frames .art { transform: scale(1.06); }
+  .reel__frames > div.on .art { animation: kb 3.4s linear forwards; }
+  .reel__frames .a-big, .reel__frames .a-cap, .reel__frames .a-tc, .reel__frames .art__ph { display: none; }
+  @keyframes kb { to { transform: scale(1); } }
+  .reel__frames::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 48%, rgba(0,0,0,.78)); pointer-events: none; }
+  .reel__title { position: absolute; left: var(--g); right: var(--g); bottom: clamp(24px, 5vh, 56px); z-index: 3; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .reel h1 { font: 900 min(15.5vw, 25vh)/.8 var(--f-poster); font-stretch: 62%; letter-spacing: -.02em; text-transform: uppercase; }
+  .reel__lede { max-width: 36ch; margin-top: 18px; font-size: var(--fs-lede); line-height: 1.38; }
+  .reel__now { text-align: right; display: grid; gap: 10px; justify-items: end; }
+  .reel__now b { font: 600 var(--fs-body)/1.2 var(--f-text); display: block; }
+  .reel__ctrl { display: flex; gap: 10px; align-items: center; }
+  .reel__ctrl button { border: 1px solid rgba(242,239,230,.3); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
+  .reel__ctrl button:hover { border-color: var(--paper); }
+  .reel__bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ac); z-index: 4; width: 0; }
+  .dimtxt { color: rgba(242,239,230,.65); }
+
+  /* ================= 2 · Brands: one type wall that fills the sheet ================= */
+  .s-brands .sheet__body { justify-content: space-between; }
+  .wall { list-style: none; margin-block: auto; font: 800 min(5.7vw, 9.4vh)/1.06 var(--f-head); letter-spacing: -.03em; text-wrap: pretty; }
+  .wall li { display: inline; }
+  .wall li:not(:last-child)::after { content: " / "; color: var(--soft); font-weight: 300; }
+  .wall a { background: linear-gradient(var(--ac), var(--ac)) 0 92% / 0 .07em no-repeat; transition: background-size .5s var(--e), color .2s; }
+  .wall a:hover, .wall a:focus-visible { background-size: 100% .07em; color: var(--ac); }
+  .wall .linked::before { content: "↗"; font: 500 .3em var(--f-label); vertical-align: 1.9em; color: var(--ac-text); margin-right: .1em; }
+
+  /* ================= 3 · Selected work: the case-study index ================= */
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .chips button { padding: 4px 0; color: var(--soft); }
+  .chips button:hover, .chips button[aria-pressed="true"] { color: var(--ink); }
+  .chips button[aria-pressed="true"]::before { content: "●"; color: var(--ac); margin-right: 6px; font-size: 9px; vertical-align: 2px; }
+  .chips sup { font: 500 var(--fs-label) var(--f-label); margin-left: 3px; color: var(--soft); }
+  .view { display: flex; gap: 2px; background: var(--rule); padding: 2px; border-radius: 99px; }
+  .view button { padding: 6px 14px; border-radius: 99px; }
+  .view button[aria-pressed="true"] { background: var(--paper); }
+  .list { list-style: none; }
+  .row { display: grid; grid-template-columns: 56px 1.1fr 1.4fr 1fr 64px; gap: 16px; align-items: baseline; padding: min(1.9vh, 20px) 0; border-top: 1px solid var(--rule); transition: padding .35s var(--e), color .2s; }
+  .row:hover, .row:focus-visible { padding-left: 14px; }
+  .list:hover .row:not(:hover) { color: var(--soft); }
+  .row__n { font: 500 11px var(--f-label); color: var(--soft); font-variant-numeric: tabular-nums; }
+  .row__y { text-align: right; font-size: var(--fs-small); color: var(--soft); font-variant-numeric: tabular-nums; }
+  .row__client { font: 500 var(--fs-item)/1.15 var(--f-text); letter-spacing: -.02em; }
+  .row__title { font-size: var(--fs-body); }
+  .row__d { color: var(--soft); font-size: var(--fs-small); }
+  .row__thumb { display: none; }
+  .list.is-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vh 20px; padding-top: 12px; }
+  .list.is-grid .row { grid-template-columns: 1fr auto; padding: 0; border: 0; gap: 4px 12px; }
+  .list.is-grid .row__thumb { display: block; grid-column: 1 / -1; position: relative; aspect-ratio: 4/3; margin-bottom: 8px; overflow: hidden; }
+  .list.is-grid .row__n, .list.is-grid .row__d { display: none; }
+  .list.is-grid .row__client { font-size: var(--fs-lede); } .list.is-grid .row__title { grid-column: 1; color: var(--soft); font-size: var(--fs-small); }
+  .list.is-grid .row__y { grid-row: 2; grid-column: 2; }
+  .list.is-grid .row__thumb .art { transition: transform .8s var(--e); }
+  .list.is-grid .row:hover .row__thumb .art { transform: scale(1.04); }
+
+  /* ================= 4 · Disciplines: each row opens that slice of the work page ================= */
+  /* Every row shares the same four tracks (number · name · description · formats), so each column lines up
+     top to bottom; the nine rows split the sheet's height evenly. */
+  .disc { list-style: none; flex: 1; display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .disc li { display: grid; }
+  .disc__row { display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr) min(28vw, 420px); gap: 24px; align-items: center; padding: min(1.2vh, 12px) 0; border-bottom: 1px solid var(--rule); transition: background .3s, box-shadow .3s; }
+  .disc__row:hover, .disc__row:focus-visible { background: var(--paper-2); box-shadow: -14px 0 0 var(--paper-2), 14px 0 0 var(--paper-2); }
+  .disc__name { transition: translate .35s var(--e), color .2s; }
+  .disc__row:hover .disc__name, .disc__row:focus-visible .disc__name { translate: 10px 0; }
+  .disc__n { font: 500 11px var(--f-label); color: var(--soft); }
+  .disc__name { font: 800 var(--fs-h3)/1.05 var(--f-head); letter-spacing: -.02em; }
+  .disc__row:hover .disc__name { color: var(--ac); }
+  .disc__desc { color: var(--soft); font-size: var(--fs-small); line-height: 1.35; text-wrap: pretty; }
+  .disc__formats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .disc__formats span { font: 500 var(--fs-label)/1 var(--f-label); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rule); padding: 5px 8px; border-radius: 99px; white-space: nowrap; }
+  .disc__formats span b { color: var(--ac-text); font-weight: 500; }
+
+  /* ================= 5 · Archive: the headline, then two filmstrips that fill the rest of the sheet,
+     running left and right, edge to edge. Hover pauses them. ================= */
+  .s-archive .sheet__body { padding-inline: 0; }
+  .s-archive .eyebrow { padding-inline: var(--g); }
+  .archive__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-inline: var(--g); }
+  .archive__head p { font: 400 var(--fs-statement)/1.02 var(--f-text); letter-spacing: -.04em; max-width: 21ch; }
+  .archive__head p b { font-weight: 500; color: var(--ac); }
+  .strips { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 1.6vh; min-height: 0; overflow: hidden; }
+  .strip { display: flex; gap: 14px; width: max-content; height: 100%; animation: strip 80s linear infinite; }
+  .strip.rev { animation-direction: reverse; animation-duration: 95s; }
+  .s-archive:hover .strip { animation-play-state: paused; }
+  .strip a { position: relative; height: 100%; display: block; overflow: hidden; flex: none; }
+  .strip a span { position: absolute; left: 8px; top: 8px; z-index: 6; font: 500 var(--fs-label) var(--f-label); text-transform: uppercase; letter-spacing: .06em; background: var(--paper); padding: 4px 6px; opacity: 0; transition: opacity .2s; }
+  .strip a:hover span { opacity: 1; }
+  @keyframes strip { to { transform: translateX(-50%); } }
+
+  /* desktop list view: rows share the sheet's height, one track per project, so the index fills the page.
+     Track count is the full project total (set in JS), so filtering leaves the rows where they are. */
+  @media (min-width: 861px) {
+    .list:not(.is-grid) { flex: 1; display: grid; grid-template-rows: repeat(var(--rows, 8), minmax(0, 1fr)); min-height: 0; }
+    .list:not(.is-grid) > li { display: grid; }
+    .list:not(.is-grid) .row { align-content: center; padding-block: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .reel__title { grid-template-columns: 1fr; } .reel__now { justify-items: start; text-align: left; }
+    .reel h1 { font-size: 26vw; }
+    .wall { font-size: 9vw; margin-block: 4vh; }
+    .row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 0; }
+    .row__n, .row__d { display: none; } .row__title { grid-column: 1; color: var(--soft); } .row__y { grid-row: 1; grid-column: 2; }
+    .row__thumb { display: block; grid-column: 1 / -1; position: relative; aspect-ratio: 16/9; margin-top: 10px; overflow: hidden; }
+    .list.is-grid { grid-template-columns: 1fr; }
+    .disc { grid-template-rows: none; }
+    .disc__row { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 16px; padding: 16px 0; } .disc__name { font-size: 24px; }
+    .disc__desc, .disc__formats { grid-column: 2; justify-content: flex-start; }
+    .archive__head { grid-template-columns: 1fr; } .archive__head p { font-size: 30px; }
+    .strips { height: 52vh; flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .reel__frames > div { transition: none; } .reel__frames > div.on .art { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <a class="wm" href="index.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="work.html">Work</a>
+    <a href="about.html" class="hide-s">About</a>
+    <a class="pill" href="#contact">Email</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1 · Reel: the first second proves motion skill -->
+  <section class="sheet s-reel reel" data-sheet style="z-index:1" aria-label="Showreel">
+    <div class="sheet__body" data-sheet-body>
+      <div class="reel__frames" id="reelFrames"></div>
+      <div class="reel__title">
+        <div>
+          <h1>Nitin<br>Khatri</h1>
+          <p class="reel__lede">Graphic &amp; motion designer. Brand, campaign, motion and 3D for fintech, sport and travel.</p>
+        </div>
+        <div class="reel__now">
+          <span class="mono" id="tc">00:00:00</span>
+          <div><b id="nowTitle"></b><span class="mono dimtxt" id="nowClient"></span></div>
+          <div class="reel__ctrl"><button type="button" id="pause" aria-label="Pause showreel">❚❚</button><span class="mono">Showreel 2026</span></div>
+        </div>
+      </div>
+      <div class="reel__bar" id="bar"></div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · Brands: credibility, read in one glance -->
+  <section class="sheet s-brands" data-sheet style="z-index:2" aria-labelledby="brands-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><h2 id="brands-h" class="mono">Brands &amp; companies</h2><span class="mono soft" id="brandCount"></span></div>
+      <ul class="wall" id="wall"></ul>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · Selected work: the projects with full case studies -->
+  <section id="work" class="sheet s-work" data-sheet style="z-index:3" aria-labelledby="idx-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><h2 id="idx-h" class="mono">Selected work</h2><span class="mono soft" id="count"></span></div>
+      <div class="bar">
+        <div class="chips" id="chips" role="group" aria-label="Filter by discipline"></div>
+        <div class="view" role="group" aria-label="View">
+          <button type="button" data-view="list" aria-pressed="true">List</button>
+          <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        </div>
+      </div>
+      <ol class="list" id="list"></ol>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 4 · Disciplines: what he does; each row opens that slice of the work page -->
+  <section id="disciplines" class="sheet s-disc" data-sheet style="z-index:4" aria-labelledby="disc-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><h2 id="disc-h" class="mono">Disciplines</h2><span class="mono soft">13 formats</span></div>
+      <ol class="disc" id="disc"></ol>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5 · Archive: the volume of everything else -->
+  <section class="sheet s-archive" data-sheet style="z-index:5" aria-labelledby="arc-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">Archive</span><span class="mono soft">2022 — 2026</span></div>
+      <div class="archive__head">
+        <p id="arc-h"><b id="arcTotal"></b> pieces across flyers, feeds, films, booths and screens.</p>
+        <a class="cta" href="work.html">Browse all work →</a>
+      </div>
+      <div class="strips">
+        <div class="strip" id="strip1"></div>
+        <div class="strip rev" id="strip2"></div>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 6 · Contact: light closing sheet (mounted by v2.js) -->
+  <section id="contact" class="sheet s-contact" data-sheet data-contact style="z-index:6"></section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="v2.js"></script>
+<script>
+  const { PROJECTS, CLIENTS, DISC, CATS, DISCIPLINES, pieces, art, esc } = NK;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (id) => document.getElementById(id);
+
+  // 1 · Reel
+  const frames = $("reelFrames"), tc = $("tc"), bar = $("bar"), pause = $("pause");
+  frames.innerHTML = PROJECTS.map((p) => `<div>${art(p)}</div>`).join("");
+  const els = [...frames.children], SHOT = 3200;
+  let shot = -1, playing = !reduce, t0 = performance.now(), elapsed = 0;
+  const show = (n) => { els.forEach((e, k) => e.classList.toggle("on", k === n)); $("nowTitle").textContent = PROJECTS[n].title; $("nowClient").textContent = PROJECTS[n].client; };
+  show(0);
+  (function tick(now) {
+    if (playing) {
+      elapsed += Math.max(0, now - t0);
+      const total = SHOT * els.length, n = Math.floor(elapsed / SHOT) % els.length;
+      if (n !== shot) { shot = n; show(n); }
+      const s = (elapsed % total) / 1000;
+      tc.textContent = `00:${String(Math.floor(s)).padStart(2, "0")}:${String(Math.floor((s % 1) * 25)).padStart(2, "0")}`;
+      bar.style.width = `${((elapsed % total) / total) * 100}%`;
+    }
+    t0 = now; requestAnimationFrame(tick);
+  })(performance.now());
+  const syncBtn = () => { pause.textContent = playing ? "❚❚" : "▶"; pause.setAttribute("aria-label", playing ? "Pause showreel" : "Play showreel"); };
+  pause.onclick = () => { playing = !playing; syncBtn(); }; syncBtn();
+
+  // 2 · Brands: names with a case study link to it.
+  const wall = $("wall");
+  const caseFor = (name) => PROJECTS.findIndex((p) => p.client.startsWith(name));
+  wall.innerHTML = CLIENTS.map((c, i) => {
+    const pi = caseFor(c);
+    const label = esc(c);
+    return `<li>${pi >= 0 ? `<a class="linked" href="#work" data-case="${pi}">${label}</a>` : label}</li>`;
+  }).join("");
+  $("brandCount").textContent = `${CLIENTS.length} brands · ↗ has a case study`;
+
+  // 3 · Selected work index
+  const list = $("list"), chips = $("chips");
+  const params = new URLSearchParams(location.search);
+  let filter = params.get("d") || "All", view = params.get("view") || "list";
+  const used = ["All", ...DISCIPLINES.filter((d) => PROJECTS.some((p) => p.d.includes(d)))];
+  list.style.setProperty("--rows", PROJECTS.length);
+  chips.innerHTML = used.map((d) => `<button type="button" data-d="${d}">${d}<sup>${d === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.d.includes(d)).length}</sup></button>`).join("");
+  let ready = false;
+  function render() {
+    const items = PROJECTS.map((p, i) => ({ p, i })).filter(({ p }) => filter === "All" || p.d.includes(filter));
+    list.innerHTML = items.map(({ p, i }) => `
+      <li><a class="row" href="#" data-i="${i}">
+        <span class="row__thumb">${art(p)}</span>
+        <span class="row__n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="row__client">${esc(p.client)}</span>
+        <span class="row__title">${esc(p.title)}</span>
+        <span class="row__d">${p.d.join(", ")}</span>
+        <span class="row__y">${p.year}</span>
+      </a></li>`).join("");
+    list.classList.toggle("is-grid", view === "grid");
+    $("count").textContent = `${items.length} case ${items.length === 1 ? "study" : "studies"}`;
+    chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === filter));
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    const q = new URLSearchParams(); if (filter !== "All") q.set("d", filter); if (view !== "list") q.set("view", view);
+    history.replaceState(null, "", (q.size ? `?${q}` : location.pathname) + location.hash);
+    if (ready) NKD.refresh(); // the sheet's height changed, so the pins below it move
+  }
+  chips.onclick = (e) => { const b = e.target.closest("button"); if (b) { filter = b.dataset.d; render(); } };
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { view = b.dataset.view; render(); }));
+  render();
+  list.addEventListener("click", (e) => { if (e.target.closest(".row")) e.preventDefault(); }); // case studies not built yet
+
+  // Hover preview, shared by the work index, disciplines and brand names.
+  const peek = $("peek");
+  let x = 0, y = 0, px = 0, py = 0, cur = "";
+  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; });
+  const peekOn = (key, html) => { if (key !== cur) { cur = key; peek.innerHTML = html; } peek.classList.add("on"); };
+  const peekOff = () => { peek.classList.remove("on"); cur = ""; };
+  list.addEventListener("pointerover", (e) => { const r = e.target.closest(".row"); if (r && view === "list") peekOn(`p${r.dataset.i}`, art(PROJECTS[+r.dataset.i])); });
+  list.addEventListener("pointerleave", peekOff);
+  wall.addEventListener("pointerover", (e) => { const a = e.target.closest("[data-case]"); a ? peekOn(`p${a.dataset.case}`, art(PROJECTS[+a.dataset.case])) : peekOff(); });
+  wall.addEventListener("pointerleave", peekOff);
+  (function loop() { px += (x - px) * 0.16; py += (y - py) * 0.16; peek.style.transform = `translate(${px + 24}px, ${py - 120}px)`; requestAnimationFrame(loop); })();
+
+  // 4 · Disciplines → that craft's sheet on the work page
+  const disc = $("disc");
+  const catBy = (s) => CATS.find((c) => c.slug === s);
+  disc.innerHTML = DISC.map((d) => `
+    <li><a class="disc__row" href="work.html?d=${d.n}" data-disc="${d.n}">
+      <span class="disc__n">${d.n}</span>
+      <span class="disc__name">${esc(d.name)}</span>
+      <span class="disc__desc">${esc(d.desc)}</span>
+      <span class="disc__formats">${d.cats.map((s) => `<span>${esc(catBy(s).name)} <b>${catBy(s).n}</b></span>`).join("")}</span>
+    </a></li>`).join("");
+  disc.addEventListener("pointerover", (e) => {
+    const r = e.target.closest("[data-disc]"); if (!r) return;
+    const d = DISC.find((k) => k.n === r.dataset.disc), c = catBy(d.cats[0]);
+    peekOn(`d${d.n}`, art(pieces(c)[0]));
+  });
+  disc.addEventListener("pointerleave", peekOff);
+
+  // 5 · Archive filmstrips → that format on the work page
+  const all = CATS.flatMap((c) => pieces(c).map((p) => ({ p, c })));
+  $("arcTotal").textContent = all.length;
+  const tile = ({ p, c }) => `<a href="work.html?c=${c.slug}" style="aspect-ratio:${c.ratio}" tabindex="-1">${art(p)}<span>${esc(c.name)}</span></a>`;
+  const half = all.filter((_, i) => i % 2 === 0).slice(0, 18), other = all.filter((_, i) => i % 2).slice(0, 18);
+  $("strip1").innerHTML = half.map(tile).join("").repeat(2);
+  $("strip2").innerHTML = other.map(tile).join("").repeat(2);
+
+  NKD.init({ page: "home" });
+  ready = true;
+</script>
+</body>
+</html>

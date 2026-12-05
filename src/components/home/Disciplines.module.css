@@ -1,0 +1,23 @@
+/* 4 · Disciplines: each row opens that slice of the work page (index.html).
+   Every row shares the same four tracks (number · name · description · formats), so each column lines up
+   top to bottom; the nine rows split the sheet's height evenly. */
+.discSheet :global(.sheet__body) { gap: clamp(14px, 2.4vh, 24px); }
+.disc { list-style: none; flex: 1; display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.disc li { display: grid; }
+.disc__row { display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr) min(28vw, 420px); gap: 24px; align-items: center; padding: min(1.2vh, 12px) 0; border-bottom: 1px solid var(--rule); transition: background .3s, box-shadow .3s; }
+.disc__row:hover, .disc__row:focus-visible { background: var(--paper-2); box-shadow: -14px 0 0 var(--paper-2), 14px 0 0 var(--paper-2); }
+.disc__name { transition: translate .35s var(--e), color .2s; }
+.disc__row:hover .disc__name, .disc__row:focus-visible .disc__name { translate: 10px 0; }
+.disc__n { font: 500 var(--fs-label) var(--f-label); color: var(--soft); }
+.disc__name { font: 800 var(--fs-h3)/1.05 var(--f-head); letter-spacing: -.02em; }
+.disc__row:hover .disc__name { color: var(--ac); }
+.disc__desc { color: var(--soft); font-size: var(--fs-small); line-height: 1.35; text-wrap: pretty; }
+.disc__formats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.disc__formats span { font: 500 var(--fs-label)/1 var(--f-label); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rule); padding: 5px 8px; white-space: nowrap; }
+.disc__formats span b { color: var(--ac-text); font-weight: 500; }
+
+@media (max-width: 860px) {
+  .disc { grid-template-rows: none; }
+  .disc__row { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 16px; padding: 16px 0; } .disc__name { font-size: 24px; }
+  .disc__desc, .disc__formats { grid-column: 2; justify-content: flex-start; }
+}

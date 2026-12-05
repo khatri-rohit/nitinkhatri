@@ -1,0 +1,26 @@
+/* 1 · Reel: the full screen is the showreel (index.html). Night is the only dark area; it is the video. */
+.reel :global(.sheet__body) { padding: 0; height: 100svh; min-height: 560px; background: var(--night); color: var(--paper); overflow: hidden; gap: clamp(14px, 2.4vh, 24px); }
+.frames { position: absolute; inset: 0; }
+.frames > div { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+.frames > div.on { opacity: 1; }
+.frames :global(.art) { transform: scale(1.06); }
+.frames > div.on :global(.art) { animation: kb 3.4s linear forwards; }
+.frames :global(.a-big), .frames :global(.a-cap), .frames :global(.a-tc), .frames :global(.art__ph) { display: none; }
+@keyframes kb { to { transform: scale(1); } }
+.frames::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 48%, rgba(0,0,0,.78)); pointer-events: none; }
+.title { position: absolute; left: var(--g); right: var(--g); bottom: clamp(24px, 5vh, 56px); z-index: 3; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+.reel h1 { font: 900 min(15.5vw, 25vh)/.8 var(--f-poster); font-stretch: 62%; letter-spacing: -.02em; text-transform: uppercase; }
+.lede { max-width: 36ch; margin-top: 18px; font-size: var(--fs-lede); line-height: 1.38; }
+.now { text-align: right; display: grid; gap: 10px; justify-items: end; }
+.now b { font: 600 var(--fs-body)/1.2 var(--f-text); display: block; }
+.ctrl { display: flex; gap: 10px; align-items: center; }
+.ctrl button { border: 1px solid rgba(242,239,230,.3); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
+.ctrl button:hover { border-color: var(--paper); }
+.bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ac); z-index: 4; width: 0; }
+.dim { color: rgba(242,239,230,.65); }
+
+@media (max-width: 860px) {
+  .title { grid-template-columns: 1fr; } .now { justify-items: start; text-align: left; }
+  .reel h1 { font-size: 26vw; }
+}
+@media (prefers-reduced-motion: reduce) { .frames > div { transition: none; } .frames > div.on :global(.art) { animation: none; } }

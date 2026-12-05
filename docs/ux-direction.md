@@ -1,6 +1,8 @@
 # UX direction: from idea to production portfolio
 
-Status: **layout locked 2026-12-04 — direction D.** Theme (type, colour) is still open and is being explored next.
+Status: **superseded 2026-12-05 by [v2-decision-log.md](v2-decision-log.md).** Prototype v2 (`public/prototypes/v2/`) is the locked design for production. Its theme is Persimmon, with the type and element rules in `public/prototypes/v2/TYPE.md`. What follows is the history of direction D.
+
+Earlier status: layout locked 2026-12-04, direction D. Theme (type, colour) was still open.
 
 ## Locked: direction D (2026-12-04)
 

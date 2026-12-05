@@ -1,31 +1,30 @@
-import { Footer } from "@/components/layout/Footer";
-import { Masthead } from "@/components/layout/Masthead";
-import { Hero } from "@/components/home/Hero";
-import { HomeMotion } from "@/components/home/HomeMotion";
-import { Intro } from "@/components/home/Intro";
-import {
-  BrandsSection,
-  ContactSection,
-  DisciplinesSection,
-  ExperienceSection,
-  ToolkitSection,
-} from "@/components/home/Sections";
+import type { Metadata, Viewport } from "next";
+import { PageShell } from "@/components/chrome/PageShell";
+import { Archive } from "@/components/home/Archive";
+import { Brands } from "@/components/home/Brands";
+import { Disciplines } from "@/components/home/Disciplines";
+import { Reel } from "@/components/home/Reel";
+import { SelectedWork } from "@/components/home/SelectedWork";
+import { PeekProvider } from "@/components/peek/Peek";
+
+export const metadata: Metadata = {
+  title: "Nitin Khatri — Graphic & motion designer",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c0d0c",
+};
 
 export default function HomePage() {
   return (
-    <div className="site">
-      <Intro />
-      <Masthead page="home" />
-      <main id="top">
-        <Hero />
-        <BrandsSection />
-        <DisciplinesSection />
-        <ExperienceSection />
-        <ToolkitSection />
-        <ContactSection />
-      </main>
-      <Footer />
-      <HomeMotion />
-    </div>
+    <PeekProvider>
+      <PageShell page="home" contactZ={6}>
+        <Reel />
+        <Brands />
+        <SelectedWork />
+        <Disciplines />
+        <Archive />
+      </PageShell>
+    </PeekProvider>
   );
 }

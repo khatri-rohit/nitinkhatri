@@ -1,0 +1,9 @@
+/* 2 · Brands: one type wall that fills the sheet (index.html) */
+.brands :global(.sheet__body) { justify-content: space-between; gap: clamp(14px, 2.4vh, 24px); }
+.wall { list-style: none; margin-block: auto; font: 800 min(5.7vw, 9.4vh)/1.06 var(--f-head); letter-spacing: -.03em; text-wrap: pretty; }
+.wall li { display: inline; }
+.wall li:not(:last-child)::after { content: " / "; color: var(--soft); font-weight: 300; }
+.wall a { background: linear-gradient(var(--ac), var(--ac)) 0 92% / 0 .07em no-repeat; transition: background-size .5s var(--e), color .2s; }
+.wall a:hover, .wall a:focus-visible { background-size: 100% .07em; color: var(--ac); }
+
+@media (max-width: 860px) { .wall { font-size: 9vw; margin-block: 4vh; } }

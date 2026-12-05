@@ -1,0 +1,17 @@
+/* Contents rail: the catalogue's running index, docked at the bottom (work.html) */
+.rail { position: fixed; left: 50%; bottom: 16px; z-index: 40; translate: -50% calc(100% + 24px); display: flex; align-items: center; gap: 6px;
+  background: var(--paper); border: 1px solid var(--ink); border-radius: 99px; padding: 4px; box-shadow: 0 14px 40px var(--shadow); transition: translate .5s var(--e); max-width: calc(100vw - 2 * var(--g)); }
+.rail.on { translate: -50% 0; }
+.rail ol { list-style: none; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.rail a { display: block; padding: 8px 10px; border-radius: 99px; color: var(--soft); white-space: nowrap; }
+.rail a:hover { color: var(--ink); }
+.rail a .nm { display: none; }
+.rail a[aria-current] { background: var(--ink); color: var(--paper); }
+.rail a[aria-current] .nm { display: inline; margin-left: 8px; }
+.sep { width: 1px; align-self: stretch; margin: 6px 2px; background: var(--rule); flex: none; }
+
+@media (max-width: 860px) {
+  .rail { left: 10px; right: 10px; bottom: 10px; translate: 0 calc(100% + 24px); max-width: none; } .rail.on { translate: 0 0; }
+  .rail ol { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rail { transition: none; } }

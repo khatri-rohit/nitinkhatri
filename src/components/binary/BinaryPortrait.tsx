@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { introPlaying, onIntroDone, REDUCED_MOTION_QUERY } from "@/lib/intro";
 import { jetbrainsMono } from "@/lib/fonts";
-import { prefersReducedMotion } from "@/lib/motion";
 
 /** Luminance grid: one hex digit (0–f) per cell, `rows` strings of `cols` characters. */
 type Grid = { cols: number; rows: number; aspect: number; data: string[] };
 
 type Particle = {
-  tx: number; // target (home) position
+  tx: number; // home position
   ty: number;
   x: number;
   y: number;
@@ -17,143 +17,129 @@ type Particle = {
   vy: number;
   v: number; // cell brightness 0..1
   ch: 0 | 1; // digit shown
-  heat: number; // 0..1, > 0.35 renders orange
-  delay: number; // seconds after start before it starts flying home
+  heat: number; // 0..1, above 0.35 draws persimmon
+  delay: number; // seconds after start before it flies home
 };
 
 const INK_RGB = "23,38,42";
-const PERSIMMON_RGB = "232,90,30";
+const ACCENT_RGB = "232,90,30";
 const SIZE_STEPS = 8;
 const MIN_LUMINANCE = 0.13;
 const SPRING = 0.075;
 const DAMPING = 0.78;
+const SWEEP_AFTER = 2.2;
 const SWEEP_PERIOD = 5.5;
 
 type Props = {
   alt: string;
-  grid?: string;
-  still?: string;
-  stillWidth?: number;
-  stillHeight?: number;
-  /** Window event that starts the assembly. */
-  startOn?: string;
-  /** Start with every digit already in place (no fly-in). */
-  assembled?: boolean;
-  /** Seconds after start before the scan line begins sweeping. */
-  sweepAfter?: number;
-  /** Multiplier on per-row arrival delays. */
-  pace?: number;
-  /** Multiplier on the fly-in start radius. */
-  spread?: number;
-  /** Multiplier on the spring pull. */
-  snap?: number;
-  priority?: boolean;
+  /** The still, shown until the canvas is live (and always with reduced motion). */
+  src: string;
+  width: number;
+  height: number;
+  /** The luminance grid the digits are drawn from. */
+  grid: string;
+  /** object-position of the cover crop, as fractions: the canvas uses the same crop. */
+  position?: readonly [number, number];
   sizes?: string;
-  className?: string;
 };
 
-export function BinaryPortrait({
-  alt,
-  grid = "/assets/binary-grid.json",
-  still = "/assets/portrait-binary.webp",
-  stillWidth = 900,
-  stillHeight = 1110,
-  startOn = "nk-hero-play",
-  assembled = false,
-  sweepAfter = 2.2,
-  pace = 1,
-  spread = 1,
-  snap = 1,
-  priority = false,
-  sizes = "(max-width: 860px) 90vw, 45vw",
-  className = "",
-}: Props) {
+/**
+ * The binary portrait, from the "Nitin Khatri Portfolio" artifact: the plate redrawn as thousands of
+ * 0s and 1s on a canvas, cropped like the still (object-fit: cover). When the plate first comes into
+ * view (and the loader has finished) the digits fly in and assemble; a persimmon scan line then sweeps
+ * across every few seconds, flipping the digits it passes. The cursor pushes the digits aside and heats
+ * them persimmon; they spring back home when it leaves. Reduced motion keeps the still image.
+ */
+export function BinaryPortrait({ alt, src, width, height, grid, position = [0.5, 0.5], sizes = "50vw" }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
+  const [px, py] = position;
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const ctx = canvas?.getContext("2d");
+    if (!wrap || !canvas || !ctx) return;
 
+    const font = jetbrainsMono.style.fontFamily;
+    const pointer = { x: -9999, y: -9999, on: false };
+    let data: Grid | null = null;
+    let particles: Particle[] = [];
+    let sprites: HTMLCanvasElement[][][] = []; // [digit][hot][sizeStep]
+    let cell = 0;
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
     let frame = 0;
     let disposed = false;
-    let visible = true;
+    let visible = false;
     let started = false;
     let startTime = 0;
-    let particles: Particle[] = [];
-    let data: Grid | null = null;
-    let cell = 0; // cell width in CSS px
-    let rowH = 0;
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    const pointer = { x: -9999, y: -9999, on: false };
-    // sprites[digit][hot ? 1 : 0][sizeStep]
-    let sprites: HTMLCanvasElement[][][] = [];
-    const font = jetbrainsMono.style.fontFamily;
 
     const buildSprites = () => {
       sprites = [0, 1].map((digit) =>
-        [INK_RGB, PERSIMMON_RGB].map((rgb) =>
+        [INK_RGB, ACCENT_RGB].map((rgb) =>
           Array.from({ length: SIZE_STEPS }, (_, step) => {
             const size = (0.45 + (step / (SIZE_STEPS - 1)) * 0.95) * cell * dpr;
             const sprite = document.createElement("canvas");
             sprite.width = Math.ceil(size * 0.8) + 2;
             sprite.height = Math.ceil(size * 1.1) + 2;
-            const sctx = sprite.getContext("2d")!;
-            sctx.font = `700 ${size}px ${font}, ui-monospace, monospace`;
-            sctx.textAlign = "center";
-            sctx.textBaseline = "middle";
-            sctx.fillStyle = `rgb(${rgb})`;
-            sctx.fillText(String(digit), sprite.width / 2, sprite.height / 2 + 1);
+            const s = sprite.getContext("2d");
+            if (s) {
+              s.font = `500 ${size}px ${font}, ui-monospace, monospace`;
+              s.textAlign = "center";
+              s.textBaseline = "middle";
+              s.fillStyle = `rgb(${rgb})`;
+              s.fillText(String(digit), sprite.width / 2, sprite.height / 2 + 1);
+            }
             return sprite;
           }),
         ),
       );
     };
 
+    // Lay the grid out with the same cover crop as the still, and (re)place every digit's home.
     const layout = () => {
       const g = data;
       if (!g) return;
+      w = wrap.clientWidth;
+      h = wrap.clientHeight;
+      if (!w || !h) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = wrap.clientWidth;
-      cell = width / g.cols;
-      rowH = cell * g.aspect;
-      height = rowH * g.rows;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.height = `${height}px`;
+      cell = Math.max(w / g.cols, h / (g.rows * g.aspect));
+      const rowH = cell * g.aspect;
+      const offX = (w - g.cols * cell) * px;
+      const offY = (h - g.rows * rowH) * py;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
 
       const first = particles.length === 0;
       const next: Particle[] = [];
-      let i = 0;
       g.data.forEach((row, r) => {
+        const ty = offY + (r + 0.5) * rowH;
+        if (ty < -rowH || ty > h + rowH) return;
         for (let c = 0; c < row.length; c++) {
           const v = parseInt(row[c], 16) / 15;
           if (v < MIN_LUMINANCE) continue;
-          const tx = (c + 0.5) * cell;
-          const ty = (r + 0.5) * rowH;
-          const prev = particles[i];
+          const tx = offX + (c + 0.5) * cell;
+          if (tx < -cell || tx > w + cell) continue;
+          const prev = particles[next.length];
           const angle = Math.random() * Math.PI * 2;
-          const radius = (0.6 + Math.random() * 0.9) * Math.max(width, height) * spread;
+          const radius = (0.6 + Math.random() * 0.9) * Math.max(w, h);
           next.push({
             tx,
             ty,
-            x: assembled ? tx : first || !prev ? width / 2 + Math.cos(angle) * radius : prev.x,
-            y: assembled ? ty : first || !prev ? height / 2 + Math.sin(angle) * radius : prev.y,
+            x: first || !prev ? w / 2 + Math.cos(angle) * radius : prev.x,
+            y: first || !prev ? h / 2 + Math.sin(angle) * radius : prev.y,
             vx: 0,
             vy: 0,
             v,
             ch: Math.random() < 0.5 ? 0 : 1,
             heat: 0,
-            delay: ((r / g.rows) * 0.9 + Math.random() * 0.5) * pace,
+            delay: (r / g.rows) * 0.9 + Math.random() * 0.5,
           });
-          i++;
         }
       });
       particles = next;
@@ -162,27 +148,26 @@ export function BinaryPortrait({
 
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
-      if (!visible || !data) return;
+      if (!visible || !data || !w) return;
       const t = started ? (now - startTime) / 1000 : -1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, w, h);
 
-      const sweep = t > sweepAfter ? ((t - sweepAfter) % SWEEP_PERIOD) / SWEEP_PERIOD : -1;
-      const sweepX = sweep >= 0 ? -width * 0.08 + sweep * width * 1.16 : -9999;
-      const repelRadius = Math.max(70, width * 0.16);
+      const sweep = t > SWEEP_AFTER ? ((t - SWEEP_AFTER) % SWEEP_PERIOD) / SWEEP_PERIOD : -1;
+      const sweepX = sweep >= 0 ? -w * 0.08 + sweep * w * 1.16 : -9999;
+      const repel = Math.max(70, w * 0.16);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      for (const p of particles) {
         if (t >= p.delay) {
-          let ax = (p.tx - p.x) * SPRING * snap;
-          let ay = (p.ty - p.y) * SPRING * snap;
+          let ax = (p.tx - p.x) * SPRING;
+          let ay = (p.ty - p.y) * SPRING;
           if (pointer.on) {
             const dx = p.x - pointer.x;
             const dy = p.y - pointer.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < repelRadius * repelRadius) {
+            if (d2 < repel * repel) {
               const d = Math.sqrt(d2) || 1;
-              const push = (1 - d / repelRadius) * 9;
+              const push = (1 - d / repel) * 9;
               ax += (dx / d) * push;
               ay += (dy / d) * push;
               p.heat = Math.max(p.heat, 0.7);
@@ -202,21 +187,17 @@ export function BinaryPortrait({
 
         const step = Math.min(SIZE_STEPS - 1, Math.floor(p.v * SIZE_STEPS));
         const sprite = sprites[p.ch][p.heat > 0.35 ? 1 : 0][step];
+        const sw = sprite.width / dpr;
+        const sh = sprite.height / dpr;
         ctx.globalAlpha = Math.min(1, 0.32 + p.v * 0.8 + p.heat * 0.3);
-        ctx.drawImage(
-          sprite,
-          p.x - sprite.width / dpr / 2,
-          p.y - sprite.height / dpr / 2,
-          sprite.width / dpr,
-          sprite.height / dpr,
-        );
+        ctx.drawImage(sprite, p.x - sw / 2, p.y - sh / 2, sw, sh);
       }
 
       ctx.globalAlpha = 1;
-      if (sweepX > -width && sweepX < width * 1.1) {
-        // Scan line with a small playhead triangle on top.
-        ctx.fillStyle = `rgba(${PERSIMMON_RGB},0.85)`;
-        ctx.fillRect(sweepX, 0, 1.5, height);
+      if (sweepX > -w && sweepX < w * 1.1) {
+        // The scan line, with a small playhead on top.
+        ctx.fillStyle = `rgba(${ACCENT_RGB},0.85)`;
+        ctx.fillRect(sweepX, 0, 1.5, h);
         ctx.beginPath();
         ctx.moveTo(sweepX - 6, 0);
         ctx.lineTo(sweepX + 7.5, 0);
@@ -226,73 +207,75 @@ export function BinaryPortrait({
       }
     };
 
-    const start = () => {
-      if (started) return;
+    // Assemble the first time the plate is on screen and the loader is out of the way.
+    const maybeStart = () => {
+      if (started || !visible || !data || introPlaying()) return;
       started = true;
       startTime = performance.now();
     };
-    const onPointerMove = (e: PointerEvent) => {
+
+    const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.on = true;
     };
-    const onPointerLeave = () => {
+    const onLeave = () => {
       pointer.on = false;
     };
-    const onResize = () => layout();
-    const observer = new IntersectionObserver(
+
+    const io = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
+        maybeStart();
       },
-      { rootMargin: "100px" },
+      { rootMargin: "80px" },
     );
+    const ro = new ResizeObserver(() => layout());
+    const offIntro = onIntroDone(maybeStart);
 
-    observer.observe(wrap);
     // Wait for the mono face too, so the digit sprites are never drawn in a fallback font.
     Promise.all([
       fetch(grid).then((r) => r.json() as Promise<Grid>),
-      document.fonts?.load(`700 16px ${font}`).catch(() => undefined),
+      document.fonts?.load(`500 16px ${font}`).catch(() => undefined),
     ])
       .then(([g]) => {
         if (disposed) return;
         data = g;
         layout();
         setLive(true);
+        io.observe(wrap);
+        ro.observe(wrap);
         frame = requestAnimationFrame(draw);
-        window.addEventListener(startOn, start);
-        const introPlaying = document.documentElement.classList.contains("intro-play");
-        // Fallback start in case the start event never fires.
-        window.setTimeout(start, assembled ? 0 : introPlaying ? 2600 : 250);
       })
       .catch(() => {
-        // Keep showing the still image.
+        // Keep the still image.
       });
-    canvas.addEventListener("pointermove", onPointerMove);
-    canvas.addEventListener("pointerleave", onPointerLeave);
-    window.addEventListener("resize", onResize);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerleave", onLeave);
 
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerleave", onPointerLeave);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener(startOn, start);
+      io.disconnect();
+      ro.disconnect();
+      offIntro();
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", onLeave);
     };
-  }, [grid, startOn, assembled, sweepAfter, pace, spread, snap]);
+  }, [grid, px, py]);
 
   return (
-    <div ref={wrapRef} className={`binary${live ? " is-live" : ""} ${className}`}>
+    <div ref={wrapRef} className={live ? "binary is-live" : "binary"}>
       <Image
         className="binary__still"
-        src={still}
+        src={src}
         alt={alt}
-        width={stillWidth}
-        height={stillHeight}
+        width={width}
+        height={height}
         sizes={sizes}
-        priority={priority}
+        preload
+        style={{ objectPosition: `${px * 100}% ${py * 100}%` }}
       />
       <canvas ref={canvasRef} className="binary__canvas" aria-hidden="true" />
     </div>

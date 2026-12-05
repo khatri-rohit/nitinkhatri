@@ -1,0 +1,58 @@
+/*
+ * Prototype D: themes. Each theme only sets tokens (d.css holds the defaults = "Persimmon").
+ * Roles: poster = giant condensed caps · head = headings · text = reading · label = small captions.
+ * .duo marks the two photographs (about portrait, contact desk print) so a theme can re-ink them.
+ */
+
+/* ---------- Proof: a press proof. White stock, carbon black, one spot ink (Reflex Blue). ---------- */
+[data-theme="proof"] {
+  --paper: #f4f3ef; --paper-2: #e8e7e1; --ink: #111113; --soft: #5e5e66; --rule: rgba(17,17,19,.14);
+  --ac: #2337e6; --shadow: rgba(17,17,19,.18); --mark: var(--ac);
+  --f-poster: "League Gothic", sans-serif; --poster-w: 400; --poster-stretch: 100%; --poster-k: 1.18; --poster-lh: 1.06;
+  --f-head: "Cabinet Grotesk", sans-serif; --f-text: "General Sans", system-ui, sans-serif; --f-label: "General Sans", system-ui, sans-serif;
+  --label-w: 600; --label-ls: .09em;
+  --duo-hi: var(--paper); --duo-lo: var(--ac);
+}
+
+/* ---------- Two-Ink: a two-colour screenprint. Riso blue as the ink, fluorescent pink as the second pass. ---------- */
+[data-theme="twoink"] {
+  --paper: #eae6dc; --paper-2: #ded9cc; --ink: #1d2a62; --soft: #59628c; --rule: rgba(29,42,98,.16);
+  --ac: #ff4f9f; --ac-text: #b8106a; --shadow: rgba(29,42,98,.2); --mark: var(--ac);
+  --f-poster: "Bricolage Grotesque", sans-serif; --poster-w: 800; --poster-stretch: 75%; --poster-k: .94; --poster-lh: 1.04;
+  --poster-shadow: .035em .03em 0 var(--ac);
+  --f-head: "Bricolage Grotesque", sans-serif; --f-text: "Instrument Sans", system-ui, sans-serif; --f-label: "Space Mono", monospace;
+  --label-w: 400; --label-ls: .06em;
+  --duo-hi: var(--ac); --duo-lo: var(--ink);
+}
+[data-theme="twoink"] .portrait.duo { --duo-hi: var(--paper); }
+[data-theme="twoink"] :is(h1, h2, h3) { font-variation-settings: "opsz" 96; }
+
+/* ---------- Edit Suite: the room where motion gets made. Graphite, bone, chroma-key green. ---------- */
+[data-theme="edit"] {
+  --paper: #121413; --paper-2: #1c1f1d; --ink: #ece9e1; --soft: #8e948f; --rule: rgba(236,233,225,.14);
+  --ac: #3fe07a; --shadow: rgba(0,0,0,.55); --mark: var(--ink);
+  --f-poster: "Big Shoulders Display", sans-serif; --poster-w: 900; --poster-stretch: 100%; --poster-k: 1.04; --poster-lh: 1.02;
+  --f-head: "Satoshi", sans-serif; --f-text: "Satoshi", system-ui, sans-serif; --f-label: "IBM Plex Mono", monospace;
+  --label-w: 500; --label-ls: .08em;
+  color-scheme: dark;
+}
+[data-theme="edit"] .portrait img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+[data-theme="edit"] .contact__plate img { filter: grayscale(.55) contrast(1.1) brightness(.72); }
+
+/* Duotone: grey the photo, print its lights in --duo-hi and its darks in --duo-lo. */
+[data-theme="proof"] .duo, [data-theme="twoink"] .duo { background: var(--duo-hi); isolation: isolate; }
+[data-theme="proof"] .duo img, [data-theme="twoink"] .duo img { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+[data-theme="proof"] .duo::after, [data-theme="twoink"] .duo::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--duo-lo); mix-blend-mode: lighten;
+}
+
+/* Prototype-only theme switcher (theme.js). */
+.theme-switch { position: fixed; left: 14px; bottom: 14px; z-index: 999; display: flex; align-items: center; gap: 2px; padding: 4px;
+  font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase;
+  background: #111; color: #fff; border-radius: 99px; }
+.theme-switch span { padding: 0 8px; opacity: .55; }
+.theme-switch button, .theme-switch a { font: inherit; letter-spacing: inherit; text-transform: inherit; color: #fff; padding: 7px 10px; border-radius: 99px; text-decoration: none; }
+.theme-switch button[aria-pressed="true"] { background: #fff; color: #111; }
+.theme-switch a { color: #ffb38f; }
+body:has(.rail.on) .theme-switch { bottom: 74px; }
+@media (max-width: 860px) { .theme-switch { left: 8px; right: 8px; bottom: 8px; overflow-x: auto; } .theme-switch span { display: none; } }

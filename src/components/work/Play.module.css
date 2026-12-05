@@ -1,0 +1,2 @@
+.play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 6; width: 54px; height: 54px; border-radius: 50%; background: color-mix(in srgb, var(--paper) 92%, transparent); display: grid; place-items: center; transition: scale .3s var(--e); }
+.play svg { width: 18px; fill: var(--ink); margin-left: 3px; }

@@ -1,11 +1,13 @@
 import { Archivo, Inter_Tight, JetBrains_Mono } from "next/font/google";
 
-// Same families and weights the artifact loaded from Google Fonts, now self-hosted.
-// The headline token used to list "Cabinet Grotesk" first, but it was never loaded,
-// so Archivo is what actually rendered.
+/**
+ * The three families from the v2 type system (TYPE.md § 1), self-hosted by next/font.
+ * Archivo names things: variable weight plus the width axis, because poster type is set at 62% width.
+ * Inter Tight explains them (400/500/600). JetBrains Mono labels and counts them (500 only).
+ */
 export const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  axes: ["wdth"],
   variable: "--font-archivo",
   display: "swap",
 });
@@ -19,7 +21,7 @@ export const interTight = Inter_Tight({
 
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: "500",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });

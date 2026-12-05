@@ -1,0 +1,8 @@
+/* All / Stills / Motion: the segmented toggle (round = press; the current option is filled ink). */
+.kind { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ink); border-radius: 99px; justify-self: start; }
+.kind button { height: 30px; padding: 0 12px; border-radius: 99px; color: var(--soft); }
+.kind button:hover { color: var(--ink); }
+.kind button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* inside the rail */
+.inRail { border-color: var(--rule); flex: none; }
+.inRail button { padding: 6px 10px; }

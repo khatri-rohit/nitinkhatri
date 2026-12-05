@@ -1,0 +1,25 @@
+/* 3 · Toolkit: 4×2 cards (about.html). Cards invert to ink on hover. */
+.tools :global(.sheet__body) { gap: 2.6vh; }
+.head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+.head h2 { font: 900 var(--fs-h2)/.9 var(--f-head); letter-spacing: -.035em; }
+.head h2 em { font-style: normal; color: var(--ac); }
+.head p { color: var(--soft); max-width: 32ch; text-align: right; }
+.table { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); min-height: 0; }
+.el { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .3s, color .3s; overflow: hidden; }
+.el__n { display: flex; justify-content: space-between; color: var(--soft); }
+/* the tool's own icon, so it reads at a glance; all sit on one baseline, scaled to the same height */
+.el__icon { display: flex; align-items: flex-end; height: min(6vw, 9.6vh); }
+.el__icon svg { height: 100%; width: auto; max-width: 100%; transition: scale .45s var(--e); transform-origin: 0 100%; }
+.el:hover .el__icon svg { scale: 1.06; }
+.el__name { font: 600 var(--fs-lede)/1.15 var(--f-text); }
+.el:hover { background: var(--ink); color: var(--paper); }
+.el:hover .el__n { color: color-mix(in srgb, var(--paper) 65%, transparent); }
+.el__crafts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.el__crafts i { font: 500 var(--fs-label)/1 var(--f-label); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--rule); padding: 5px 8px; }
+.el:hover .el__crafts i { color: color-mix(in srgb, var(--paper) 70%, transparent); border-color: color-mix(in srgb, var(--paper) 30%, transparent); }
+
+@media (max-width: 860px) {
+  .head { grid-template-columns: 1fr; } .head p { text-align: left; }
+  .head h2 { font-size: 13vw; }
+  .table { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; flex: none; } .el { min-height: 180px; } .el__icon { height: 52px; }
+}

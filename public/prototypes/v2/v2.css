@@ -1,0 +1,111 @@
+/*
+ * Nitin Khatri · v2. Tokens, chrome, stacked sheets and the contact sheet, shared by index.html (home),
+ * about.html and work.html. One light theme: Persimmon. Layout is v1's, locked; v2 sets the type system.
+ * The rules behind these tokens are written up in TYPE.md.
+ */
+:root {
+  --paper: #f2efe6; --paper-2: #e9e4d6; --ink: #17262a; --soft: #5f6f72; --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --ac: #e85a1e; --ac-text: #c4470f; /* accent for small text: 4.6:1 on paper */
+  --night: #0c0d0c; --g: clamp(18px, 3.4vw, 48px); --e: cubic-bezier(.2,.7,.2,1);
+  --shadow: rgba(23,38,42,.22); --mark: var(--ink);
+  /* type roles: poster = giant condensed caps · head = headings · text = reading · label = small captions */
+  --f-poster: "Archivo", sans-serif; --poster-w: 900; --poster-stretch: 62%; --poster-k: 1; --poster-lh: 1; --poster-shadow: none;
+  --f-head: "Archivo", sans-serif; --f-text: "Inter Tight", system-ui, sans-serif; --f-label: "JetBrains Mono", monospace;
+  --label-w: 500; --label-ls: .1em;
+
+  /* Type scale. One ramp for every page; never set a size outside it. Display sizes take the smaller of
+     width and height so a sheet always fits one screen. Poster type (page titles) is the one exception:
+     it is sized per sheet to fill the space, in --f-poster caps.                                         */
+  --fs-h2: clamp(40px, min(6.2vw, 9.8vh), 112px);        /* section headline · Archivo 900 · lh .9    */
+  --fs-statement: clamp(28px, min(4.2vw, 6.4vh), 76px);  /* a sheet's one-line claim · Inter Tight 400 */
+  --fs-h3: clamp(22px, min(2.3vw, 3.7vh), 40px);         /* the name of a thing · Archivo 800 · lh 1.05 */
+  --fs-item: clamp(20px, 1.9vw, 28px);                   /* primary list entry · Inter Tight 500       */
+  --fs-lede: clamp(18px, 1.45vw, 22px);                  /* the paragraph that explains a sheet; card titles */
+  --fs-body: 16px;                                       /* reading text · lh 1.5                      */
+  --fs-small: clamp(14px, 1.05vw, 15px);                 /* secondary text, captions, table cells      */
+  --fs-label: 11px;                                      /* mono caps: eyebrows, data, tags. The floor. */
+
+  /* Colour roles. ink = what you read first · soft = supporting text (4.6:1 on paper) ·
+     ac = one emphasised word per headline, progress and active marks, large text only (3.1:1) ·
+     ac-text = accent for anything under 24px (4.6:1) · rule = dividers, never text.                     */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); color: var(--ink); font: 400 var(--fs-body)/1.5 var(--f-text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+[id] { scroll-margin-top: 72px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--ink); color: var(--paper); padding: 8px 12px; }
+.mono { font: var(--label-w) var(--fs-label)/1.3 var(--f-label); letter-spacing: var(--label-ls); text-transform: uppercase; }
+.soft { color: var(--soft); }
+/* Running head: section name, a hairline, one fact. Reads like the head of a printed page and ties the
+   labels to both margins, so nothing floats. The fact is a count, a date range or a key; never an instruction. */
+.eyebrow { display: flex; align-items: center; gap: 14px; }
+.eyebrow > :first-child { flex: none; }
+.eyebrow::after { content: ""; flex: 1; min-width: 24px; height: 1px; background: var(--rule); order: 1; }
+.eyebrow > :nth-child(2) { order: 2; min-width: 0; text-align: right; }
+.eyebrow h2 { font-weight: 500; }
+/* Shape says what it does. Round = you can press it (pill buttons, segmented toggles, the rail, media circles).
+   Square = you read it (tags, frames, bars, cards). A visitor never has to guess which is which. */
+.tag { font: 500 var(--fs-label)/1 var(--f-label); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--rule); padding: 5px 8px; border-radius: 0; white-space: nowrap; }
+/* segmented toggle: one shape everywhere; the current option is filled ink */
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--ink); border-radius: 99px; }
+.seg button { height: 30px; padding: 0 12px; border-radius: 99px; color: var(--soft); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ul { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.cta { font: 500 var(--fs-body)/1 var(--f-text); border-bottom: 2px solid var(--ac); padding-bottom: 6px; white-space: nowrap; }
+.cta:hover { color: var(--ac-text); }
+
+/* header: inverts over whatever is underneath, so it reads on the reel and on paper */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--g); color: #fff; mix-blend-mode: difference; }
+.wm { font: 800 15px/1 var(--f-head); letter-spacing: -.01em; }
+.hdr nav { display: flex; gap: 28px; align-items: center; }
+.hdr nav a:not(.pill) { position: relative; }
+.hdr nav a:not(.pill)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; scale: 0 1; transform-origin: right; transition: scale .4s var(--e); }
+.hdr nav a:hover::after, .hdr nav a[aria-current]::after { scale: 1 1; transform-origin: left; }
+.pill { display: inline-flex; align-items: center; height: 36px; border: 1px solid currentColor; padding: 0 16px; border-radius: 99px; }
+
+/* cursor-following preview */
+.peek { position: fixed; left: 0; top: 0; width: 340px; aspect-ratio: 4/3; pointer-events: none; z-index: 30; overflow: hidden;
+  opacity: 0; scale: .9; transition: opacity .25s, scale .35s var(--e); box-shadow: 0 20px 50px var(--shadow); }
+.peek.on { opacity: 1; scale: 1; }
+@media (hover: none), (max-width: 860px) { .peek { display: none; } }
+
+/* ================= Stacked sheets =================
+   Every section is one full screen of paper. On desktop a sheet pins at its bottom edge while the next
+   slides up over it; the covered sheet eases back (scale .955, up 2vh) under a 22% ink shade, scrubbed
+   to the scroll and smoothed by Lenis. Tall sheets scroll normally first, then pin. Driven by v2.js. */
+.sheet { position: relative; min-height: 100svh; background: var(--paper); }
+.sheet + .sheet { box-shadow: 0 -1px 0 var(--rule), 0 -24px 60px -30px var(--shadow); }
+.sheet__body { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 84px var(--g) clamp(22px, 4vh, 40px); transform-origin: 50% 0%; }
+.sheet-shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; z-index: 20; }
+.crosses i { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.crosses i::before, .crosses i::after { content: ""; position: absolute; background: var(--mark); opacity: .6; }
+.crosses i::before { left: 6.5px; top: 0; width: 1px; height: 14px; } .crosses i::after { top: 6.5px; left: 0; height: 1px; width: 14px; }
+/* registration marks frame a plate (a picture shown as a printed piece): all four corners, centred on the corner */
+.crosses i:nth-child(1) { left: -7px; top: -7px; } .crosses i:nth-child(2) { right: -7px; top: -7px; }
+.crosses i:nth-child(3) { left: -7px; bottom: -7px; } .crosses i:nth-child(4) { right: -7px; bottom: -7px; }
+
+/* ================= Contact: the same light closing sheet on every page ================= */
+.s-contact .sheet__body { padding-bottom: 0; }
+.contact__top { display: grid; gap: 3vh; margin-top: 4vh; }
+.s-contact h2 { font: var(--poster-w) calc(min(12.5vw, 19vh) * var(--poster-k))/calc(.8 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; }
+.s-contact h2 span { color: var(--ac); }
+.mailrow { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.mail { display: inline-block; font: 500 min(3vw, 5vh)/1 var(--f-text); letter-spacing: -.02em; border-bottom: 2px solid var(--ac); padding-bottom: 6px; }
+.mail:hover { color: var(--ac-text); }
+.copy { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--rule); border-radius: 99px; padding: 0 16px; }
+.copy:hover { border-color: var(--ink); }
+.contact__plate { position: relative; flex: 1; min-height: 160px; margin: 4vh calc(var(--g) * -1) 0; overflow: hidden; border-top: 1px solid var(--ink); }
+.contact__plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.contact__foot { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: 14px var(--g); margin-inline: calc(var(--g) * -1); background: var(--paper); border-top: 1px solid var(--ink); color: var(--soft); }
+.contact__foot a:hover { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hdr nav .hide-s { display: none; }
+  .sheet, .sheet__body { min-height: 0; }
+  .sheet__body { padding-top: 76px; padding-bottom: 56px; }
+  .s-contact h2 { font-size: calc(19vw * var(--poster-k)); } .mail { font-size: 20px; }
+  .contact__plate { min-height: 220px; flex: none; }
+}

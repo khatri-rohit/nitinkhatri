@@ -1,0 +1,24 @@
+/* 5 · Archive: the headline, then two filmstrips that fill the rest of the sheet, running left and
+   right, edge to edge. Hover pauses them. (index.html) */
+.archive :global(.sheet__body) { padding-inline: 0; gap: clamp(14px, 2.4vh, 24px); }
+.archive :global(.eyebrow) { padding-inline: var(--g); }
+.head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-inline: var(--g); }
+.head p { font: 400 var(--fs-statement)/1.02 var(--f-text); letter-spacing: -.04em; max-width: 21ch; }
+.head p b { font-weight: 500; color: var(--ac); }
+.strips { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 1.6vh; min-height: 0; overflow: hidden; }
+.strip { display: flex; gap: 14px; width: max-content; height: 100%; animation: strip 80s linear infinite; }
+.strip.rev { animation-direction: reverse; animation-duration: 95s; }
+.archive:hover .strip { animation-play-state: paused; }
+.strip a { position: relative; height: 100%; display: block; overflow: hidden; flex: none; }
+.strip a > span { position: absolute; left: 8px; top: 8px; z-index: 6; font: 500 var(--fs-label) var(--f-label); text-transform: uppercase; letter-spacing: .06em; background: var(--paper); padding: 4px 6px; opacity: 0; transition: opacity .2s; }
+.strip a:hover > span { opacity: 1; }
+/* The prototype's `.strip a span` also hid the plates' own captions until hover (then drew them over the
+   format name). Production keeps the at-rest look and drops the overlap: plate captions stay hidden. */
+.strip :global(.art__ph), .strip :global(.a-cap), .strip :global(.a-tc), .strip :global(.a-big) { display: none; }
+@keyframes strip { to { transform: translateX(-50%); } }
+
+@media (max-width: 860px) {
+  .head { grid-template-columns: 1fr; } .head p { font-size: 30px; }
+  .strips { height: 52vh; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .strip { animation: none; } }

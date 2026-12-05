@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Home — Nitin Khatri prototype</title>
+<meta name="theme-color" content="#f2efe6">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="d.css">
+<link rel="stylesheet" href="themes.css">
+<style>
+  /* ================= 1 · Reel, framed on paper ================= */
+  .s-reel .sheet__body { gap: clamp(12px, 2vh, 20px); }
+  .reel__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .s-reel h1 { font: var(--poster-w) calc(min(16.6vw, 24vh) * var(--poster-k))/calc(.78 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-shadow: var(--poster-shadow); letter-spacing: -.015em; text-transform: uppercase; white-space: nowrap; }
+  .reel__meta { display: grid; gap: 8px; justify-items: end; text-align: right; padding-bottom: .6vh; }
+  .reel__lede { max-width: 30ch; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.35; }
+  .reel__frame { position: relative; flex: 1; min-height: 240px; margin: 10px 0 4px; }
+  .reel__frames { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+  .reel__frames > div { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+  .reel__frames > div.on { opacity: 1; }
+  .reel__frames .art { transform: scale(1.06); }
+  .reel__frames > div.on .art { animation: kb 3.4s linear forwards; }
+  .reel__frames .a-big, .reel__frames .a-cap, .reel__frames .a-tc, .reel__frames .art__ph { display: none; }
+  @keyframes kb { to { transform: scale(1); } }
+  .reel__frame .crosses i:nth-child(1) { left: -20px; top: -20px; } .reel__frame .crosses i:nth-child(2) { right: -20px; top: -20px; }
+  .reel__frame .crosses i:nth-child(3) { left: -20px; bottom: -20px; } .reel__frame .crosses i:nth-child(4) { right: -20px; bottom: -20px; }
+  .reel__hud { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 18px 20px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  .reel__hud b { font: 600 15px/1.2 var(--f-text); display: block; }
+  .reel__hud .mono { opacity: .8; }
+  .reel__ctrl { display: flex; gap: 12px; align-items: center; }
+  .reel__ctrl button { border: 1px solid rgba(255,255,255,.5); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .reel__ctrl button:hover { border-color: #fff; background: rgba(255,255,255,.12); }
+  .reel__bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ac); z-index: 4; width: 0; }
+
+  /* ================= 2 · Brands: a type wall that fills the sheet ================= */
+  .s-brands .sheet__body { justify-content: space-between; gap: 3vh; }
+  .wall { list-style: none; font: 800 min(5.2vw, 8.2vh)/1.04 var(--f-head); letter-spacing: -.03em; text-wrap: pretty; }
+  .wall li { display: inline; }
+  .wall sup { font: 500 11px var(--f-label); color: var(--soft); letter-spacing: 0; margin-right: .18em; vertical-align: 2.2em; }
+  .wall li:not(:last-child)::after { content: " / "; color: var(--ac); font-weight: 400; }
+  .wall a { background: linear-gradient(var(--ac), var(--ac)) 0 92% / 0 .07em no-repeat; transition: background-size .5s var(--e), color .2s; }
+  .wall a:hover, .wall a:focus-visible { background-size: 100% .07em; color: var(--ac); }
+  .wall .linked::before { content: "↗"; font: 500 .3em var(--f-label); vertical-align: 1.9em; color: var(--ac-text); margin-right: .1em; }
+  .sectors { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; border-top: 1px solid var(--ink); padding-top: 14px; }
+  .sectors p { font-size: clamp(16px, 1.3vw, 20px); max-width: 52ch; }
+
+  /* ================= 3 · Selected work: index + large proof ================= */
+  .s-work .sheet__body { gap: 14px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; align-items: center; padding-block: 12px; border-block: 1px solid var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .chips button { padding: 4px 0; color: var(--soft); }
+  .chips button:hover, .chips button[aria-pressed="true"] { color: var(--ink); }
+  .chips button[aria-pressed="true"]::before { content: "●"; color: var(--ac); margin-right: 6px; font-size: 9px; vertical-align: 2px; }
+  .chips sup { font: 500 9px var(--f-label); margin-left: 3px; color: var(--soft); }
+  .view { display: flex; gap: 2px; background: var(--rule); padding: 2px; border-radius: 99px; }
+  .view button { padding: 6px 14px; border-radius: 99px; }
+  .view button[aria-pressed="true"] { background: var(--paper); }
+  .split { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(20px, 3vw, 48px); min-height: 0; }
+  .list { list-style: none; align-self: start; }
+  .row { display: grid; grid-template-columns: 38px 1fr auto; gap: 2px 14px; align-items: baseline; padding: min(1.7vh, 16px) 0; border-bottom: 1px solid var(--rule); transition: padding .35s var(--e), color .2s; }
+  .row__n { font: 500 11px var(--f-label); color: var(--soft); grid-row: span 2; }
+  .row__client { font: 500 min(2vw, 3.1vh) / 1.1 var(--f-text); letter-spacing: -.02em; }
+  .row__y { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .row__title { grid-column: 2 / -1; color: var(--soft); font-size: 15px; }
+  .list:hover .row:not(:hover):not(.is-on) { color: var(--soft); }
+  .row.is-on { padding-left: 14px; }
+  .row.is-on .row__n { color: var(--ac-text); }
+  .proof { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .proof__media { position: relative; flex: 1; min-height: 260px; overflow: hidden; }
+  .proof__media .art { animation: in .6s var(--e); }
+  @keyframes in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .proof__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .proof__cap b { font: 600 18px/1.2 var(--f-text); }
+  .proof__cap .mono { color: var(--soft); }
+  .grid { display: none; grid-template-columns: repeat(4, 1fr); gap: 2.4vh 16px; align-content: start; flex: 1; }
+  .card { display: grid; gap: 8px; }
+  .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .card__media .art { transition: transform .8s var(--e); }
+  .card:hover .card__media .art { transform: scale(1.04); }
+  .card b { font-weight: 500; } .card span { color: var(--soft); font-size: 14px; }
+  .s-work.is-grid .split { display: none; } .s-work.is-grid .grid { display: grid; }
+
+  /* ================= 4 · Expertise: nine plates, one open ================= */
+  .s-craft .sheet__body { gap: clamp(14px, 2.4vh, 26px); }
+  .craft__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  .craft__head h2 { font: 900 min(7.2vw, 11vh)/.86 var(--f-head); letter-spacing: -.035em; }
+  .craft__head h2 em { font-style: normal; color: var(--ac); }
+  .craft__head p { max-width: 34ch; color: var(--soft); text-align: right; }
+  .plates { flex: 1; display: flex; min-height: 0; border: 1px solid var(--ink); }
+  .plate { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--rule); transition: flex-grow .7s var(--e), background .3s; overflow: hidden; }
+  .plate:first-child { border-left: 0; }
+  .plate:hover:not(.is-open) { background: var(--paper-2); }
+  .plate.is-open { flex-grow: 6.2; }
+  .plate__n { padding: 14px 14px 0; color: var(--soft); }
+  .plate.is-open .plate__n { color: var(--ac-text); }
+  .plate__spine { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding: 14px 0; }
+  .plate__spine span { writing-mode: vertical-rl; rotate: 180deg; font: 800 min(1.7vw, 2.6vh)/1 var(--f-head); letter-spacing: -.01em; white-space: nowrap; }
+  .plate__count { padding: 0 14px 14px; color: var(--soft); text-align: center; }
+  .plate.is-open .plate__spine, .plate.is-open .plate__count { display: none; }
+  .plate__open { display: none; flex: 1; flex-direction: column; min-height: 0; padding: 10px 18px 18px; gap: 14px; }
+  .plate.is-open .plate__open { display: flex; animation: fade .6s .15s both; }
+  @keyframes fade { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  .plate__art { position: relative; flex: 1; min-height: 120px; overflow: hidden; }
+  .plate__art .art { transition: opacity .5s; }
+  .plate__text { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; }
+  .plate__text h3 { font: 800 min(2.8vw, 4.4vh)/1 var(--f-head); letter-spacing: -.025em; }
+  .plate__text p { color: var(--soft); grid-column: 1; max-width: 46ch; }
+  .plate__fmts { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1; }
+  .plate__fmts span { font: 500 10px/1 var(--f-label); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--rule); padding: 6px 8px; border-radius: 99px; }
+  .plate__fmts b { color: var(--ac-text); font-weight: 500; }
+  .plate__go { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+
+  /* ================= 5 · Archive: the volume, moving sideways ================= */
+  .s-archive .sheet__body { padding-inline: 0; gap: 2.2vh; }
+  .archive__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-inline: var(--g); }
+  .archive__head p { font: 400 min(4.2vw, 6.4vh)/1.02 var(--f-text); letter-spacing: -.04em; max-width: 21ch; }
+  .archive__head p b { font-weight: 500; color: var(--ac); }
+  .strips { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 1.6vh; min-height: 0; overflow: hidden; }
+  .strip { display: flex; gap: 14px; width: max-content; height: 100%; animation: strip 80s linear infinite; }
+  .strip.rev { animation-direction: reverse; animation-duration: 95s; }
+  .s-archive:hover .strip { animation-play-state: paused; }
+  .strip a { position: relative; height: 100%; display: block; overflow: hidden; flex: none; }
+  .strip a span { position: absolute; left: 8px; top: 8px; z-index: 6; font: 500 10px var(--f-label); text-transform: uppercase; letter-spacing: .08em; background: var(--paper); padding: 4px 6px; opacity: 0; transition: opacity .2s; }
+  .strip a:hover span { opacity: 1; }
+  @keyframes strip { to { transform: translateX(-50%); } }
+  .formats { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 14px var(--g) 0; border-top: 1px solid var(--ink); margin-inline: var(--g); padding-inline: 0; }
+  .formats a { color: var(--soft); } .formats a:hover { color: var(--ink); }
+  .formats sup { font: 500 9px var(--f-label); margin-left: 2px; color: var(--ac-text); }
+
+  /* ================= Small screens: no pinning, natural heights ================= */
+  @media (max-width: 860px) {
+    .s-reel .sheet__body { min-height: 100svh; }
+    .s-reel h1 { font-size: calc(27vw * var(--poster-k)); white-space: normal; } .reel__head { grid-template-columns: 1fr; } .reel__meta { justify-items: start; text-align: left; }
+    .wall { font-size: 9vw; }
+    .sectors, .craft__head, .archive__head { grid-template-columns: 1fr; display: grid; } .craft__head p { text-align: left; }
+    .split { grid-template-columns: 1fr; } .proof { display: none; }
+    .row__client { font-size: 20px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .plates { flex-direction: column; flex: none; }
+    .plate, .plate.is-open { flex: none; border-left: 0; border-top: 1px solid var(--rule); flex-direction: row; align-items: center; }
+    .plate__spine span { writing-mode: horizontal-tb; rotate: none; font-size: 20px; }
+    .plate__spine { justify-content: flex-start; padding: 14px; } .plate__n, .plate__count { padding: 14px; }
+    .plate.is-open { flex-direction: column; align-items: stretch; }
+    .plate__art { min-height: 200px; }
+    .strips { height: 52vh; flex: none; }
+  }
+  @media (max-height: 820px) and (min-width: 861px) { .row__title { display: none; } .row { padding-block: 1.6vh; } }
+  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } .reel__frames > div, .plate { transition: none; } .reel__frames > div.on .art, .proof__media .art { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr hdr--blend">
+  <a class="wm" href="d-home.html">Nitin Khatri</a>
+  <nav aria-label="Main">
+    <a href="d-work.html">Work</a>
+    <a href="d-about.html" class="hide-s">About</a>
+    <a class="pill" href="#contact">Email</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1 · Reel: motion proof, framed on the sheet like a print proof -->
+  <section class="sheet s-reel" data-sheet style="z-index:1" aria-label="Showreel">
+    <div class="sheet__body" data-sheet-body>
+      <div class="reel__head">
+        <h1>Nitin Khatri</h1>
+        <div class="reel__meta">
+          <span class="mono soft">Graphic &amp; motion · India</span>
+          <p class="reel__lede">Brand, campaign, film and 3D for fintech, sport, gaming and travel. Nine crafts, one eye.</p>
+        </div>
+      </div>
+      <div class="reel__frame">
+        <div class="reel__frames" id="reelFrames"></div>
+        <div class="reel__hud">
+          <div><span class="mono" id="nowClient"></span><b id="nowTitle"></b></div>
+          <div class="reel__ctrl"><span class="mono tc" id="tc">00:00:00</span><button type="button" id="pause" aria-label="Pause showreel">❚❚</button></div>
+        </div>
+        <div class="reel__bar" id="bar"></div>
+        <div class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · Brands -->
+  <section class="sheet s-brands" data-sheet style="z-index:2" aria-labelledby="brands-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><h2 id="brands-h" class="mono">Brands &amp; companies</h2><span class="mono soft" id="brandCount"></span></div>
+      <ul class="wall" id="wall"></ul>
+      <div class="sectors">
+        <p>Fintech, sport, gaming, aviation, hospitality and industry. Names with ↗ open their case study.</p>
+        <a class="cta" href="#work">See the selected work ↓</a>
+      </div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · Selected work -->
+  <section id="work" class="sheet s-work" data-sheet style="z-index:3" aria-labelledby="idx-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><h2 id="idx-h" class="mono">Selected work <span class="soft" id="count"></span></h2><span class="mono soft">Case studies</span></div>
+      <div class="bar">
+        <div class="chips" id="chips" role="group" aria-label="Filter by discipline"></div>
+        <div class="view" role="group" aria-label="View">
+          <button type="button" data-view="list" aria-pressed="true">Index</button>
+          <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        </div>
+      </div>
+      <div class="split">
+        <ol class="list" id="list"></ol>
+        <a class="proof" id="proof" href="#">
+          <div class="proof__media" id="proofMedia"></div>
+          <div class="proof__cap"><b id="proofTitle"></b><span class="cta">View case study →</span></div>
+        </a>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 4 · Expertise: nine plates -->
+  <section id="expertise" class="sheet s-craft" data-sheet style="z-index:4" aria-labelledby="craft-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow"><span class="mono">Expertise</span><span class="mono soft">09 crafts · 13 formats</span></div>
+      <div class="craft__head">
+        <h2 id="craft-h">Nine crafts.<br>One <em>eye.</em></h2>
+        <p>Every craft below has its own shelf in the archive. Open a plate to see what lives there.</p>
+      </div>
+      <div class="plates" id="plates"></div>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5 · Archive -->
+  <section class="sheet s-archive" data-sheet style="z-index:5" aria-labelledby="arc-h">
+    <div class="sheet__body" data-sheet-body>
+      <div class="eyebrow wrap"><span class="mono">The archive</span><span class="mono soft">2022 — 2026</span></div>
+      <div class="archive__head">
+        <p id="arc-h"><b id="arcTotal"></b> pieces across flyers, feeds, films, booths and screens.</p>
+        <a class="cta" href="d-work.html">Browse all work →</a>
+      </div>
+      <div class="strips"><div class="strip" id="strip1"></div><div class="strip rev" id="strip2"></div></div>
+      <nav class="formats" id="formats" aria-label="Formats in the archive"></nav>
+    </div>
+    <div class="sheet-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 6 · Contact (mounted by d.js; the same closing sheet on every page) -->
+  <section id="contact" class="sheet s-contact" data-sheet data-contact style="z-index:6"></section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="proto-badge">D · Home <a href="d-work.html">Work →</a> <a href="d-about.html">About →</a> <a href="index.html">Compare</a></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="shared.js"></script>
+<script src="d.js"></script>
+<script>
+  const { PROJECTS, CLIENTS, DISC, CATS, DISCIPLINES, pieces, art, esc } = NK;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const catBy = (s) => CATS.find((c) => c.slug === s);
+  const total = CATS.reduce((a, c) => a + c.n, 0);
+
+  // 1 · Reel
+  reelFrames.innerHTML = PROJECTS.map((p) => `<div>${art(p)}</div>`).join("");
+  const els = [...reelFrames.children], SHOT = 3200;
+  let shot = -1, playing = !reduce, t0 = performance.now(), elapsed = 0;
+  const show = (n) => { els.forEach((e, k) => e.classList.toggle("on", k === n)); nowTitle.textContent = PROJECTS[n].title; nowClient.textContent = PROJECTS[n].client; };
+  show(0);
+  (function tick(now) {
+    if (playing) {
+      elapsed += Math.max(0, now - t0);
+      const tot = SHOT * els.length, n = Math.floor(elapsed / SHOT) % els.length;
+      if (n !== shot) { shot = n; show(n); }
+      const s = (elapsed % tot) / 1000;
+      tc.textContent = `00:${String(Math.floor(s)).padStart(2, "0")}:${String(Math.floor((s % 1) * 25)).padStart(2, "0")}`;
+      bar.style.width = `${((elapsed % tot) / tot) * 100}%`;
+    }
+    t0 = now; requestAnimationFrame(tick);
+  })(performance.now());
+  const syncBtn = () => { pause.textContent = playing ? "❚❚" : "▶"; pause.setAttribute("aria-label", playing ? "Pause showreel" : "Play showreel"); };
+  pause.onclick = () => { playing = !playing; syncBtn(); }; syncBtn();
+
+  // 2 · Brands
+  const caseFor = (name) => PROJECTS.findIndex((p) => p.client.startsWith(name));
+  wall.innerHTML = CLIENTS.map((c, i) => {
+    const pi = caseFor(c), label = `<sup>${String(i + 1).padStart(2, "0")}</sup>${esc(c)}`;
+    return `<li>${pi >= 0 ? `<a class="linked" href="#work" data-case="${pi}">${label}</a>` : label}</li>`;
+  }).join("");
+  brandCount.textContent = `${CLIENTS.length} names`;
+  let x = 0, y = 0, px = 0, py = 0, cur = "";
+  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; });
+  wall.addEventListener("pointerover", (e) => {
+    const a = e.target.closest("[data-case]");
+    if (!a) { peek.classList.remove("on"); cur = ""; return; }
+    if (cur !== a.dataset.case) { cur = a.dataset.case; peek.innerHTML = art(PROJECTS[+cur]); }
+    peek.classList.add("on");
+  });
+  wall.addEventListener("pointerleave", () => { peek.classList.remove("on"); cur = ""; });
+  (function loop() { px += (x - px) * 0.16; py += (y - py) * 0.16; peek.style.transform = `translate(${px + 24}px, ${py - 120}px)`; requestAnimationFrame(loop); })();
+
+  // 3 · Selected work: hover or focus a row and the proof frame shows it.
+  const params = new URLSearchParams(location.search);
+  let filter = params.get("d") || "All", view = params.get("view") || "list", active = 0;
+  const used = ["All", ...DISCIPLINES.filter((d) => PROJECTS.some((p) => p.d.includes(d)))];
+  chips.innerHTML = used.map((d) => `<button type="button" data-d="${d}">${d}<sup>${d === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.d.includes(d)).length}</sup></button>`).join("");
+  const setActive = (i) => {
+    active = i; const p = PROJECTS[i];
+    list.querySelectorAll(".row").forEach((r) => r.classList.toggle("is-on", +r.dataset.i === i));
+    proofMedia.innerHTML = art(p); proofTitle.textContent = `${p.client} — ${p.title}`;
+  };
+  function render() {
+    const items = PROJECTS.map((p, i) => ({ p, i })).filter(({ p }) => filter === "All" || p.d.includes(filter));
+    list.innerHTML = items.map(({ p, i }) => `
+      <li><a class="row" href="#" data-i="${i}">
+        <span class="row__n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="row__client">${esc(p.client)}</span><span class="row__y">${p.year}</span>
+        <span class="row__title">${esc(p.title)} · ${p.d.join(", ")}</span>
+      </a></li>`).join("");
+    grid.innerHTML = items.map(({ p }) => `<a class="card" href="#"><span class="card__media">${art(p)}</span><b>${esc(p.client)}</b><span>${esc(p.title)} · ${p.year}</span></a>`).join("");
+    document.querySelector(".s-work").classList.toggle("is-grid", view === "grid");
+    count.textContent = `(${items.length})`;
+    chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === filter));
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    if (items.length) setActive(items.some(({ i }) => i === active) ? active : items[0].i);
+    const q = new URLSearchParams(); if (filter !== "All") q.set("d", filter); if (view !== "list") q.set("view", view);
+    history.replaceState(null, "", (q.size ? `?${q}` : location.pathname) + location.hash);
+    window.NKD && NKD.refresh();
+  }
+  chips.onclick = (e) => { const b = e.target.closest("button"); if (b) { filter = b.dataset.d; render(); } };
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { view = b.dataset.view; render(); }));
+  const pick = (e) => { const r = e.target.closest(".row"); if (r && +r.dataset.i !== active) setActive(+r.dataset.i); };
+  list.addEventListener("pointerover", pick); list.addEventListener("focusin", pick);
+  render();
+
+  // 4 · Expertise plates: one open at a time; hover, focus or tap opens, click goes to the archive.
+  const countOf = (d) => d.cats.reduce((a, s) => a + catBy(s).n, 0);
+  plates.innerHTML = DISC.map((d, i) => `
+    <a class="plate${i === 0 ? " is-open" : ""}" href="d-work.html?d=${d.n}" data-k="${i}" aria-label="${esc(d.name)}, ${countOf(d)} pieces">
+      <span class="plate__n mono">${d.n}</span>
+      <span class="plate__spine"><span>${esc(d.name)}</span></span>
+      <span class="plate__count mono">${countOf(d)}</span>
+      <span class="plate__open">
+        <span class="plate__art">${art(pieces(catBy(d.cats[0]))[i % catBy(d.cats[0]).n])}</span>
+        <span class="plate__text">
+          <h3>${esc(d.name)}</h3>
+          <p>${esc(d.desc)}</p>
+          <span class="plate__fmts">${d.cats.map((s) => `<span>${esc(catBy(s).name)} <b>${catBy(s).n}</b></span>`).join("")}</span>
+          <span class="plate__go cta">${countOf(d)} pieces →</span>
+        </span>
+      </span>
+    </a>`).join("");
+  const plateEls = [...plates.children];
+  const openPlate = (el) => plateEls.forEach((p) => p.classList.toggle("is-open", p === el));
+  plates.addEventListener("pointerover", (e) => { const p = e.target.closest(".plate"); if (p && !p.classList.contains("is-open")) openPlate(p); });
+  plates.addEventListener("focusin", (e) => { const p = e.target.closest(".plate"); if (p) openPlate(p); });
+  plates.addEventListener("click", (e) => { const p = e.target.closest(".plate"); if (p && !p.classList.contains("is-open")) { e.preventDefault(); openPlate(p); } });
+
+  // 5 · Archive
+  const all = CATS.flatMap((c) => pieces(c).map((p) => ({ p, c })));
+  arcTotal.textContent = all.length;
+  const tile = ({ p, c }) => `<a href="d-work.html?c=${c.slug}" style="aspect-ratio:${c.ratio}" tabindex="-1">${art(p)}<span>${esc(c.name)}</span></a>`;
+  strip1.innerHTML = all.filter((_, i) => i % 2 === 0).slice(0, 18).map(tile).join("").repeat(2);
+  strip2.innerHTML = all.filter((_, i) => i % 2).slice(0, 18).map(tile).join("").repeat(2);
+  formats.innerHTML = CATS.map((c) => `<a href="d-work.html?c=${c.slug}">${esc(c.name)}<sup>${c.n}</sup></a>`).join("");
+
+  NKD.init({ page: "home" });
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { usePeek } from "@/components/peek/Peek";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import { DISCIPLINES, PROJECTS } from "@/content/site";
@@ -90,7 +90,7 @@ export function SelectedWork() {
           const r = (e.target as Element).closest<HTMLElement>("[data-i]");
           if (!r || view !== "list") return;
           const p = PROJECTS[Number(r.dataset.i)];
-          peek.show(`p${r.dataset.i}`, <Plate art={p.art} c={p.c} />);
+          peek.show(`p${r.dataset.i}`, <Media p={p.cover} ratio="4 / 3" />);
         }}
         onPointerLeave={peek.hide}
       >
@@ -98,12 +98,12 @@ export function SelectedWork() {
           <li key={p.slug}>
             <a className={s.row} href="#" data-i={i}>
               <span className={s.row__thumb}>
-                <Plate art={p.art} c={p.c} />
+                <Media p={p.cover} ratio="1 / 1" />
               </span>
               <span className={s.row__client}>{p.client}</span>
               <span className={s.row__title}>{p.title}</span>
               <span className={s.row__d}>{p.d.join(", ")}</span>
-              <span className={s.row__y}>{p.year}</span>
+              <span className={s.row__y}>{p.year || "—"}</span>
             </a>
           </li>
         ))}

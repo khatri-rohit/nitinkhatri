@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import { DISC, pieces } from "@/content/site";
@@ -8,7 +8,7 @@ import { cols, count, kindOf, pad, type DiscView } from "./work";
 import s from "./DisciplineSheet.module.css";
 
 /**
- * One discipline: running head "Discipline 01 / 09 ——— Contents ↑", the orange poster numeral, H2,
+ * One discipline: running head "Discipline 01 / 06 ——— Contents ↑", the orange poster numeral, H2,
  * lede and meta (Formats · Pieces · Kind), one run per format (name, count, Still/Motion · ratio, a
  * grid of pieces), then the link to the next discipline. Hidden (not removed) when the current
  * All / Stills / Motion view has nothing in it, so the pins never lose a node (lib/sheets.tsx).
@@ -81,19 +81,19 @@ export function DisciplineSheet({
               const index = starts[ci] + pi;
               return (
                 <button
-                  key={p.title}
+                  key={p.src}
                   type="button"
                   className={s.piece}
                   aria-label={`Open ${p.title} for ${p.client}`}
                   onClick={() => onOpen(index)}
                 >
                   <span className={s.piece__media} style={{ aspectRatio: c.ratio }}>
-                    <Plate art={p.art} c={p.c} sizes="(max-width: 860px) 50vw, 25vw" />
+                    <Media p={p} ratio={c.ratio} sizes="(max-width: 860px) 50vw, 25vw" />
                     {c.video && <Play />}
                   </span>
                   <span className={s.piece__cap}>
                     <b>{p.client}</b>
-                    <span>{p.year}</span>
+                    <span>{p.title}{p.year ? ` · ${p.year}` : ""}</span>
                   </span>
                 </button>
               );

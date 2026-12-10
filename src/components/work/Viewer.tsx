@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { Crosses } from "@/components/sheet/RunningHead";
-import { Play } from "./Play";
 import type { FlatPiece } from "./work";
 import s from "./Viewer.module.css";
 
 /**
  * The viewer: a native <dialog> (focus trap and Esc for free) on paper, the piece framed by
- * registration marks, a count "3 / 72", Close (Esc) and ← → pills. Steps through every piece in the
+ * registration marks, a count "3 / 176", Close (Esc) and ← → pills. Steps through every piece in the
  * current view. `at` is the open piece, or null when closed.
  */
 export function Viewer({
@@ -40,7 +39,7 @@ export function Viewer({
   const step = (d: number) => {
     if (at !== null) onStep((at + d + items.length) % items.length);
   };
-  const [w, h] = item ? item.c.ratio.split("/").map(parseFloat) : [1, 1];
+  const [w, h] = item ? [item.p.w, item.p.h] : [1, 1];
 
   return (
     <dialog
@@ -69,9 +68,8 @@ export function Viewer({
             </button>
           </div>
           <div className={s.stage}>
-            <div className={s.media} style={{ "--r": w / h, "--ar": item.c.ratio } as CSSProperties}>
-              <Plate art={item.p.art} c={item.p.c} sizes="90vw" />
-              {item.c.video && <Play />}
+            <div className={s.media} style={{ "--r": w / h, "--ar": `${w} / ${h}` } as CSSProperties}>
+              <Media key={item.p.src} p={item.p} live sizes="90vw" />
               <Crosses />
             </div>
           </div>
@@ -84,7 +82,7 @@ export function Viewer({
                 {item.p.client} — {item.p.title}
               </b>
               <span className="mono">
-                {item.k.n} {item.k.short} · {item.c.name} · {item.p.year}
+                {item.k.n} {item.k.short} · {item.c.name}{item.p.year ? ` · ${item.p.year}` : ""}
               </span>
             </div>
             <button type="button" aria-label="Next piece" onClick={() => step(1)}>

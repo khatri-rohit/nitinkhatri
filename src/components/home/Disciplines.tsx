@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePeek } from "@/components/peek/Peek";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import { CATS, DISC, catBy, pieces } from "@/content/site";
 import s from "./Disciplines.module.css";
 
 /**
- * 4 · Disciplines: nine rows (ID, name, description, format tags with counts) on one shared track set.
+ * 4 · Disciplines: six rows (ID, name, description, format tags with counts) on one shared track set.
  * Each row opens that discipline's sheet on the work page (/work?d=NN).
  */
 export function Disciplines() {
@@ -25,7 +25,7 @@ export function Disciplines() {
           const d = DISC.find((k) => k.n === r.dataset.disc);
           if (!d) return;
           const piece = pieces(catBy(d.cats[0]))[0];
-          peek.show(`d${d.n}`, <Plate art={piece.art} c={piece.c} />);
+          peek.show(`d${d.n}`, <Media p={piece} ratio="4 / 3" />);
         }}
         onPointerLeave={peek.hide}
       >

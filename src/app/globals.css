@@ -132,6 +132,7 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--f-head); container-type: size;
 }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media video { width: 100%; height: 100%; display: block; }
 .art__ph {
   position: absolute; right: 8px; bottom: 6px; z-index: 5;
   font: 500 9px/1 var(--f-label); letter-spacing: .12em; text-transform: uppercase;

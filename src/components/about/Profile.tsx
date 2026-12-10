@@ -32,8 +32,8 @@ export function Profile() {
         </h1>
         <div>
           <p className={s.lede}>
-            Nitin Khatri is a graphic and motion designer from India. Print, brand, campaign, film, motion, 3D,
-            exhibition, web and concept: nine disciplines, practised as one.
+            Nitin Khatri is a graphic and motion designer from India. Social, print, brand, campaign, motion and
+            exhibition: six disciplines, practised as one.
           </p>
           <p className={s.lede}>
             Today he is Design Marketing Specialist at FYNXT, turning fintech products into film, feed and floor

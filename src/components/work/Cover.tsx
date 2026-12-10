@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import { pieces } from "@/content/site";
@@ -14,7 +14,7 @@ const WHAT: Record<Kind, string> = { all: "pieces", stills: "stills", motion: "f
  * The Work cover: the proof strip (one frame per format, captioned with its name, ▶ for motion; hidden
  * on phones), the poster "ALL WORK", the lede, the All / Stills / Motion toggle, "Selected case studies
  * →", and the contents in three columns (orange ID, name, dotted leader, count; formats below).
- * Contents keep all nine disciplines in place; ones with nothing in this view fade out.
+ * Contents keep all six disciplines in place; ones with nothing in this view fade out.
  */
 export function Cover({ view, kind, onKind }: { view: DiscView[]; kind: Kind; onKind: (k: Kind) => void }) {
   const shown = view.filter((x) => x.cats.length);
@@ -30,7 +30,7 @@ export function Cover({ view, kind, onKind }: { view: DiscView[]; kind: Kind; on
           return (
             <a key={c.slug} href={`#${c.slug}`} aria-label={`${c.name}, ${c.n} pieces`}>
               <span className={s.fr}>
-                <Plate art={first.art} c={first.c} sizes="(max-width: 860px) 56px, 8vw" />
+                <Media p={first} ratio="4 / 5" sizes="(max-width: 860px) 56px, 8vw" />
               </span>
               <span className={s.cap}>
                 {c.video ? "▶ " : ""}

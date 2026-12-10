@@ -1,7 +1,7 @@
 "use client";
 
 import { usePeek } from "@/components/peek/Peek";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import { CLIENTS, PROJECTS } from "@/content/site";
@@ -25,7 +25,7 @@ export function Brands() {
           const a = (e.target as Element).closest<HTMLElement>("[data-case]");
           if (!a) return peek.hide();
           const p = PROJECTS[Number(a.dataset.case)];
-          peek.show(`p${a.dataset.case}`, <Plate art={p.art} c={p.c} />);
+          peek.show(`p${a.dataset.case}`, <Media p={p.cover} ratio="4 / 3" />);
         }}
         onPointerLeave={peek.hide}
       >

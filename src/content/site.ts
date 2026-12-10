@@ -155,6 +155,12 @@ export const catBy = (slug: FormatSlug): Format => CATS.find((c) => c.slug === s
 /** The pieces of one format, in order. */
 export const pieces = (cat: Format): readonly Piece[] => WORK[cat.slug];
 
+/** Every still, one from each run in turn (first of each format, then the second…): the moving strips. */
+export const STILL_RUN: { p: Piece; c: Format }[] = CATS.filter((c) => !c.video)
+  .flatMap((c) => pieces(c).map((p, i) => ({ p, c, i })))
+  .sort((a, b) => a.i - b.i)
+  .map(({ p, c }) => ({ p, c }));
+
 /** Every piece on show. */
 export const TOTAL_PIECES = CATS.reduce((a, c) => a + c.n, 0);
 

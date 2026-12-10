@@ -2,16 +2,13 @@ import Link from "next/link";
 import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
-import { CATS, pieces, type Format, type Piece } from "@/content/site";
+import { CATS, STILL_RUN, pieces, type Format, type Piece } from "@/content/site";
 import s from "./Archive.module.css";
 
 const ALL = CATS.flatMap((c) => pieces(c).map((p) => ({ p, c })));
-/** The strips take one still from each run in turn, so every format shows and no film loads here. */
-const STILLS = ALL.filter(({ c }) => !c.video)
-  .map((x) => ({ ...x, i: pieces(x.c).indexOf(x.p) }))
-  .sort((a, b) => a.i - b.i);
-const TOP = STILLS.filter((_, i) => i % 2 === 0).slice(0, 18);
-const BOTTOM = STILLS.filter((_, i) => i % 2 === 1).slice(0, 18);
+/** One still from each run in turn, so every format shows and no film loads here. */
+const TOP = STILL_RUN.filter((_, i) => i % 2 === 0).slice(0, 18);
+const BOTTOM = STILL_RUN.filter((_, i) => i % 2 === 1).slice(0, 18);
 
 /** One frame of a filmstrip; it opens that format on the work page. */
 function Tile({ p, c }: { p: Piece; c: Format }) {

@@ -1,13 +1,17 @@
 /**
  * Site content, ported from the locked v2 prototype (public/prototypes/v2/shared.js and the data
- * inline in index.html, about.html and work.html). Projects, pieces and plates are placeholders
- * drawn from the CV until the real work arrives (decision log § 8.3). Never invent facts here.
+ * inline in index.html, about.html and work.html). The work itself is real and lives in content/work.ts;
+ * the hero showreel is still a placeholder until its video arrives. Never invent facts here.
  */
+
+import { WORK, type Piece } from "./work";
+
+export type { Piece };
 
 export const EMAIL = "nitinkhatri312@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/nitin-visualdesigner";
 
-/** The kinds of generated placeholder art (see components/plate/Plate.tsx). */
+/** The kinds of generated placeholder art (see components/plate/Plate.tsx). Only the hero uses it now. */
 export type ArtKind =
   | "motion"
   | "social"
@@ -25,36 +29,13 @@ export type ArtKind =
 export type Palette = readonly [string, string, string];
 
 /** Short discipline names, in order: the Selected work filters. */
-export const DISCIPLINES = [
-  "Print",
-  "Branding",
-  "Campaign",
-  "Video",
-  "Motion",
-  "3D & CGI",
-  "Exhibition",
-  "UI/UX",
-  "Concept",
-] as const;
+export const DISCIPLINES = ["Social", "Print", "Branding", "Campaign", "Motion", "Exhibition"] as const;
 export type DisciplineShort = (typeof DISCIPLINES)[number];
 
-export type FormatSlug =
-  | "flyer"
-  | "social"
-  | "branding"
-  | "ads"
-  | "edit"
-  | "montage"
-  | "trailer"
-  | "motion"
-  | "invitation"
-  | "cgi"
-  | "expo"
-  | "web"
-  | "concept";
+export type FormatSlug = keyof typeof WORK;
 
 export type Discipline = {
-  /** Zero-padded ID, 01–09. */
+  /** Zero-padded ID, 01–06. */
   n: string;
   short: DisciplineShort;
   name: string;
@@ -62,56 +43,51 @@ export type Discipline = {
   cats: FormatSlug[];
 };
 
-/** The nine disciplines, each owning the archive formats filed under it. */
+/** The six disciplines, each owning the formats filed under it. */
 export const DISC: Discipline[] = [
-  { n: "01", short: "Print", name: "Graphic design & print", desc: "Posters, brochures, social posts and decks.", cats: ["flyer", "social"] },
-  { n: "02", short: "Branding", name: "Branding", desc: "Logos, identity systems, brand kits and applications.", cats: ["branding"] },
-  { n: "03", short: "Campaign", name: "Campaign & Meta ads", desc: "Static and video ads, plus every format variation.", cats: ["ads"] },
-  { n: "04", short: "Video", name: "Video editing", desc: "Corporate films, documentaries, montages and trailers.", cats: ["edit", "montage", "trailer"] },
-  { n: "05", short: "Motion", name: "Motion graphics", desc: "Explainers, UI motion, titles and animated invites.", cats: ["motion", "invitation"] },
-  { n: "06", short: "3D & CGI", name: "3D animation & CGI", desc: "Product films, CGI ads and production breakdowns.", cats: ["cgi"] },
-  { n: "07", short: "Exhibition", name: "Exhibition design", desc: "Booths, layouts, fascia, signage and wall graphics.", cats: ["expo"] },
-  { n: "08", short: "UI/UX", name: "UI/UX & web", desc: "Interfaces, layouts, prototypes and interactions.", cats: ["web"] },
-  { n: "09", short: "Concept", name: "Concept & visualization", desc: "Sketches, storyboards and style frames.", cats: ["concept"] },
+  { n: "01", short: "Social", name: "Social media design", desc: "Match-day feeds, festive calendars and brand pages, made at volume.", cats: ["matchday", "brand-posts", "bigwater-feed", "jewellery"] },
+  { n: "02", short: "Print", name: "Flyers & print", desc: "Travel offers and academy launches, set for the feed and the noticeboard.", cats: ["travel", "academy"] },
+  { n: "03", short: "Branding", name: "Brand identity", desc: "Identity systems, packaging, labels and the merch a brand gets printed on.", cats: ["dhaaga", "taal", "packaging", "merch"] },
+  { n: "04", short: "Campaign", name: "Campaigns & ads", desc: "Static and video ads for fintech, fantasy sport and clean water, plus the thumbnails that sell them.", cats: ["ads", "contest-ads", "video-ads", "thumbnails"] },
+  { n: "05", short: "Motion", name: "Motion & video", desc: "Explainers, launch teasers, festive films, invitations and edits.", cats: ["explainers", "social-motion", "invitations", "edits"] },
+  { n: "06", short: "Exhibition", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
 ];
 
 export type Format = {
   slug: FormatSlug;
   name: string;
-  art: ArtKind;
-  /** CSS aspect-ratio, e.g. "4 / 5". */
+  /** CSS aspect-ratio of the run's tiles, e.g. "4 / 5". A piece of another shape sits whole inside it. */
   ratio: string;
-  /** Placeholder piece count. */
+  /** Pieces in the format. */
   n: number;
   video?: boolean;
 };
 
-/** The thirteen archive formats. */
-export const CATS: Format[] = [
-  { slug: "flyer", name: "Flyers", art: "print", ratio: "4 / 5", n: 8 },
-  { slug: "social", name: "Social media", art: "social", ratio: "1 / 1", n: 9 },
-  { slug: "branding", name: "Branding & printing", art: "brand", ratio: "4 / 3", n: 6 },
-  { slug: "ads", name: "Ads campaign design", art: "ads", ratio: "4 / 5", n: 8 },
-  { slug: "edit", name: "Video edits", art: "film", ratio: "16 / 9", n: 4, video: true },
-  { slug: "montage", name: "Montage", art: "film", ratio: "16 / 9", n: 4, video: true },
-  { slug: "trailer", name: "Trailer videos", art: "film", ratio: "16 / 9", n: 4, video: true },
-  { slug: "motion", name: "Motion graphic videos", art: "motion", ratio: "16 / 9", n: 6, video: true },
-  { slug: "invitation", name: "Invitation videos", art: "invite", ratio: "9 / 16", n: 5, video: true },
-  { slug: "cgi", name: "CGI & VFX", art: "cgi", ratio: "16 / 9", n: 4, video: true },
-  { slug: "expo", name: "Exhibition", art: "expo", ratio: "16 / 10", n: 4 },
-  { slug: "web", name: "Website UI/UX", art: "web", ratio: "16 / 10", n: 4 },
-  { slug: "concept", name: "Concept & storyboards", art: "concept", ratio: "4 / 3", n: 6 },
-];
+const fmt = (slug: FormatSlug, name: string, ratio: string, video?: true): Format => ({ slug, name, ratio, n: WORK[slug].length, video });
 
-export const PALETTES: Palette[] = [
-  ["#17262a", "#f2efe6", "#e85a1e"],
-  ["#f6c21c", "#0b3a7a", "#fff8e0"],
-  ["#5c0632", "#f2e6d0", "#c9a45c"],
-  ["#0f1c22", "#e85a1e", "#f2efe6"],
-  ["#d4202c", "#111111", "#ffffff"],
-  ["#1d2a1f", "#9fd36b", "#eef3e4"],
-  ["#e9e4d6", "#17262a", "#e85a1e"],
-  ["#0a0a0a", "#7cf0c8", "#f5f5f5"],
+/** The formats, in discipline order. */
+export const CATS: Format[] = [
+  fmt("matchday", "Match-day feeds", "1 / 1"),
+  fmt("brand-posts", "Brand & festive posts", "1 / 1"),
+  fmt("bigwater-feed", "Campaign feeds", "1 / 1"),
+  fmt("jewellery", "Jewellery posts", "4 / 5"),
+  fmt("travel", "Travel flyers", "2 / 3"),
+  fmt("academy", "Sports academy flyers", "4 / 5"),
+  fmt("dhaaga", "Dhaaga: brand & campaign", "4 / 5"),
+  fmt("taal", "Taal: brand & campaign", "2 / 3"),
+  fmt("packaging", "Packaging & labels", "4 / 3"),
+  fmt("merch", "Merch & applications", "1 / 1"),
+  fmt("ads", "Ad creatives", "16 / 9"),
+  fmt("contest-ads", "Contest ads", "9 / 16"),
+  fmt("video-ads", "Video ads", "16 / 9", true),
+  fmt("thumbnails", "YouTube thumbnails", "16 / 9"),
+  fmt("explainers", "Explainers & films", "16 / 9", true),
+  fmt("social-motion", "Social & festive motion", "9 / 16", true),
+  fmt("invitations", "Invitation videos", "16 / 9", true),
+  fmt("edits", "Edits", "16 / 9", true),
+  fmt("booths", "Booths & structures", "16 / 9"),
+  fmt("expo-posts", "Expo announcements", "1 / 1"),
+  fmt("event-films", "Event films", "16 / 9", true),
 ];
 
 export type Project = {
@@ -120,33 +96,53 @@ export type Project = {
   client: string;
   year: string;
   d: DisciplineShort[];
-  art: ArtKind;
-  c: Palette;
+  /** The piece that stands for the project in previews. */
+  cover: Piece;
 };
 
 /** Selected work: the projects that will get case studies. */
 export const PROJECTS: Project[] = [
-  { slug: "fynxt-explainers", title: "Product explainers", client: "FYNXT", year: "2025", d: ["Motion"], art: "motion", c: ["#0f1c22", "#e85a1e", "#f2efe6"] },
-  { slug: "csk-matchday", title: "Match-day social", client: "Chennai Super Kings", year: "2024", d: ["Campaign", "Print"], art: "social", c: ["#f6c21c", "#0b3a7a", "#fff8e0"] },
-  { slug: "fynxt-expo", title: "Expo booth & floor graphics", client: "FYNXT", year: "2025", d: ["Exhibition"], art: "expo", c: ["#e9e4d6", "#17262a", "#e85a1e"] },
-  { slug: "credo-film", title: "3D product film", client: "Credo Planters", year: "2022", d: ["3D & CGI", "Video"], art: "cgi", c: ["#1d2a1f", "#9fd36b", "#eef3e4"] },
-  { slug: "vision11-launch", title: "App launch campaign", client: "Vision11", year: "2024", d: ["Campaign", "Motion"], art: "ads", c: ["#d4202c", "#111111", "#ffffff"] },
-  { slug: "qatar-brochures", title: "Holiday brochures", client: "Qatar Airways × Satguru", year: "2023", d: ["Print"], art: "print", c: ["#5c0632", "#f2e6d0", "#c9a45c"] },
-  { slug: "alonefx-identity", title: "Studio identity", client: "Alone FX", year: "2022", d: ["Branding"], art: "brand", c: ["#17262a", "#f2efe6", "#e85a1e"] },
-  { slug: "gamebol-trailer", title: "Launch trailer", client: "Gamebol", year: "2024", d: ["Video", "Motion"], art: "film", c: ["#0a0a0a", "#7cf0c8", "#f5f5f5"] },
+  { slug: "fynxt-explainers", title: "Product explainers & ads", client: "FYNXT", year: "2025", d: ["Motion", "Campaign"], cover: WORK.ads[4] },
+  { slug: "fynxt-expo", title: "Expo booths & announcements", client: "FYNXT", year: "2026", d: ["Exhibition"], cover: WORK.booths[0] },
+  { slug: "vision11-campaign", title: "Match-day feeds & app campaign", client: "Vision11", year: "2023", d: ["Social", "Campaign"], cover: WORK.thumbnails[2] },
+  { slug: "satguru-travel", title: "Travel flyers & company film", client: "Satguru Travel × Qatar Airways", year: "2023", d: ["Print", "Motion"], cover: WORK.travel[0] },
+  { slug: "super-kings-academy", title: "Academy launch in Qatar", client: "Super Kings Academy", year: "2026", d: ["Print", "Social"], cover: WORK.academy[0] },
+  { slug: "soccer-schools-qatar", title: "Camps & season campaigns", client: "Soccer Schools Qatar", year: "2026", d: ["Print"], cover: WORK.academy[8] },
+  { slug: "dhaaga", title: "Brand book & campaign", client: "Dhaaga", year: "", d: ["Branding", "Campaign"], cover: WORK.dhaaga[0] },
+  { slug: "taal", title: "Festival identity & posters", client: "Taal", year: "", d: ["Branding"], cover: WORK.taal[0] },
+  { slug: "bigwater", title: "Clean-water campaign", client: "BigWaterProtocol", year: "", d: ["Campaign", "Social"], cover: WORK["bigwater-feed"][3] },
+  { slug: "colorcaratiers", title: "Jewellery feed", client: "ColorCaratiers", year: "", d: ["Social"], cover: WORK.jewellery[1] },
 ];
 
-/** Brands & companies. Spellings still to confirm: "Sachi Stell", "Germen TMT", "Bhikkilal's" (§ 8.4). */
+/** The hero showreel's stand-in frames: placeholders until the real reel video arrives. Leave as is. */
+export const SHOWREEL: { slug: string; title: string; client: string; art: ArtKind; c: Palette }[] = [
+  { slug: "fynxt-explainers", title: "Product explainers", client: "FYNXT", art: "motion", c: ["#0f1c22", "#e85a1e", "#f2efe6"] },
+  { slug: "csk-matchday", title: "Match-day social", client: "Chennai Super Kings", art: "social", c: ["#f6c21c", "#0b3a7a", "#fff8e0"] },
+  { slug: "fynxt-expo", title: "Expo booth & floor graphics", client: "FYNXT", art: "expo", c: ["#e9e4d6", "#17262a", "#e85a1e"] },
+  { slug: "credo-film", title: "3D product film", client: "Credo Planters", art: "cgi", c: ["#1d2a1f", "#9fd36b", "#eef3e4"] },
+  { slug: "vision11-launch", title: "App launch campaign", client: "Vision11", art: "ads", c: ["#d4202c", "#111111", "#ffffff"] },
+  { slug: "qatar-brochures", title: "Holiday brochures", client: "Qatar Airways × Satguru", art: "print", c: ["#5c0632", "#f2e6d0", "#c9a45c"] },
+  { slug: "alonefx-identity", title: "Studio identity", client: "Alone FX", art: "brand", c: ["#17262a", "#f2efe6", "#e85a1e"] },
+  { slug: "gamebol-trailer", title: "Launch trailer", client: "Gamebol", art: "film", c: ["#0a0a0a", "#7cf0c8", "#f5f5f5"] },
+];
+
+/** Brands & companies: freelance clients only (FYNXT, Satguru, Credo and Togwe were employers, so they stay off the wall). Spellings still to confirm: "Sachi Stell", "Germen TMT", "Bhikkilal's" (§ 8.4). */
 export const CLIENTS = [
-  "FYNXT",
-  "Chennai Super Kings",
+  "Vision11",
   "Qatar Airways",
   "Turkish Airlines",
   "Ethiopian Airways",
-  "Vision11",
-  "Soccer School Qatar",
+  "Super Kings Academy",
+  "Chennai Super Kings",
+  "Soccer Schools Qatar",
+  "BigWaterProtocol",
+  "Zeebu",
+  "ColorCaratiers",
+  "Dhaaga",
+  "Taal",
+  "ABC Conclave",
   "Gamebol",
-  "FUNN88",
+  "FUN88",
   "Bravia Hotel Group",
   "Germen TMT",
   "Sachi Stell",
@@ -154,23 +150,18 @@ export const CLIENTS = [
   "Bhikkilal's",
 ] as const;
 
-export type Piece = { title: string; client: string; year: string; art: ArtKind; c: Palette };
-
 export const catBy = (slug: FormatSlug): Format => CATS.find((c) => c.slug === slug)!;
 
-/** Placeholder archive pieces for one format, cycling clients and palettes. */
-export function pieces(cat: Format): Piece[] {
-  const ci = CATS.indexOf(cat);
-  return Array.from({ length: cat.n }, (_, i) => ({
-    title: `${cat.name.replace(/s$/, "")} ${String(i + 1).padStart(2, "0")}`,
-    client: CLIENTS[(ci * 3 + i) % CLIENTS.length],
-    year: String(2022 + ((ci + i) % 5)),
-    art: cat.art,
-    c: PALETTES[(ci + i) % PALETTES.length],
-  }));
-}
+/** The pieces of one format, in order. */
+export const pieces = (cat: Format): readonly Piece[] => WORK[cat.slug];
 
-/** Every piece in the archive (72). */
+/** Every still, one from each run in turn (first of each format, then the second…): the moving strips. */
+export const STILL_RUN: { p: Piece; c: Format }[] = CATS.filter((c) => !c.video)
+  .flatMap((c) => pieces(c).map((p, i) => ({ p, c, i })))
+  .sort((a, b) => a.i - b.i)
+  .map(({ p, c }) => ({ p, c }));
+
+/** Every piece on show. */
 export const TOTAL_PIECES = CATS.reduce((a, c) => a + c.n, 0);
 
 /** The career chart: each role on a 2022 → end-2026 axis, in decimal years. */
@@ -236,12 +227,12 @@ export type Tool = { name: string; use: string; disciplines: DisciplineShort[] }
 
 /** The toolkit: the software, and the disciplines each one serves. */
 export const TOOLS: Tool[] = [
-  { name: "Photoshop", use: "Image editing", disciplines: ["Print", "Campaign"] },
+  { name: "Photoshop", use: "Image editing", disciplines: ["Social", "Print"] },
   { name: "Illustrator", use: "Vector graphics", disciplines: ["Branding", "Print"] },
-  { name: "Figma", use: "UI and UX", disciplines: ["UI/UX", "Exhibition"] },
+  { name: "Figma", use: "UI and UX", disciplines: ["Social", "Exhibition"] },
   { name: "After Effects", use: "Motion graphics", disciplines: ["Motion", "Campaign"] },
-  { name: "Premiere Pro", use: "Video editing", disciplines: ["Video"] },
-  { name: "Blender", use: "3D and CGI", disciplines: ["3D & CGI"] },
+  { name: "Premiere Pro", use: "Video editing", disciplines: ["Motion"] },
+  { name: "Blender", use: "3D and CGI", disciplines: ["Motion", "Exhibition"] },
   { name: "AutoCAD", use: "Technical drawing", disciplines: ["Exhibition"] },
-  { name: "Midjourney", use: "Concept exploration", disciplines: ["Concept"] },
+  { name: "Midjourney", use: "Concept exploration", disciplines: ["Campaign"] },
 ];

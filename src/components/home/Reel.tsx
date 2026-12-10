@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plate } from "@/components/plate/Plate";
 import { Sheet } from "@/components/sheet/Sheet";
-import { PROJECTS } from "@/content/site";
+import { SHOWREEL as PROJECTS } from "@/content/site";
 import { useReducedMotion } from "@/lib/hooks";
 import s from "./Reel.module.css";
 

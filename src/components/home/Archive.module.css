@@ -1,5 +1,5 @@
 /* 5 · Archive: the headline, then two filmstrips that fill the rest of the sheet, running left and
-   right, edge to edge. Hover pauses them. (index.html) */
+   right, edge to edge. They never stop. (index.html) */
 .archive :global(.sheet__body) { padding-inline: 0; gap: clamp(14px, 2.4vh, 24px); }
 .archive :global(.eyebrow) { padding-inline: var(--g); }
 .head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-inline: var(--g); }
@@ -8,7 +8,6 @@
 .strips { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 1.6vh; min-height: 0; overflow: hidden; }
 .strip { display: flex; gap: 14px; width: max-content; height: 100%; animation: strip 80s linear infinite; }
 .strip.rev { animation-direction: reverse; animation-duration: 95s; }
-.archive:hover .strip { animation-play-state: paused; }
 .strip a { position: relative; height: 100%; display: block; overflow: hidden; flex: none; }
 .strip a > span { position: absolute; left: 8px; top: 8px; z-index: 6; font: 500 var(--fs-label) var(--f-label); text-transform: uppercase; letter-spacing: .06em; background: var(--paper); padding: 4px 6px; opacity: 0; transition: opacity .2s; }
 .strip a:hover > span { opacity: 1; }

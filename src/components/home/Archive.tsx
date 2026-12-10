@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { Plate } from "@/components/plate/Plate";
+import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
-import { CATS, pieces, type Format, type Piece } from "@/content/site";
+import { CATS, STILL_RUN, pieces, type Format, type Piece } from "@/content/site";
 import s from "./Archive.module.css";
 
 const ALL = CATS.flatMap((c) => pieces(c).map((p) => ({ p, c })));
-const TOP = ALL.filter((_, i) => i % 2 === 0).slice(0, 18);
-const BOTTOM = ALL.filter((_, i) => i % 2 === 1).slice(0, 18);
+/** One still from each run in turn, so every format shows and no film loads here. */
+const TOP = STILL_RUN.filter((_, i) => i % 2 === 0).slice(0, 18);
+const BOTTOM = STILL_RUN.filter((_, i) => i % 2 === 1).slice(0, 18);
 
 /** One frame of a filmstrip; it opens that format on the work page. */
 function Tile({ p, c }: { p: Piece; c: Format }) {
   return (
     <Link href={`/work?c=${c.slug}`} style={{ aspectRatio: c.ratio }} tabIndex={-1}>
-      <Plate art={p.art} c={p.c} sizes="(max-width: 860px) 50vw, 30vw" />
+      <Media p={p} ratio={c.ratio} sizes="(max-width: 860px) 50vw, 30vw" />
       <span>{c.name}</span>
     </Link>
   );
@@ -34,9 +35,9 @@ function Strip({ items, rev }: { items: { p: Piece; c: Format }[]; rev?: boolean
 }
 
 /**
- * 5 · Archive: the statement "72 pieces across flyers, feeds, films, booths and screens." and
+ * 5 · Archive: the statement "176 pieces across flyers, feeds, films, booths and screens." and
  * "Browse all work →"; two filmstrips fill the rest of the sheet edge to edge (left at 80s, right at
- * 95s). Hover pauses both.
+ * 95s). They never stop.
  */
 export function Archive() {
   return (

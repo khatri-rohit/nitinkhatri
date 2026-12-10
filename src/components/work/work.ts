@@ -13,7 +13,7 @@ export const fits = (kind: Kind, c: Format) => kind === "all" || (kind === "moti
 /** A discipline with only the formats that match the All / Stills / Motion switch. */
 export type DiscView = { k: Discipline; cats: Format[] };
 
-/** All nine disciplines, in order; ones with no formats in this view have `cats: []`. */
+/** All six disciplines, in order; ones with no formats in this view have `cats: []`. */
 export const viewFor = (kind: Kind): DiscView[] =>
   DISC.map((k) => ({ k, cats: k.cats.map(catBy).filter((c) => fits(kind, c)) }));
 

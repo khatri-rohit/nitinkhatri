@@ -20,6 +20,10 @@
 # production
 /build
 
+# raw portfolio work from the Drive (review only, never committed)
+/public/assets-src/
+/assets-src/
+
 # misc
 .DS_Store
 *.pem

@@ -12,7 +12,7 @@ import { count, flatten, isKind, viewFor, type Kind } from "./work";
 /**
  * The Work page: the cover, one sheet per discipline, the rail and the viewer, with the
  * All / Stills / Motion switch kept in ?kind=. Deep links: ?d=05 lands on a discipline, ?c=flyer on a
- * format. All nine discipline sheets are always rendered; the switch hides the empty ones and the pins
+ * format. All six discipline sheets are always rendered; the switch hides the empty ones and the pins
  * are rebuilt around them (see lib/sheets.tsx for why sheets are never added or removed).
  */
 export function WorkCatalogue() {

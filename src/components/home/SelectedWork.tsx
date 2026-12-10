@@ -17,7 +17,7 @@ const countFor = (d: string) => (d === "All" ? PROJECTS.length : PROJECTS.filter
 
 /**
  * 3 · Selected work: discipline filters (text buttons with counts, underline on the active one) and a
- * List / Grid toggle (segmented). List columns: client, project, disciplines, year. The rows share the
+ * List / Grid toggle (segmented). No client or brand names. List columns: project, disciplines, year. The rows share the
  * sheet height, one track per project, and hold their place when filtered. Kept in ?d= and ?view=.
  * Case studies aren't built yet (decision log § 8.2): rows show the hover band, and a
  * click does nothing.
@@ -91,7 +91,6 @@ export function SelectedWork() {
               <span className={s.row__thumb}>
                 <Media p={p.cover} ratio="1 / 1" />
               </span>
-              <span className={s.row__client}>{p.client}</span>
               <span className={s.row__title}>{p.title}</span>
               <span className={s.row__d}>{p.d.join(", ")}</span>
               <span className={s.row__y}>{p.year || "—"}</span>

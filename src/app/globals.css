@@ -74,11 +74,6 @@ main:focus { outline: none; }
 .hdr nav a:hover::after, .hdr nav a[aria-current]::after { scale: 1 1; transform-origin: left; }
 .pill { display: inline-flex; align-items: center; height: 36px; border: 1px solid currentColor; padding: 0 16px; border-radius: 99px; }
 
-/* cursor-following preview */
-.peek { position: fixed; left: 0; top: 0; width: 340px; aspect-ratio: 4/3; pointer-events: none; z-index: 30; overflow: hidden;
-  opacity: 0; scale: .9; transition: opacity .25s, scale .35s var(--e); box-shadow: 0 20px 50px var(--shadow); }
-.peek.on { opacity: 1; scale: 1; }
-@media (hover: none), (max-width: 860px) { .peek { display: none; } }
 
 /* ================= Stacked sheets =================
    Every section is one full screen of paper. On desktop a sheet pins at its bottom edge while the next

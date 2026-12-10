@@ -126,11 +126,9 @@ export const SHOWREEL: { slug: string; title: string; client: string; art: ArtKi
   { slug: "gamebol-trailer", title: "Launch trailer", client: "Gamebol", art: "film", c: ["#0a0a0a", "#7cf0c8", "#f5f5f5"] },
 ];
 
-/** Brands & companies: the CV's list plus the brands in the work. Spellings still to confirm: "Sachi Stell", "Germen TMT", "Bhikkilal's" (§ 8.4). */
+/** Brands & companies: freelance clients only (FYNXT, Satguru, Credo and Togwe were employers, so they stay off the wall). Spellings still to confirm: "Sachi Stell", "Germen TMT", "Bhikkilal's" (§ 8.4). */
 export const CLIENTS = [
-  "FYNXT",
   "Vision11",
-  "Satguru Travel",
   "Qatar Airways",
   "Turkish Airlines",
   "Ethiopian Airways",
@@ -139,11 +137,9 @@ export const CLIENTS = [
   "Soccer Schools Qatar",
   "BigWaterProtocol",
   "Zeebu",
-  "Togwe",
   "ColorCaratiers",
   "Dhaaga",
   "Taal",
-  "Credo Planters",
   "ABC Conclave",
   "Gamebol",
   "FUN88",

@@ -1,11 +1,7 @@
-"use client";
-
 import Link from "next/link";
-import { usePeek } from "@/components/peek/Peek";
-import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
-import { CATS, DISC, catBy, pieces } from "@/content/site";
+import { CATS, DISC, catBy } from "@/content/site";
 import s from "./Disciplines.module.css";
 
 /**
@@ -13,22 +9,10 @@ import s from "./Disciplines.module.css";
  * Each row opens that discipline's sheet on the work page (/work?d=NN).
  */
 export function Disciplines() {
-  const peek = usePeek();
   return (
     <Sheet id="disciplines" className={`s-disc ${s.discSheet}`} z={4} labelledBy="disc-h">
       <RunningHead name="Disciplines" headingId="disc-h" fact={`${CATS.length} formats`} />
-      <ol
-        className={s.disc}
-        onPointerOver={(e) => {
-          const r = (e.target as Element).closest<HTMLElement>("[data-disc]");
-          if (!r) return;
-          const d = DISC.find((k) => k.n === r.dataset.disc);
-          if (!d) return;
-          const piece = pieces(catBy(d.cats[0]))[0];
-          peek.show(`d${d.n}`, <Media p={piece} ratio="4 / 3" />);
-        }}
-        onPointerLeave={peek.hide}
-      >
+      <ol className={s.disc}>
         {DISC.map((d) => (
           <li key={d.n}>
             <Link className={s.disc__row} href={`/work?d=${d.n}`} data-disc={d.n}>

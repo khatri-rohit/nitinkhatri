@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { usePeek } from "@/components/peek/Peek";
 import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
@@ -20,12 +19,11 @@ const countFor = (d: string) => (d === "All" ? PROJECTS.length : PROJECTS.filter
  * 3 · Selected work: discipline filters (text buttons with counts, underline on the active one) and a
  * List / Grid toggle (segmented). List columns: client, project, disciplines, year. The rows share the
  * sheet height, one track per project, and hold their place when filtered. Kept in ?d= and ?view=.
- * Case studies aren't built yet (decision log § 8.2): rows show the hover band and preview, and a
+ * Case studies aren't built yet (decision log § 8.2): rows show the hover band, and a
  * click does nothing.
  */
 export function SelectedWork() {
   const sheets = useSheets();
-  const peek = usePeek();
   const search = useInitialSearch();
   const initial = useMemo(() => {
     const q = new URLSearchParams(search);
@@ -86,13 +84,6 @@ export function SelectedWork() {
         onClick={(e) => {
           if ((e.target as Element).closest("a")) e.preventDefault(); // case studies not built yet
         }}
-        onPointerOver={(e) => {
-          const r = (e.target as Element).closest<HTMLElement>("[data-i]");
-          if (!r || view !== "list") return;
-          const p = PROJECTS[Number(r.dataset.i)];
-          peek.show(`p${r.dataset.i}`, <Media p={p.cover} ratio="4 / 3" />);
-        }}
-        onPointerLeave={peek.hide}
       >
         {items.map(({ p, i }) => (
           <li key={p.slug}>

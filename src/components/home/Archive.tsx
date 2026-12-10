@@ -40,7 +40,7 @@ function Strip({ items, rev }: { items: { p: Piece; c: Format }[]; rev?: boolean
 /**
  * 5 · Archive: the statement "176 pieces across flyers, feeds, films, booths and screens." and
  * "Browse all work →"; two filmstrips fill the rest of the sheet edge to edge (left at 80s, right at
- * 95s). Hover pauses both.
+ * 95s). They never stop.
  */
 export function Archive() {
   return (

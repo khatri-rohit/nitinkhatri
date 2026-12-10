@@ -1,7 +1,3 @@
-"use client";
-
-import { usePeek } from "@/components/peek/Peek";
-import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import { CLIENTS, PROJECTS } from "@/content/site";
@@ -12,23 +8,13 @@ const caseFor = (name: string) => PROJECTS.findIndex((p) => p.client.startsWith(
 
 /**
  * 2 · Brands & companies: a display type wall of every brand, separated by soft " / ".
- * Names with a case study link to Selected work, underline on hover and show a preview. No markers.
+ * Names with a case study link to Selected work and underline on hover. No markers, no previews.
  */
 export function Brands() {
-  const peek = usePeek();
   return (
     <Sheet className={`s-brands ${s.brands}`} z={2} labelledBy="brands-h">
       <RunningHead name="Brands & companies" headingId="brands-h" fact={`${CLIENTS.length} brands`} />
-      <ul
-        className={s.wall}
-        onPointerOver={(e) => {
-          const a = (e.target as Element).closest<HTMLElement>("[data-case]");
-          if (!a) return peek.hide();
-          const p = PROJECTS[Number(a.dataset.case)];
-          peek.show(`p${a.dataset.case}`, <Media p={p.cover} ratio="4 / 3" />);
-        }}
-        onPointerLeave={peek.hide}
-      >
+      <ul className={s.wall}>
         {CLIENTS.map((c) => {
           const i = caseFor(c);
           return (

@@ -13,7 +13,7 @@ export function Profile() {
   return (
     <Sheet className={`s-maker ${s.maker}`} z={1} labelledBy="about-h">
       <RunningHead name="Profile" />
-      <figure className={s.portrait}>
+      <figure className={s.portrait} data-agent="portrait">
         <BinaryPortrait
           alt="Nitin Khatri, drawn in binary code"
           src="/assets/portrait-binary.webp"
@@ -27,7 +27,7 @@ export function Profile() {
         <figcaption className="mono">Self-portrait · binary</figcaption>
       </figure>
       <div className={s.text}>
-        <h1 id="about-h">
+        <h1 id="about-h" data-agent="about-h">
           Making images since <em>childhood.</em>
         </h1>
         <div>

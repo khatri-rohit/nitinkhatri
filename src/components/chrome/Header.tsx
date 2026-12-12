@@ -41,17 +41,22 @@ export function Header({ page }: { page: PageKey }) {
 
   return (
     <header className={away ? "hdr is-away" : "hdr"} onFocus={() => setAway(false)}>
-      <Link className="wm" href="/">
+      <Link className="wm" href="/" data-agent="home">
         Nitin Khatri
       </Link>
       <nav aria-label="Main">
-        <Link href="/work" aria-current={page === "work" ? "page" : undefined}>
+        <Link href="/work" aria-current={page === "work" ? "page" : undefined} data-agent="nav-work">
           Work
         </Link>
-        <Link href="/about" className="hide-s" aria-current={page === "about" ? "page" : undefined}>
+        <Link
+          href="/about"
+          className="hide-s"
+          aria-current={page === "about" ? "page" : undefined}
+          data-agent="nav-about"
+        >
           About
         </Link>
-        <a className="pill" href="#contact">
+        <a className="pill" href="#contact" data-agent="nav-email">
           Email
         </a>
       </nav>

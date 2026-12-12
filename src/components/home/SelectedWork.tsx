@@ -87,7 +87,7 @@ export function SelectedWork() {
       >
         {items.map(({ p, i }) => (
           <li key={p.slug}>
-            <a className={s.row} href="#" data-i={i}>
+            <a className={s.row} href="#" data-i={i} data-agent="work">
               <span className={s.row__thumb}>
                 <Media p={p.cover} ratio="1 / 1" />
               </span>

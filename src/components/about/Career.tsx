@@ -45,6 +45,7 @@ export function Career() {
                   className={cls}
                   style={{ left: `${pct(r.from)}%`, width: `${width}%` }}
                   aria-pressed={i === active}
+                  data-agent="career"
                   onPointerOver={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}

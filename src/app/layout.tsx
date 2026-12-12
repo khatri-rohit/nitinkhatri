@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Loader } from "@/components/chrome/Loader";
+import { Agent } from "@/components/agent/Agent";
 import { fontVariables } from "@/lib/fonts";
 import { PRE_PAINT_SCRIPT } from "@/lib/intro";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <Loader />
+        <Agent />
         {children}
       </body>
     </html>

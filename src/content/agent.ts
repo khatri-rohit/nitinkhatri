@@ -13,6 +13,7 @@ export const AGENT_LINES: Record<string, readonly string[]> = {
   copy: ["One tap and the address is yours.", "Copy it. Paste it. Say hello."],
   linkedin: ["The formal side of Nitin.", "Say hello on LinkedIn."],
   "contact-h": ["Let's make the next one. That means you.", "The last sheet. The first hello."],
+  "nf-h": ["This sheet never came off the press.", "Wrong address. Right studio."],
   work: ["One of his favourites.", "Made with care.", "He'd love to show you this one."],
   career: ["He's worn a few hats.", "One of the rooms he works in.", "Many rooms, as he says."],
 };

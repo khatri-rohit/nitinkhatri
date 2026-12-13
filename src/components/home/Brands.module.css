@@ -3,7 +3,12 @@
 .wall { list-style: none; margin-block: auto; font: 800 min(5.7vw, 9.4vh)/1.06 var(--f-head); letter-spacing: -.03em; text-wrap: pretty; }
 .wall li { display: inline; }
 .wall li:not(:last-child)::after { content: " / "; color: var(--soft); font-weight: 300; }
-.wall a { background: linear-gradient(var(--ac), var(--ac)) 0 92% / 0 .07em no-repeat; transition: background-size .5s var(--e), color .2s; }
-.wall a:hover, .wall a:focus-visible { background-size: 100% .07em; color: var(--ac); }
+/* Every name answers the pointer in persimmon with the same underline sweep, link or not.
+   clone: a name that wraps to a second line is underlined on both lines. The padding widens the hit area across the
+   gap between lines, so the hover does not drop out as the pointer crosses it; content-box keeps the underline where it was. */
+.wall a, .plain { padding-block: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(var(--ac), var(--ac)) 0 92% / 0 .07em no-repeat; background-origin: content-box;
+  transition: background-size .5s var(--e), color .2s; }
+.wall :is(a, .plain):hover, .wall a:focus-visible { color: var(--ac); background-size: 100% .07em; }
 
 @media (max-width: 860px) { .wall { font-size: 9vw; margin-block: 4vh; } }

@@ -1,7 +1,7 @@
 import type { Ref } from "react";
 import s from "./Cursor.module.css";
 
-/** A light orange arrow with a white outline: Lucide's "mouse-pointer-2" (ISC). Its tip sits on the pointer. */
+/** A persimmon arrow with a white outline: Lucide's "mouse-pointer-2" (ISC). Its tip sits on the pointer. */
 export function Cursor({ ref }: { ref: Ref<HTMLDivElement> }) {
   return (
     <div ref={ref} className={s.cursor} aria-hidden="true">

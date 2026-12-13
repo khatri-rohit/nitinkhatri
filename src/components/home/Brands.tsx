@@ -8,7 +8,8 @@ const caseFor = (name: string) => PROJECTS.findIndex((p) => p.client.startsWith(
 
 /**
  * 2 · Brands & companies: a display type wall of every brand, separated by soft " / ".
- * Names with a case study link to Selected work and underline on hover. No markers, no previews.
+ * Every name turns persimmon with the same underline sweep on hover; the ones with a case study are links and go to Selected work.
+ * No markers, no previews.
  */
 export function Brands() {
   return (
@@ -24,7 +25,7 @@ export function Brands() {
                   {c}
                 </a>
               ) : (
-                c
+                <span className={s.plain}>{c}</span>
               )}
             </li>
           );

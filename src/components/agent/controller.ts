@@ -70,7 +70,7 @@ function darknessAt(x: number, y: number): number {
  * Runs the orb and the cursor. One loop on the GSAP ticker owns everything that moves on the orb, so
  * nothing ever restarts or fights: it hovers, drifts between random places near the edges, changes colour
  * with its speed, its place and what it is over, and looks at the pointer. It never goes to the pointer.
- * A click anywhere makes it throw a heart there. Holding the pointer on a `data-agent` element makes it
+ * A click anywhere makes it throw hearts there. Holding the pointer on a `data-agent` element makes it
  * say a line from where it is. `still` (reduced motion) keeps it in one place, without hover or flight.
  */
 export function startAgent(root: HTMLElement, cursor: HTMLElement, still: boolean): () => void {
@@ -247,12 +247,16 @@ export function startAgent(root: HTMLElement, cursor: HTMLElement, still: boolea
     // detail 0: a key press on a button or link, which has no place on screen. An open dialog covers the orb.
     if (e.detail === 0 || (e.target instanceof Element && e.target.closest("dialog"))) return;
     const from = { x: X.at + size / 2, y: Y.at + size / 2 };
-    hearts.throw(from, { x: e.clientX, y: e.clientY });
+    // A click on the orb itself would pop under the ball, out of sight: those hearts land above its head instead,
+    // kept low enough that the fan above the first one stays on screen.
+    const onOrb = Math.hypot(e.clientX - from.x, e.clientY - from.y) < size / 2;
+    const to = onOrb ? { x: from.x, y: Math.max(EDGE + 28, Y.at - size * 0.35) } : { x: e.clientX, y: e.clientY };
+    hearts.throw(from, to);
     if (still) return;
     puffV += 2.2;
-    const dist = Math.hypot(e.clientX - from.x, e.clientY - from.y) || 1;
-    X.v -= ((e.clientX - from.x) / dist) * 70; // a light recoil
-    Y.v -= ((e.clientY - from.y) / dist) * 70;
+    const dist = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+    X.v -= ((to.x - from.x) / dist) * 70; // a light recoil
+    Y.v -= ((to.y - from.y) / dist) * 70;
   };
 
   // A modal dialog sits in the top layer, above the cursor: hand the pointer back to the browser while it is open.

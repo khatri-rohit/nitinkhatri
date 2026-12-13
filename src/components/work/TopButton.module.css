@@ -1,0 +1,13 @@
+/* The floating ↑: a round paper button, docked bottom-right (work.html) */
+.top { position: fixed; right: var(--g); bottom: 24px; z-index: 40; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--paper); border: 1px solid var(--ink); color: var(--ink); box-shadow: 0 14px 40px var(--shadow);
+  display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none;
+  translate: 0 calc(100% + 24px); transition: translate .5s var(--e), opacity .5s var(--e); }
+.top.on { opacity: 1; pointer-events: auto; translate: 0 0; }
+.top svg { width: 20px; height: 20px; fill: currentColor; }
+.top:hover { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 860px) {
+  .top { right: 10px; bottom: 68px; }
+}
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }

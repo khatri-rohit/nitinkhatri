@@ -8,7 +8,7 @@ import s from "./Viewer.module.css";
 
 /**
  * The viewer: a native <dialog> (focus trap and Esc for free) on paper, the piece framed by
- * registration marks, a count "3 / 176", Close (Esc) and ← → pills. Steps through every piece in the
+ * registration marks, a count "3 / 190", Close (Esc) and ← → pills. Steps through every piece in the
  * current view. `at` is the open piece, or null when closed.
  */
 export function Viewer({

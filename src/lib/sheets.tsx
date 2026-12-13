@@ -32,6 +32,8 @@ export type SheetsApi = {
   rebuild(): void;
   /** Scroll to an element, measuring through pin-spacers. */
   scrollTo(el: HTMLElement, immediate?: boolean): void;
+  /** Scroll back to the top of the page. */
+  scrollTop(): void;
   /** Run once the pins are built (deep links). Returns a cancel function. */
   onReady(fn: () => void): () => void;
   /** The page root, for scoped queries. */
@@ -159,6 +161,14 @@ function createController() {
       }
       lenis.resize();
       lenis.scrollTo(docY(el), immediate ? { immediate: true, force: true } : { duration: 1.2 });
+    },
+    scrollTop() {
+      if (!lenis) {
+        window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
+        return;
+      }
+      lenis.resize();
+      lenis.scrollTo(0, { duration: 1.2 });
     },
     onReady(fn) {
       if (ready) {

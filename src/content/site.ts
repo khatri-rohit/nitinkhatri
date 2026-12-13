@@ -29,13 +29,13 @@ export type ArtKind =
 export type Palette = readonly [string, string, string];
 
 /** Short discipline names, in order: the Selected work filters. */
-export const DISCIPLINES = ["Social", "Print", "Branding", "Campaign", "Motion", "Exhibition"] as const;
+export const DISCIPLINES = ["Social", "Print", "Branding", "Campaign", "Motion", "3D & CGI", "Exhibition"] as const;
 export type DisciplineShort = (typeof DISCIPLINES)[number];
 
 export type FormatSlug = keyof typeof WORK;
 
 export type Discipline = {
-  /** Zero-padded ID, 01–06. */
+  /** Zero-padded ID, 01–07. */
   n: string;
   short: DisciplineShort;
   name: string;
@@ -43,14 +43,15 @@ export type Discipline = {
   cats: FormatSlug[];
 };
 
-/** The six disciplines, each owning the formats filed under it. */
+/** The seven disciplines, each owning the formats filed under it. */
 export const DISC: Discipline[] = [
   { n: "01", short: "Social", name: "Social media design", desc: "Match-day feeds, festive calendars and brand pages, made at volume.", cats: ["matchday", "brand-posts", "bigwater-feed", "jewellery"] },
   { n: "02", short: "Print", name: "Flyers & print", desc: "Travel offers and academy launches, set for the feed and the noticeboard.", cats: ["travel", "academy"] },
   { n: "03", short: "Branding", name: "Brand identity", desc: "Identity systems, packaging, labels and the merch a brand gets printed on.", cats: ["dhaaga", "taal", "packaging", "merch"] },
   { n: "04", short: "Campaign", name: "Campaigns & ads", desc: "Static and video ads for fintech, fantasy sport and clean water, plus the thumbnails that sell them.", cats: ["ads", "contest-ads", "video-ads", "thumbnails"] },
   { n: "05", short: "Motion", name: "Motion & video", desc: "Explainers, launch teasers, festive films, invitations and edits.", cats: ["explainers", "social-motion", "invitations", "edits"] },
-  { n: "06", short: "Exhibition", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
+  { n: "06", short: "3D & CGI", name: "3D & CGI", desc: "Impossible outdoor ads, product films, logo reveals and full 3D scenes.", cats: ["cgi-ads", "product-3d", "scenes-3d"] },
+  { n: "07", short: "Exhibition", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
 ];
 
 export type Format = {
@@ -85,6 +86,9 @@ export const CATS: Format[] = [
   fmt("social-motion", "Social & festive motion", "9 / 16", true),
   fmt("invitations", "Invitation videos", "16 / 9", true),
   fmt("edits", "Edits", "16 / 9", true),
+  fmt("cgi-ads", "CGI ads", "9 / 16", true),
+  fmt("product-3d", "Product films & logos", "16 / 9", true),
+  fmt("scenes-3d", "3D scenes", "64 / 27", true),
   fmt("booths", "Booths & structures", "16 / 9"),
   fmt("expo-posts", "Expo announcements", "1 / 1"),
   fmt("event-films", "Event films", "16 / 9", true),
@@ -126,7 +130,7 @@ export const SHOWREEL: { slug: string; title: string; client: string; art: ArtKi
   { slug: "gamebol-trailer", title: "Launch trailer", client: "Gamebol", art: "film", c: ["#0a0a0a", "#7cf0c8", "#f5f5f5"] },
 ];
 
-/** Brands & companies: freelance clients only (FYNXT, Satguru, Credo and Togwe were employers, so they stay off the wall). Spellings still to confirm: "Sachi Stell", "Germen TMT", "Bhikkilal's" (§ 8.4). */
+/** Brands & companies: freelance clients only (FYNXT, Satguru, Credo and Togwe were employers, so they stay off the wall). Spellings still to confirm: "Sachi Stell", "Bhikkilal's" (§ 8.4). */
 export const CLIENTS = [
   "Vision11",
   "Qatar Airways",
@@ -144,7 +148,7 @@ export const CLIENTS = [
   "Gamebol",
   "FUN88",
   "Bravia Hotel Group",
-  "Germen TMT",
+  "German TMT",
   "Sachi Stell",
   "Hypace Studio",
   "Bhikkilal's",
@@ -232,7 +236,7 @@ export const TOOLS: Tool[] = [
   { name: "Figma", use: "UI and UX", disciplines: ["Social", "Exhibition"] },
   { name: "After Effects", use: "Motion graphics", disciplines: ["Motion", "Campaign"] },
   { name: "Premiere Pro", use: "Video editing", disciplines: ["Motion"] },
-  { name: "Blender", use: "3D and CGI", disciplines: ["Motion", "Exhibition"] },
+  { name: "Blender", use: "3D and CGI", disciplines: ["3D & CGI", "Exhibition"] },
   { name: "AutoCAD", use: "Technical drawing", disciplines: ["Exhibition"] },
   { name: "Midjourney", use: "Concept exploration", disciplines: ["Campaign"] },
 ];

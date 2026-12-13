@@ -9,7 +9,7 @@ import s from "./Cover.module.css";
  * The Work cover, set like a poster: "ALL WORK" as a window onto the work at the head of the sheet
  * (as large as the free height allows), then at the foot a thin bar with
  * the All / Stills / Motion toggle and "Selected case studies →", and the contents in three columns (orange ID, name, dotted leader, count; formats below).
- * Contents keep all six disciplines in place; ones with nothing in this view fade out.
+ * Contents keep all seven disciplines in place; ones with nothing in this view fade out.
  */
 export function Cover({ view, kind, onKind }: { view: DiscView[]; kind: Kind; onKind: (k: Kind) => void }) {
   return (

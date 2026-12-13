@@ -178,7 +178,6 @@ export const WORK = {
     { title: "Launch teaser", client: "FYNXT", year: "", src: "/assets-src/Videos/Motion-Graphics-Video-23 (1).mp4", w: 1024, h: 576, video: true },
     { title: "Product explainer", client: "FYNXT", year: "", src: "/assets-src/Videos/Motion-Graphics-Video-27 (1).mp4", w: 576, h: 576, video: true },
     { title: "Company film", client: "Satguru Travel", year: "", src: "/assets-src/Videos/Motion-Graphics-Video-01.mp4", w: 1024, h: 576, video: true },
-    { title: "3D planter film", client: "Credo Planters", year: "2022", src: "/assets-src/Videos/Motion-Graphics-Video-02.mp4", w: 1024, h: 576, video: true },
   ],
   "social-motion": [
     { title: "Launch, vertical", client: "FYNXT", year: "", src: "/assets-src/Videos/Motion-Graphics-Video-31 (1).mp4", w: 576, h: 1024, video: true },
@@ -205,6 +204,27 @@ export const WORK = {
   "edits": [
     { title: "Punjabi Aagye Oye", client: "Music edit", year: "", src: "/assets-src/Reel Edit/Edit 2 - Punjabi Aagye Oye (16x9).mp4", w: 1920, h: 1080, video: true },
     { title: "Vitamin D", client: "Music edit", year: "", src: "/assets-src/Reel Edit/Edit 1 - Vitamin D (9x16).mp4", w: 1080, h: 1920, video: true },
+  ],
+  "cgi-ads": [
+    { title: "London airship", client: "FYNXT", year: "2025", src: "/assets-src/3D Video Animation/output_progressive_4d0d4b62-0e24-4b20-b6a0-b1e38a178167.mp4", w: 720, h: 1280, video: true },
+    { title: "Flag over the site", client: "German TMT", year: "", src: "/assets-src/3D Video Animation/2.mp4", w: 1080, h: 1920, video: true },
+    { title: "Stadium cube reveal", client: "Om Yash Projects", year: "", src: "/assets-src/3D Video Animation/Main_Render_02.mp4", w: 1080, h: 1920, video: true },
+    { title: "Dubai Frame banner", client: "FYNXT", year: "", src: "/assets-src/3D Video Animation/1744352231535.mp4", w: 640, h: 1138, video: true },
+    { title: "New Year tower", client: "German TMT", year: "", src: "/assets-src/3D Video Animation/03_3_2.mp4", w: 1080, h: 1920, video: true },
+    { title: "Steel-grip tower", client: "CGI ad", year: "", src: "/assets-src/3D Video Animation/CGI Ads_4.mp4", w: 1080, h: 1920, video: true },
+    { title: "World Cup promo", client: "Vision11", year: "2023", src: "/assets-src/3D Video Animation/Motion-Graphics-Video-19.mp4", w: 576, h: 1024, video: true },
+    { title: "Perfume in the wild", client: "Concept piece", year: "", src: "/assets-src/3D Video Animation/Comp 1_1.mp4", w: 1080, h: 1920, video: true },
+  ],
+  "product-3d": [
+    { title: "Gold logo reveal", client: "Malhaar", year: "", src: "/assets-src/3D Video Animation/Main Logo Animation_1.mp4", w: 1920, h: 1080, video: true },
+    { title: "Mattress range", client: "Product film", year: "", src: "/assets-src/3D Video Animation/Updated_Animation_HD_V1.mp4", w: 1920, h: 1080, video: true },
+    { title: "3D planter film", client: "Credo Planters", year: "2022", src: "/assets-src/Videos/Motion-Graphics-Video-02.mp4", w: 1024, h: 576, video: true },
+    { title: "Steel range", client: "Product film", year: "", src: "/assets-src/3D Video Animation/IMG_8480.MP4", w: 1080, h: 1920, video: true },
+  ],
+  "scenes-3d": [
+    { title: "Ford Mustang 1965", client: "3D study", year: "", src: "/assets-src/3D Video Animation/Motion-Graphics-Video-08 (1).mp4", w: 640, h: 270, video: true },
+    { title: "Night skyline", client: "3D study", year: "", src: "/assets-src/3D Video Animation/Motion-Graphics-Video-07 (1).mp4", w: 640, h: 270, video: true },
+    { title: "Shiva, scene breakdown", client: "3D study", year: "", src: "/assets-src/3D Video Animation/Motion-Graphics-Video-17.mp4", w: 576, h: 1024, video: true },
   ],
   "booths": [
     { title: "Expo booth", client: "FYNXT", year: "", src: "/assets-src/Branding & printing/027-124c21230722101.687e83667191a.webp", w: 1400, h: 788 },

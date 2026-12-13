@@ -173,7 +173,7 @@ The **Studio (Alone FX)** sheet is commented out and stays out. Alone FX is stil
 1. ~~**Loading screen and binary portrait hover.**~~ Decided by the owner and built in the production port; see § 9.
 2. **Case studies** (`/work/[slug]`) aren't designed yet; the old `/work/[slug]` route was removed in the port. Selected work rows show a hover band and preview, but clicking does nothing. Decide whether to build them or turn the hover off until they exist.
 3. **Real assets.** All art is placeholder (`shared.js` plates). The real showreel, pieces and project data are needed.
-4. **Brand spellings to confirm:** "Sachi Stell", "Germen TMT", "Bhikkilal's".
+4. **Brand spellings to confirm:** "Sachi Stell", "Bhikkilal's". ("German TMT" confirmed from its own films.)
 5. **Copy to confirm with Nitin:**
    - "Making images since childhood"
    - the "Before 2022 · Self-taught, by making." column

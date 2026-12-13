@@ -6,13 +6,14 @@ import { useSheets } from "@/lib/sheets";
 import { Cover } from "./Cover";
 import { DisciplineSheet } from "./DisciplineSheet";
 import { Rail } from "./Rail";
+import { TopButton } from "./TopButton";
 import { Viewer } from "./Viewer";
 import { count, flatten, isKind, viewFor, type Kind } from "./work";
 
 /**
  * The Work page: the cover, one sheet per discipline, the rail and the viewer, with the
  * All / Stills / Motion switch kept in ?kind=. Deep links: ?d=05 lands on a discipline, ?c=flyer on a
- * format. All six discipline sheets are always rendered; the switch hides the empty ones and the pins
+ * format. All seven discipline sheets are always rendered; the switch hides the empty ones and the pins
  * are rebuilt around them (see lib/sheets.tsx for why sheets are never added or removed).
  */
 export function WorkCatalogue() {
@@ -32,6 +33,7 @@ export function WorkCatalogue() {
   const [at, setAt] = useState<number | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
   const [railOn, setRailOn] = useState(false);
+  const [topOn, setTopOn] = useState(false);
   const scrollAfterSwitch = useRef(false);
 
   const choose = (k: Kind, fromRail = false) => {
@@ -61,6 +63,8 @@ export function WorkCatalogue() {
       (!contact || contact.getBoundingClientRect().top > window.innerHeight * 0.5);
     setCurrent(cur);
     setRailOn(on);
+    // The floating ↑ shows from the first discipline sheet on, contact included.
+    setTopOn(discs.length > 0 && discs[0].getBoundingClientRect().top < window.innerHeight * 0.5);
   }, [sheets]);
 
   useEffect(() => {
@@ -128,6 +132,7 @@ export function WorkCatalogue() {
         ))}
       </div>
       <Rail shown={shown} current={current} on={railOn} kind={kind} onKind={(k) => choose(k, true)} />
+      <TopButton on={topOn} />
       <Viewer items={flat} at={at} onStep={setAt} onClose={() => setAt(null)} />
     </>
   );

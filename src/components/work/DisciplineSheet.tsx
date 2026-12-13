@@ -8,7 +8,7 @@ import { cols, count, kindOf, pad, type DiscView } from "./work";
 import s from "./DisciplineSheet.module.css";
 
 /**
- * One discipline: running head "Discipline 01 / 06 ——— Contents ↑", the orange poster numeral, H2,
+ * One discipline: running head "Discipline 01 / 07 ——— Contents ↑", the orange poster numeral, H2,
  * lede and meta (Formats · Pieces · Kind), one run per format (name, count, Still/Motion · ratio, a
  * grid of pieces), then the link to the next discipline. Hidden (not removed) when the current
  * All / Stills / Motion view has nothing in it, so the pins never lose a node (lib/sheets.tsx).

@@ -5,7 +5,7 @@ import { Toolkit } from "@/components/about/Toolkit";
 import { PageShell } from "@/components/chrome/PageShell";
 
 export const metadata: Metadata = {
-  title: "About — Nitin Khatri",
+  title: "About | Nitin Khatri",
 };
 
 export default function AboutPage() {

@@ -6,6 +6,8 @@
 .stage { position: relative; display: grid; place-items: center; min-height: 0; container-type: size; }
 .media { position: relative; width: min(100cqw - 48px, (100cqh - 48px) * var(--r)); aspect-ratio: var(--ar); box-shadow: 0 30px 60px var(--shadow); }
 .lb button { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--rule); border-radius: 99px; padding: 0 16px; }
+.lb button { justify-content: center; }
+.arrow { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .lb button:hover { border-color: var(--ink); }
 .cap { text-align: center; display: grid; gap: 4px; }
 .cap b { font-weight: 600; font-size: var(--fs-lede); }

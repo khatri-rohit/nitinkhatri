@@ -34,7 +34,7 @@ export function Cover({ view, kind, onKind }: { view: DiscView[]; kind: Kind; on
                 <span className={s.n}>{k.n}</span>
                 <span className={s.nm}>{k.short}</span>
                 <i className={s.lead} />
-                <span className={s.ct}>{n || "—"}</span>
+                <span className={s.ct}>{n}</span>
                 <span className={s.fm}>{cats.length ? cats.map((c) => c.name).join(" · ") : "None in this view"}</span>
               </>
             );

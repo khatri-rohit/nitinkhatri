@@ -6,7 +6,7 @@ import { PRE_PAINT_SCRIPT } from "@/lib/intro";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nitin Khatri — Graphic & motion designer",
+  title: "Nitin Khatri | Graphic & motion designer",
   description: "Graphic and motion designer from India. Brand, campaign, motion and 3D for fintech, sport and travel.",
 };
 

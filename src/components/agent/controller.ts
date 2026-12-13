@@ -215,8 +215,37 @@ export function startAgent(root: HTMLElement, cursor: HTMLElement, still: boolea
     glass.draw({ x: (cx / window.innerWidth) * 2 - 1, y: 1 - (cy / window.innerHeight) * 2, energy, phase, dark });
   };
 
+  /** Swap to the browser's own cursor. Never both: the custom one goes as the native one comes back. */
+  const goNative = () => {
+    html.classList.remove("agent-cursor");
+    cursor.removeAttribute("data-on");
+  };
+
+  /**
+   * An open modal dialog sits in the browser's top layer, above any z-index. The last
+   * thing to enter that layer is on top, so the cursor joins it again each time something new covers the page.
+   * False when the browser can't do that: the native cursor then stays visible instead.
+   */
+  let covered: Element | null = null;
+  const raise = () => {
+    const top = document.querySelector("dialog[open]");
+    if (top && top !== covered) {
+      if (!cursor.showPopover) {
+        goNative();
+        return false;
+      }
+      if (cursor.matches(":popover-open")) cursor.hidePopover();
+      cursor.showPopover();
+    }
+    covered = top;
+    return true;
+  };
+
   const onMove = (e: PointerEvent) => {
     pointer = { x: e.clientX, y: e.clientY };
+    // Over the piece in the viewer: a video's own controls always show the native cursor, so it is the only one there.
+    if (e.target instanceof Element && e.target.closest("[data-native-cursor]")) return goNative();
+    if (!raise()) return;
     cursor.setAttribute("data-on", "");
     html.classList.add("agent-cursor"); // the custom cursor is on screen from here, so the native one can go
     cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
@@ -259,13 +288,9 @@ export function startAgent(root: HTMLElement, cursor: HTMLElement, still: boolea
     Y.v -= ((to.y - from.y) / dist) * 70;
   };
 
-  // A modal dialog sits in the top layer, above the cursor: hand the pointer back to the browser while it is open.
+  // Lift the cursor as soon as a dialog opens, before the pointer moves again.
   const onToggle = (e: Event) => {
-    const dlg = e.target;
-    if (!(dlg instanceof HTMLDialogElement)) return;
-    const on = !dlg.open && pointer !== null;
-    html.classList.toggle("agent-cursor", on);
-    cursor.toggleAttribute("data-on", on);
+    if (e.target instanceof HTMLDialogElement) raise();
   };
 
   const onResize = () => {

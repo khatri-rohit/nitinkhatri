@@ -12,8 +12,8 @@ import { count, flatten, isKind, viewFor, type Kind } from "./work";
 
 /**
  * The Work page: the cover, one sheet per discipline, the rail and the viewer, with the
- * All / Stills / Motion switch kept in ?kind=. Deep links: ?d=05 lands on a discipline, ?c=flyer on a
- * format. All seven discipline sheets are always rendered; the switch hides the empty ones and the pins
+ * All / Stills / Motion switch kept in ?kind=. Deep links: ?d=05 lands on a discipline, ?c=travel on a
+ * format, ?c=academy-7 on one piece. All seven discipline sheets are always rendered; the switch hides the empty ones and the pins
  * are rebuilt around them (see lib/sheets.tsx for why sheets are never added or removed).
  */
 export function WorkCatalogue() {
@@ -24,7 +24,13 @@ export function WorkCatalogue() {
     return isKind(k) ? k : "all";
   }, [search]);
   const [chosen, setChosen] = useState<Kind | null>(null);
-  const kind = chosen ?? initialKind;
+  // Arriving on a deep link shows the view it asks for (or All), so a switch left on Stills or Motion from an
+  // earlier visit can't hide the target. Using the switch drops the link from the URL.
+  const linked = useMemo(() => {
+    const q = new URLSearchParams(search);
+    return q.has("c") || q.has("d");
+  }, [search]);
+  const kind = linked ? initialKind : (chosen ?? initialKind);
 
   const view = useMemo(() => viewFor(kind), [kind]);
   const shown = useMemo(() => view.filter((x) => x.cats.length), [view]);
@@ -96,7 +102,7 @@ export function WorkCatalogue() {
     }
   }, [kind, sheets]);
 
-  // Deep links from the home page: ?d=02 lands on that discipline's sheet, ?c=flyer on a format.
+  // Deep links from the home page: ?d=02 lands on that discipline's sheet, ?c=travel on a format, ?c=academy-7 on a piece.
   useEffect(() => {
     const q = new URLSearchParams(search);
     const d = q.get("d");

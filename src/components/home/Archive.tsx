@@ -42,7 +42,7 @@ function Strip({ items, rev }: { items: { p: Piece; c: Format }[]; rev?: boolean
 export function Archive() {
   return (
     <Sheet className={`s-archive ${s.archive}`} z={5} labelledBy="arc-h">
-      <RunningHead name="Archive" fact="2022 — 2026" />
+      <RunningHead name="Archive" fact="2022 to 2026" />
       <div className={s.head}>
         <p id="arc-h">
           <b>{ALL.length}</b> pieces across flyers, feeds, films, booths and screens.

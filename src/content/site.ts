@@ -100,22 +100,24 @@ export type Project = {
   client: string;
   year: string;
   d: DisciplineShort[];
-  /** The piece that stands for the project in previews. */
+  /** Where the project starts on the work page: a format, or one piece in it ("academy-7" is the 7th academy flyer). */
+  at: FormatSlug | `${FormatSlug}-${number}`;
+  /** The piece that stands for the project in previews: one a visitor also sees on arriving at `at`. */
   cover: Piece;
 };
 
-/** Selected work: the projects that will get case studies. */
+/** Selected work: each project opens its own place on the work page. */
 export const PROJECTS: Project[] = [
-  { slug: "fynxt-explainers", title: "Product explainers & ads", client: "FYNXT", year: "2025", d: ["Motion", "Campaign"], cover: WORK.ads[4] },
-  { slug: "fynxt-expo", title: "Expo booths & announcements", client: "FYNXT", year: "2026", d: ["Exhibition"], cover: WORK.booths[0] },
-  { slug: "vision11-campaign", title: "Match-day feeds & app campaign", client: "Vision11", year: "2023", d: ["Social", "Campaign"], cover: WORK.thumbnails[2] },
-  { slug: "satguru-travel", title: "Travel flyers & company film", client: "Satguru Travel × Qatar Airways", year: "2023", d: ["Print", "Motion"], cover: WORK.travel[0] },
-  { slug: "super-kings-academy", title: "Academy launch in Qatar", client: "Super Kings Academy", year: "2026", d: ["Print", "Social"], cover: WORK.academy[0] },
-  { slug: "soccer-schools-qatar", title: "Camps & season campaigns", client: "Soccer Schools Qatar", year: "2026", d: ["Print"], cover: WORK.academy[8] },
-  { slug: "dhaaga", title: "Brand book & campaign", client: "Dhaaga", year: "", d: ["Branding", "Campaign"], cover: WORK.dhaaga[0] },
-  { slug: "taal", title: "Festival identity & posters", client: "Taal", year: "", d: ["Branding"], cover: WORK.taal[0] },
-  { slug: "bigwater", title: "Clean-water campaign", client: "BigWaterProtocol", year: "", d: ["Campaign", "Social"], cover: WORK["bigwater-feed"][3] },
-  { slug: "colorcaratiers", title: "Jewellery feed", client: "ColorCaratiers", year: "", d: ["Social"], cover: WORK.jewellery[1] },
+  { slug: "fynxt-explainers", title: "Product explainers & ads", client: "FYNXT", year: "2025", d: ["Motion", "Campaign"], at: "explainers", cover: WORK.explainers[0] },
+  { slug: "fynxt-expo", title: "Expo booths & announcements", client: "FYNXT", year: "2026", d: ["Exhibition"], at: "booths", cover: WORK.booths[0] },
+  { slug: "vision11-campaign", title: "Match-day feeds & app campaign", client: "Vision11", year: "2023", d: ["Social", "Campaign"], at: "matchday", cover: WORK.matchday[0] },
+  { slug: "satguru-travel", title: "Travel flyers & company film", client: "Satguru Travel × Qatar Airways", year: "2023", d: ["Print", "Motion"], at: "travel", cover: WORK.travel[0] },
+  { slug: "super-kings-academy", title: "Academy launch in Qatar", client: "Super Kings Academy", year: "2026", d: ["Print", "Social"], at: "academy", cover: WORK.academy[0] },
+  { slug: "soccer-schools-qatar", title: "Camps & season campaigns", client: "Soccer Schools Qatar", year: "2026", d: ["Print"], at: "academy-7", cover: WORK.academy[8] },
+  { slug: "dhaaga", title: "Brand book & campaign", client: "Dhaaga", year: "", d: ["Branding", "Campaign"], at: "dhaaga", cover: WORK.dhaaga[0] },
+  { slug: "taal", title: "Festival identity & posters", client: "Taal", year: "", d: ["Branding"], at: "taal", cover: WORK.taal[0] },
+  { slug: "bigwater", title: "Clean-water campaign", client: "BigWaterProtocol", year: "", d: ["Campaign", "Social"], at: "bigwater-feed", cover: WORK["bigwater-feed"][3] },
+  { slug: "colorcaratiers", title: "Jewellery feed", client: "ColorCaratiers", year: "", d: ["Social"], at: "jewellery", cover: WORK.jewellery[1] },
 ];
 
 /** The hero showreel's stand-in frames: placeholders until the real reel video arrives. Leave as is. */
@@ -189,7 +191,7 @@ export const CAREER: Role[] = [
     from: 2025.08,
     to: 2026.95,
     now: true,
-    years: "Feb 2025 — now",
+    years: "Feb 2025 to now",
     text: "Product explainers, launch visuals and brand campaigns for a fintech audience, plus booth graphics and event collateral for the exhibition floor.",
   },
   {
@@ -197,7 +199,7 @@ export const CAREER: Role[] = [
     title: "Senior Graphic Designer & Motion Artist",
     from: 2023.0,
     to: 2025.08,
-    years: "2023 — 2025",
+    years: "2023 to 2025",
     text: "Joined as a graphic designer and moved into motion. Digital campaigns, animated graphics and video edits for gaming and sports brands.",
   },
   {
@@ -205,7 +207,7 @@ export const CAREER: Role[] = [
     title: "Graphic Designer",
     from: 2022.35,
     to: 2023.0,
-    years: "2022 — 2023",
+    years: "2022 to 2023",
     text: "Travel brochures and itineraries, campaign visuals, and branding for events.",
   },
   {
@@ -213,7 +215,7 @@ export const CAREER: Role[] = [
     title: "Video Production Manager",
     from: 2022.08,
     to: 2022.4,
-    years: "Feb — May 2022",
+    years: "Feb to May 2022",
     text: "3D product films, from scripting and animation through sound design and the final edit.",
   },
   {
@@ -222,7 +224,7 @@ export const CAREER: Role[] = [
     from: 2022.0,
     to: 2026.95,
     now: true,
-    years: "2022 — now",
+    years: "2022 to now",
     text: "His own studio for branding and motion, plus freelance work for Zeebu, BigWaterProtocol and ABC Conclave.",
   },
 ];

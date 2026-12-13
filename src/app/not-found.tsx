@@ -6,7 +6,7 @@ import { Sheet } from "@/components/sheet/Sheet";
 import s from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "Not found — Nitin Khatri",
+  title: "Not found | Nitin Khatri",
 };
 
 /** A single v2 sheet in the same system as every page: running head, poster numeral, two ways back. */

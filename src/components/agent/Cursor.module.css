@@ -1,7 +1,9 @@
 /* Two layers, one job each: the outer one is moved by script, the arrow inside it shrinks on press.
    A scale on the moved element would also scale its translation, and the cursor would jump on click.
    The arrow's tip is at 3.3, 3.3 in the icon: the margin puts it on the pointer, and it turns and shrinks around it. */
-.cursor { position: fixed; left: 0; top: 0; z-index: 61; pointer-events: none; opacity: 0; will-change: transform; }
+/* display to background: undo the browser's own popover box. */
+.cursor { display: block; inset: 0 auto auto 0; margin: 0; border: 0; padding: 0; overflow: visible; background: none;
+  position: fixed; z-index: 61; pointer-events: none; opacity: 0; will-change: transform; }
 .cursor[data-on] { opacity: 1; }
 .cursor svg { display: block; width: 24px; height: 24px; margin: -3.3px 0 0 -3.3px; overflow: visible; rotate: 8deg; transform-origin: 3.3px 3.3px; filter: drop-shadow(0 1.5px 2px rgb(0 0 0 / 0.3)); transition: scale 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .cursor[data-down] svg { scale: 0.86; transition-duration: 0.06s; }

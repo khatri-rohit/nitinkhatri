@@ -61,7 +61,7 @@ export function DisciplineSheet({
           </div>
           <div>
             <dt>Kind</dt>
-            <dd>{cats.length ? kindOf(cats) : "—"}</dd>
+            <dd>{cats.length ? kindOf(cats) : "None"}</dd>
           </div>
         </dl>
       </header>
@@ -82,6 +82,7 @@ export function DisciplineSheet({
               return (
                 <button
                   key={p.src}
+                  id={`${c.slug}-${pi + 1}`}
                   type="button"
                   className={s.piece}
                   aria-label={`Open ${p.title} for ${p.client}`}

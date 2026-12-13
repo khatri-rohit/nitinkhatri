@@ -166,12 +166,13 @@ The **Studio (Alone FX)** sheet is commented out and stays out. Alone FX is stil
 | Work proof captions widened their columns and the page | `minmax(0, 1fr)` columns, two-line clamped captions |
 | Labels at 9–10px | 11px floor |
 | Three words for disciplines | "disciplines" and "formats" only |
+| Long dashes in visible text (2026-12-14) | None, anywhere, page titles included: the owner finds they read as AI-written. Use "to" for ranges, a comma, "·" or a new sentence |
 | Toolkit used letter symbols ("Ps", "Ai") | Real brand icons (Iconify "logos" set and Simple Icons, CC0) |
 
 ## 8. Open items (not decided; ask before acting)
 
 1. ~~**Loading screen and binary portrait hover.**~~ Decided by the owner and built in the production port; see § 9.
-2. **Case studies** (`/work/[slug]`) aren't designed yet; the old `/work/[slug]` route was removed in the port. Selected work rows show a hover band and preview, but clicking does nothing. Decide whether to build them or turn the hover off until they exist.
+2. **Case studies** (`/work/[slug]`) aren't designed yet; the old `/work/[slug]` route was removed in the port. Until then (2026-12-14) each Selected work row opens that project's exact place on the work page (`at` in `src/content/site.ts`).
 3. **Real assets.** All art is placeholder (`shared.js` plates). The real showreel, pieces and project data are needed.
 4. **Brand spellings to confirm:** "Sachi Stell", "Bhikkilal's". ("German TMT" confirmed from its own films.)
 5. **Copy to confirm with Nitin:**

@@ -21,7 +21,7 @@ export function Career() {
 
   return (
     <Sheet className={`s-path ${s.path}`} z={2} labelledBy="path-h">
-      <RunningHead name="Career" fact="2022 — now" />
+      <RunningHead name="Career" fact="2022 to now" />
       <div className={s.head}>
         <h2 id="path-h">Many rooms. Often at once.</h2>
         <p>Studio, in-house and freelance work have overlapped since day one. Select a role to see what it involved.</p>

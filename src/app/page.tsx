@@ -7,7 +7,7 @@ import { Reel } from "@/components/home/Reel";
 import { SelectedWork } from "@/components/home/SelectedWork";
 
 export const metadata: Metadata = {
-  title: "Nitin Khatri — Graphic & motion designer",
+  title: "Nitin Khatri | Graphic & motion designer",
 };
 
 export const viewport: Viewport = {

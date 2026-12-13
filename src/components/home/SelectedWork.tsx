@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Media } from "@/components/media/Media";
 import { RunningHead } from "@/components/sheet/RunningHead";
@@ -19,8 +20,7 @@ const countFor = (d: string) => (d === "All" ? PROJECTS.length : PROJECTS.filter
  * 3 · Selected work: discipline filters (text buttons with counts, underline on the active one) and a
  * List / Grid toggle (segmented). No client or brand names. List columns: project, disciplines, year. The rows share the
  * sheet height, one track per project, and hold their place when filtered. Kept in ?d= and ?view=.
- * Case studies aren't built yet (decision log § 8.2): rows show the hover band, and a
- * click does nothing.
+ * A row opens the project's exact place on the work page (`at`, through the ?c= deep link).
  */
 export function SelectedWork() {
   const sheets = useSheets();
@@ -52,7 +52,7 @@ export function SelectedWork() {
     sheets.refresh();
   }, [filter, view, sheets]);
 
-  const items = PROJECTS.map((p, i) => ({ p, i })).filter(({ p }) => filter === "All" || p.d.some((x) => x === filter));
+  const items = PROJECTS.filter((p) => filter === "All" || p.d.some((x) => x === filter));
 
   return (
     <Sheet id="work" className={`s-work ${s.work}`} z={3} labelledBy="idx-h">
@@ -81,20 +81,17 @@ export function SelectedWork() {
       <ol
         className={view === "grid" ? `${s.list} ${s["is-grid"]}` : s.list}
         style={{ "--rows": PROJECTS.length } as CSSProperties}
-        onClick={(e) => {
-          if ((e.target as Element).closest("a")) e.preventDefault(); // case studies not built yet
-        }}
       >
-        {items.map(({ p, i }) => (
+        {items.map((p) => (
           <li key={p.slug}>
-            <a className={s.row} href="#" data-i={i} data-agent="work">
+            <Link className={s.row} href={`/work?c=${p.at}`} data-agent="work">
               <span className={s.row__thumb}>
                 <Media p={p.cover} ratio="1 / 1" />
               </span>
               <span className={s.row__title}>{p.title}</span>
               <span className={s.row__d}>{p.d.join(", ")}</span>
-              <span className={s.row__y}>{p.year || "—"}</span>
-            </a>
+              <span className={s.row__y}>{p.year}</span>
+            </Link>
           </li>
         ))}
       </ol>

@@ -232,10 +232,14 @@ export type Tool = { name: string; use: string; disciplines: DisciplineShort[] }
 /** The toolkit: the software, and the disciplines each one serves. */
 export const TOOLS: Tool[] = [
   { name: "Photoshop", use: "Image editing", disciplines: ["Social", "Print"] },
+  { name: "Lightroom", use: "Photo grading", disciplines: ["Social", "Print"] },
   { name: "Illustrator", use: "Vector graphics", disciplines: ["Branding", "Print"] },
+  { name: "InDesign", use: "Page layout", disciplines: ["Print", "Branding"] },
   { name: "Figma", use: "UI and UX", disciplines: ["Social", "Exhibition"] },
   { name: "After Effects", use: "Motion graphics", disciplines: ["Motion", "Campaign"] },
   { name: "Premiere Pro", use: "Video editing", disciplines: ["Motion"] },
+  { name: "Vegas Pro", use: "Video editing", disciplines: ["Motion"] },
+  { name: "Audition", use: "Sound editing", disciplines: ["Motion"] },
   { name: "Blender", use: "3D and CGI", disciplines: ["3D & CGI", "Exhibition"] },
   { name: "AutoCAD", use: "Technical drawing", disciplines: ["Exhibition"] },
   { name: "Midjourney", use: "Concept exploration", disciplines: ["Campaign"] },

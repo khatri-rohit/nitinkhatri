@@ -1,14 +1,14 @@
-/* 3 · Toolkit: 4×2 cards (about.html). Cards invert to ink on hover. */
+/* 3 · Toolkit: 4×3 cards (about.html). Cards invert to ink on hover. */
 .tools :global(.sheet__body) { gap: 2.6vh; }
 .head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
 .head h2 { font: 900 var(--fs-h2)/.9 var(--f-head); letter-spacing: -.035em; }
 .head h2 em { font-style: normal; color: var(--ac); }
 .head p { color: var(--soft); max-width: 32ch; text-align: right; }
-.table { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); min-height: 0; }
-.el { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(12px, 1.4vw, 22px); border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .3s, color .3s; overflow: hidden; }
+.table { flex: 1 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, minmax(min-content, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.el { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: clamp(12px, 1.2vw, 20px); border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .3s, color .3s; overflow: hidden; }
 .el__n { display: flex; justify-content: space-between; color: var(--soft); }
 /* the tool's own icon, so it reads at a glance; all sit on one baseline, scaled to the same height */
-.el__icon { display: flex; align-items: flex-end; height: min(6vw, 9.6vh); }
+.el__icon { display: flex; align-items: flex-end; height: min(5vw, 7vh); }
 .el__icon svg { height: 100%; width: auto; max-width: 100%; transition: scale .45s var(--e); transform-origin: 0 100%; }
 .el:hover .el__icon svg { scale: 1.06; }
 .el__name { font: 600 var(--fs-lede)/1.15 var(--f-text); }

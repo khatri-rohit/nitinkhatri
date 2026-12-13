@@ -29,7 +29,6 @@
 .story { display: none; }
 @media (max-width: 860px) {
   .head { grid-template-columns: 1fr; gap: 14px; } .head p { text-align: left; }
-  .head h2 { font-size: 11vw; }
   .chart, .details, .wide { display: none; }
   .story { list-style: none; display: block; border-top: 1px solid var(--ink); }
   .story li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
@@ -41,4 +40,3 @@
   .track i { position: absolute; top: 0; bottom: 0; background: var(--ink); }
   .track .current { background: var(--ac); }
 }
-@media (min-width: 561px) and (max-width: 860px) { .head h2 { font-size: 9vw; } }

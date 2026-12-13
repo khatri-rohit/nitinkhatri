@@ -17,7 +17,7 @@
 @keyframes strip { to { transform: translateX(-50%); } }
 
 @media (max-width: 860px) {
-  .head { grid-template-columns: 1fr; } .head p { font-size: 30px; }
+  .head { grid-template-columns: 1fr; }
   .strips { height: 52vh; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }

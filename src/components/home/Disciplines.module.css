@@ -18,7 +18,7 @@
 
 @media (max-width: 860px) {
   .disc { grid-template-rows: none; }
-  .disc__row { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 16px; padding: 16px 0; } .disc__name { font-size: 24px; }
+  .disc__row { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 16px; padding: 16px 0; }
   .disc__desc, .disc__formats { grid-column: 2; justify-content: flex-start; }
 }
 /* small laptops and landscape tablets: the tags get the width, so seven rows still fit one screen */

@@ -25,7 +25,6 @@
 
 @media (max-width: 860px) {
   .head { grid-template-columns: 1fr; } .head p { text-align: left; }
-  .head h2 { font-size: 13vw; }
   .table { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; flex: none; } .el { min-height: 180px; } .el__icon { height: 52px; }
 }
-@media (min-width: 561px) and (max-width: 860px) { .table { grid-template-columns: repeat(3, 1fr); } .head h2 { font-size: 9vw; } }
+@media (min-width: 561px) and (max-width: 860px) { .table { grid-template-columns: repeat(3, 1fr); } }

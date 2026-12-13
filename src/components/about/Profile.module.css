@@ -27,8 +27,8 @@
 @media (max-width: 860px) {
   .maker :global(.sheet__body) { grid-template-columns: 1fr; }
   .portrait { aspect-ratio: 900 / 1110; }
-  .text h1 { font-size: calc(17vw * var(--poster-k)); }
-  .stats { grid-template-columns: repeat(2, 1fr); } .stats b { font-size: 44px; }
+  .text h1 { font-size: calc(clamp(36px, 12.5vw, 64px) * var(--poster-k)); }
+  .stats { grid-template-columns: repeat(2, 1fr); } .stats b { font-size: clamp(28px, 9vw, 40px); }
 }
 /* tablets: a shorter portrait, so the title shows on the first screen */
-@media (min-width: 561px) and (max-width: 860px) { .portrait { aspect-ratio: 4 / 3; } .text h1 { font-size: calc(14vw * var(--poster-k)); } .stats { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 561px) and (max-width: 860px) { .portrait { aspect-ratio: 4 / 3; } .text h1 { font-size: calc(clamp(40px, 8vw, 72px) * var(--poster-k)); } .stats { grid-template-columns: repeat(4, 1fr); } }

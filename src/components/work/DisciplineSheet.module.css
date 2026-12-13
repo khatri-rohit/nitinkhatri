@@ -25,7 +25,7 @@
 .next a { color: var(--ink); } .next a:hover { color: var(--ac-text); }
 
 @media (max-width: 860px) {
-  .head { grid-template-columns: 1fr; gap: 14px; } .n { font-size: calc(34vw * var(--poster-k)); }
+  .head { grid-template-columns: 1fr; gap: 14px; } .n { font-size: calc(clamp(64px, 22vw, 112px) * var(--poster-k)); }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; } .meta div { display: flex; gap: 8px; }
   .run { grid-template-columns: minmax(0, 1fr); } .run__side { position: static; }
   .run__grid { --cols: 2 !important; }

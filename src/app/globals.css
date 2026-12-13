@@ -119,10 +119,21 @@ main:focus { outline: none; }
 .contact__foot a:hover { color: var(--ink); }
 
 @media (max-width: 860px) {
+  :root {
+    --g: clamp(14px, 4.8vw, 28px);
+    --fs-h2: clamp(26px, 7.2vw, 40px);
+    --fs-statement: clamp(20px, 5.4vw, 28px);
+    --fs-h3: clamp(17px, 4.6vw, 22px);
+    --fs-item: clamp(16px, 4.2vw, 20px);
+    --fs-lede: clamp(15px, 3.8vw, 18px);
+    --fs-body: 15px;
+    --fs-small: 13px;
+  }
   .hdr nav { gap: clamp(14px, 4.4vw, 28px); } .hdr .pill { padding: 0 14px; }
   .sheet, .sheet__body { min-height: 0; }
   .sheet__body { padding-top: 76px; padding-bottom: 56px; }
-  .s-contact h2 { font-size: calc(13.8vw * var(--poster-k)); } .mail { font-size: 20px; }
+  .s-contact h2 { font-size: calc(clamp(32px, 11vw, 64px) * var(--poster-k)); }
+  .mail { font-size: var(--fs-item); }
   .contact__plate { min-height: 220px; flex: none; }
 }
 

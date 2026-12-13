@@ -23,6 +23,6 @@
 
 @media (max-width: 860px) {
   .title { grid-template-columns: 1fr; } .now { justify-items: start; text-align: left; }
-  .reel h1 { font-size: 26vw; }
+  .reel h1 { font-size: clamp(44px, 16vw, 88px); }
 }
 @media (prefers-reduced-motion: reduce) { .frames > div { transition: none; } .frames > div.on :global(.art) { animation: none; } }

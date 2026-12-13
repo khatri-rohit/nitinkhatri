@@ -102,6 +102,8 @@ The **Studio (Alone FX)** sheet is commented out and stays out. Alone FX is stil
   - The covered sheet's body eases to `scale .955`, `y -2vh`, and its shade to `opacity .22` (ink), with `scrub: 0.6`.
   - Transform origin sits at the last visible screen of a tall sheet.
   - **One timeline owns both the pin and the scrub.** Separate scrub triggers on a pinned element fire one pin-length late; this was a bug in `d.js` and is fixed in v1/v2.
+- **Binary portrait (2026-12-14):** drawn with WebGL in one draw call (`digits.ts`), at 60 steps a second on any screen, and it stops when covered or off screen. The 2D canvas version made about 6,000 draw calls a frame.
+- **The hold (2026-12-14):** on Home and About, a sheet that fits one screen stands still for 0.35 screens of scroll after it lands, then the next one rises with the same motion. `HOLD` in `src/lib/sheets.tsx` is the one number to tune. Not on Work: its sheets are long and hold by themselves.
 - **Re-measure** after images and fonts load. Call `refresh()` after list/grid changes and filters. Rebuild pins when Work swaps whole sheets (`rebuild()`).
 - **Anchor links** scroll via Lenis to the pin-spacer position (`docY()` measures through `.pin-spacer`).
 - **Phones and `prefers-reduced-motion`:** sheets simply stack, with no pins and no Lenis. The archive strips and reel crossfades stop.
@@ -166,14 +168,15 @@ The **Studio (Alone FX)** sheet is commented out and stays out. Alone FX is stil
 | Work proof captions widened their columns and the page | `minmax(0, 1fr)` columns, two-line clamped captions |
 | Labels at 9–10px | 11px floor |
 | Three words for disciplines | "disciplines" and "formats" only |
+| Long dashes in visible text (2026-12-14) | None, anywhere, page titles included: the owner finds they read as AI-written. Use "to" for ranges, a comma, "·" or a new sentence |
 | Toolkit used letter symbols ("Ps", "Ai") | Real brand icons (Iconify "logos" set and Simple Icons, CC0) |
 
 ## 8. Open items (not decided; ask before acting)
 
 1. ~~**Loading screen and binary portrait hover.**~~ Decided by the owner and built in the production port; see § 9.
-2. **Case studies** (`/work/[slug]`) aren't designed yet; the old `/work/[slug]` route was removed in the port. Selected work rows show a hover band and preview, but clicking does nothing. Decide whether to build them or turn the hover off until they exist.
+2. **Case studies** (`/work/[slug]`) aren't designed yet; the old `/work/[slug]` route was removed in the port. Until then (2026-12-14) each Selected work row opens that project's exact place on the work page (`at` in `src/content/site.ts`).
 3. **Real assets.** All art is placeholder (`shared.js` plates). The real showreel, pieces and project data are needed.
-4. **Brand spellings to confirm:** "Sachi Stell", "Germen TMT", "Bhikkilal's".
+4. **Brand spellings to confirm:** "Sachi Stell", "Bhikkilal's". ("German TMT" confirmed from its own films.)
 5. **Copy to confirm with Nitin:**
    - "Making images since childhood"
    - the "Before 2022 · Self-taught, by making." column
@@ -191,4 +194,5 @@ The **Studio (Alone FX)** sheet is commented out and stays out. Alone FX is stil
 | Binary portrait hover | The About portrait is drawn in binary digits on a canvas. The digits fly in, a scan line sweeps across, and the cursor pushes digits away and warms them orange. Reduced motion shows the still image. |
 | Header | Not fixed in view. It hides on scroll down and comes back on scroll up, near the top, or on keyboard focus. |
 | 404 | One paper sheet in the v2 system: the running head "Not found / 404", a poster numeral, one line, and "Back home →" / "All work →", followed by the shared contact sheet. The header's Email pill works on every page. |
+| Agent orb and cursor (2026-12-12) | A glass orb on every page, after Irakli Lolashvili's reference. It hovers over its own shadow and drifts between random places near the window edges. **It never goes to the pointer**; only its eyes follow it. Its colours (a WebGL shader, with a CSS gradient as fallback) change with its place, its speed (yellow and pink wash through) and what it is over (orange on paper, deep red on dark). **A click anywhere makes it throw a heart that lands on the click.** Hold the pointer still on an element with `data-agent` for 0.6s and it says one line from where it is (`src/content/agent.ts`). The native cursor is replaced by a light orange arrow with a white outline (Lucide "mouse-pointer-2"). Mouse and pen only; off on touch. With reduced motion it stays put and the heart appears without flying. The lens (text magnified inside the glass) is deferred; see `docs/agent-lens.md`. |
 

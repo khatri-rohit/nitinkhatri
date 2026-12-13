@@ -6,9 +6,18 @@ import { Crosses } from "@/components/sheet/RunningHead";
 import type { FlatPiece } from "./work";
 import s from "./Viewer.module.css";
 
+/** Drawn, not typed: a font's arrow sits below the middle of its line. */
+function Arrow({ next = false }: { next?: boolean }) {
+  return (
+    <svg className={s.arrow} viewBox="0 0 16 16" aria-hidden="true">
+      <path d={next ? "M2 8h12M9.5 3.5 14 8l-4.5 4.5" : "M14 8H2M6.5 3.5 2 8l4.5 4.5"} />
+    </svg>
+  );
+}
+
 /**
  * The viewer: a native <dialog> (focus trap and Esc for free) on paper, the piece framed by
- * registration marks, a count "3 / 176", Close (Esc) and ← → pills. Steps through every piece in the
+ * registration marks, a count "3 / 190", Close (Esc) and ← → pills. Steps through every piece in the
  * current view. `at` is the open piece, or null when closed.
  */
 export function Viewer({
@@ -68,25 +77,25 @@ export function Viewer({
             </button>
           </div>
           <div className={s.stage}>
-            <div className={s.media} style={{ "--r": w / h, "--ar": `${w} / ${h}` } as CSSProperties}>
+            <div className={s.media} data-native-cursor="" style={{ "--r": w / h, "--ar": `${w} / ${h}` } as CSSProperties}>
               <Media key={item.p.src} p={item.p} live sizes="90vw" />
               <Crosses />
             </div>
           </div>
           <div className={s.bot}>
             <button type="button" aria-label="Previous piece" onClick={() => step(-1)}>
-              ←
+              <Arrow />
             </button>
             <div className={s.cap}>
               <b>
-                {item.p.client} — {item.p.title}
+                {item.p.client} · {item.p.title}
               </b>
               <span className="mono">
                 {item.k.n} {item.k.short} · {item.c.name}{item.p.year ? ` · ${item.p.year}` : ""}
               </span>
             </div>
             <button type="button" aria-label="Next piece" onClick={() => step(1)}>
-              →
+              <Arrow next />
             </button>
           </div>
         </div>

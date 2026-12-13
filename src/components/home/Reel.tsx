@@ -18,6 +18,7 @@ export function Reel() {
   const reduce = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const [shot, setShot] = useState(0);
+  const [reach, setReach] = useState(1); // frames up to here exist: each is added one shot early, so its pictures don't slow the first load
   const playing = !paused && !reduce;
   const playingRef = useRef(playing);
   const tcRef = useRef<HTMLSpanElement>(null);
@@ -40,11 +41,12 @@ export function Reel() {
         if (n !== current) {
           current = n;
           setShot(n);
+          setReach((r) => Math.max(r, n + 1));
         }
         const sec = (elapsed % total) / 1000;
         if (tcRef.current)
           tcRef.current.textContent = `00:${String(Math.floor(sec)).padStart(2, "0")}:${String(Math.floor((sec % 1) * 25)).padStart(2, "0")}`;
-        if (barRef.current) barRef.current.style.width = `${((elapsed % total) / total) * 100}%`;
+        if (barRef.current) barRef.current.style.transform = `scaleX(${(elapsed % total) / total})`;
       }
       last = now;
       frame = requestAnimationFrame(tick);
@@ -60,7 +62,7 @@ export function Reel() {
       <div className={s.frames}>
         {PROJECTS.map((p, i) => (
           <div key={p.slug} className={i === shot ? s.on : undefined}>
-            <Plate art={p.art} c={p.c} sizes="100vw" />
+            {i <= reach && <Plate art={p.art} c={p.c} sizes="100vw" />}
           </div>
         ))}
       </div>

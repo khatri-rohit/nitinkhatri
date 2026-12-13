@@ -6,10 +6,12 @@ This is all the work there is. The structure below is shaped around it, not the 
 
 **Out of scope:** the homepage hero banner video stays exactly as it is.
 
-> **Status (review build, 2026-12-10):** wired with raw files from `public/assets-src/`.
-> The source of truth is now `src/content/work.ts` (176 pieces, 21 formats; the formats in
+> **Status (review build, 2026-12-10):** first wired with raw files; since 2026-12-14 the site uses compressed copies in `public/work/`, made by `scripts/compress-media.mjs`.
+> The source of truth is now `src/content/work.ts` (190 pieces, 24 formats; the formats in
 > `src/content/site.ts`). Edit those to reorder, swap or drop pieces. The tables below are the
-> original plan; the build split a few formats (Dhaaga and Taal apart, a BigWater feed, contest ads).
+> original plan. On 2026-12-13 a second Drive folder ("3D Video Animation", 14 videos) brought back
+> **3D & CGI** as discipline 06 (CGI ads, product films & logos, 3D scenes; the Credo planter film
+> moved there) and Exhibition became 07. Before that, the build split a few formats (Dhaaga and Taal apart, a BigWater feed, contest ads).
 
 ---
 

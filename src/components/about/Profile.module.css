@@ -1,21 +1,34 @@
 /* 1 · Profile: portrait + statement (about.html) */
-.maker :global(.sheet__body) { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: 2.4vh clamp(28px, 4vw, 72px); }
+.maker :global(.sheet__body) { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: var(--gap) clamp(28px, 4vw, 72px); }
 .maker :global(.eyebrow) { grid-column: 1 / -1; }
 .portrait { position: relative; min-height: 0; }
 .portrait figcaption { position: absolute; left: 0; top: calc(100% + 14px); color: var(--soft); }
-.text { display: flex; flex-direction: column; justify-content: space-between; gap: 3vh; }
+/* title, then copy, one gap apart; the stats hold the foot, level with the portrait */
+.text { --title: calc(min(9.6vw, 14.4vh) * var(--poster-k)); display: flex; flex-direction: column; gap: var(--gap-lg); }
 /* page title: the same poster voice as the home and work titles */
-.text h1 { font: var(--poster-w) calc(min(9.6vw, 14.4vh) * var(--poster-k))/calc(.84 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
+.text h1 { font: var(--poster-w) var(--title)/calc(.84 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 .text h1 em { font-style: normal; color: var(--ac); }
 .lede { font: 400 var(--fs-lede)/1.38 var(--f-text); letter-spacing: -.01em; max-width: 44ch; }
-.lede + .lede { color: var(--soft); font-size: var(--fs-body); line-height: 1.5; margin-top: 1.6vh; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+.lede + .lede { color: var(--soft); font-size: var(--fs-body); line-height: 1.5; max-width: 58ch; margin-top: var(--gap); }
+.stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
 .stats div { padding: 12px 12px 0 0; }
 .stats b { display: block; font: 900 min(4.2vw, 6.6vh)/1 var(--f-head); letter-spacing: -.03em; }
+
+/* desktop: "childhood." always has its own line and the copy runs to its right edge. 4.44 is that word's width
+   in the poster face, in ems. The copy is sized from the title too, so it breaks in the same places at every
+   size: the lede's two lines are 31.2 and 30.4 ems long, so at a 32nd of the width both reach the edge. */
+@media (min-width: 861px) {
+  .text h1 em { display: block; }
+  .copy { --w: calc(var(--title) * 4.44); max-width: var(--w); }
+  .copy .lede { max-width: none; font-size: max(17px, calc(var(--w) / 31.6)); text-wrap: balance; }
+  .copy .lede + .lede { font-size: max(15px, calc(var(--w) / 39)); text-wrap: pretty; }
+}
 
 @media (max-width: 860px) {
   .maker :global(.sheet__body) { grid-template-columns: 1fr; }
   .portrait { aspect-ratio: 900 / 1110; }
-  .text h1 { font-size: calc(17vw * var(--poster-k)); }
-  .stats { grid-template-columns: repeat(2, 1fr); } .stats b { font-size: 44px; }
+  .text h1 { font-size: calc(clamp(36px, 12.5vw, 64px) * var(--poster-k)); }
+  .stats { grid-template-columns: repeat(2, 1fr); } .stats b { font-size: clamp(28px, 9vw, 40px); }
 }
+/* tablets: a shorter portrait, so the title shows on the first screen */
+@media (min-width: 561px) and (max-width: 860px) { .portrait { aspect-ratio: 4 / 3; } .text h1 { font-size: calc(clamp(40px, 8vw, 72px) * var(--poster-k)); } .stats { grid-template-columns: repeat(4, 1fr); } }

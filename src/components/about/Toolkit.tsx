@@ -13,7 +13,7 @@ function ToolIcon({ name }: { name: string }) {
 }
 
 /**
- * 3 · Toolkit: H2 "Tools change. The eye doesn't." and 4×2 cards: a use label, the brand icon, the
+ * 3 · Toolkit: H2 "Tools change. The eye doesn't." and 4×3 cards: a use label, the brand icon, the
  * tool name and square discipline tags.
  */
 export function Toolkit({ z }: { z: number }) {

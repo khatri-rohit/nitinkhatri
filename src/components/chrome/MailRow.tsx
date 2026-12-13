@@ -17,13 +17,13 @@ export function MailRow({ email, linkedin }: { email: string; linkedin: string }
 
   return (
     <div className="mailrow">
-      <a className="mail" href={`mailto:${email}`}>
+      <a className="mail" href={`mailto:${email}`} data-agent="email">
         {email}
       </a>
-      <button className="copy mono" type="button" onClick={copy}>
+      <button className="copy mono" type="button" onClick={copy} data-agent="copy">
         Copy email
       </button>
-      <a className="ul" href={linkedin} target="_blank" rel="noreferrer">
+      <a className="ul" href={linkedin} target="_blank" rel="noreferrer" data-agent="linkedin">
         LinkedIn ↗
       </a>
       <span aria-live="polite" className="mono copied">

@@ -1,5 +1,5 @@
 /* 2 · Career: a production schedule of a career (about.html) */
-.path :global(.sheet__body) { gap: 2.6vh; }
+.path :global(.sheet__body) { gap: var(--gap); }
 .head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
 .head h2 { font: 900 var(--fs-h2)/.9 var(--f-head); letter-spacing: -.035em; max-width: 14ch; }
 .head p { max-width: 34ch; color: var(--soft); text-align: right; }
@@ -17,18 +17,26 @@
 .bar.now::after { content: ""; position: absolute; right: -1px; top: -1px; bottom: -1px; width: 6px; background: var(--ac); }
 .bar:hover, .bar.is-on { background: var(--ink); color: var(--paper); }
 .bar.narrow { overflow: visible; } .bar.narrow b { position: absolute; left: calc(100% + 10px); color: var(--ink); }
-.detail { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: baseline; min-height: 3.2em; }
+/* all roles share one cell, so it is always as tall as the longest; the name column matches the chart's first one */
+.details { display: grid; }
+.detail { grid-area: 1 / 1; visibility: hidden; display: grid; grid-template-columns: 18% 1fr auto; gap: 8px 28px; align-items: baseline; align-content: start; }
+.detail.shown { visibility: visible; }
 .detail b { font: 800 var(--fs-lede)/1.1 var(--f-head); }
 .detail p { max-width: 70ch; } .detail strong { font-weight: 600; }
 .detail > span { color: var(--soft); }
 
+/* phones and tablets: the timeline list */
+.story { display: none; }
 @media (max-width: 860px) {
-  .head { grid-template-columns: 1fr; } .head p { text-align: left; }
-  .head h2 { font-size: 13vw; }
-  .chart { grid-template-columns: minmax(0, 1fr); height: auto; flex: none; } .axis { display: none; }
-  .before { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--ink); padding: 16px; }
-  .lanes { padding-top: 0; grid-auto-rows: auto; grid-template-columns: minmax(0, 1fr); }
-  .bar { position: static; margin: 8px 0; width: 100% !important; }
-  .bar.narrow { overflow: hidden; } .bar.narrow b { position: static; color: inherit; }
-  .detail { grid-template-columns: 1fr; }
+  .head { grid-template-columns: 1fr; gap: 14px; } .head p { text-align: left; }
+  .chart, .details, .wide { display: none; }
+  .story { list-style: none; display: block; border-top: 1px solid var(--ink); }
+  .story li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .story b { font: 800 var(--fs-lede)/1.15 var(--f-head); letter-spacing: -.01em; }
+  .story :is(span, p) { color: var(--soft); }
+  .story p { grid-column: 1 / -1; font-size: var(--fs-small); line-height: 1.4; }
+  /* 2022 at the left edge, now at the right; orange is a current role */
+  .track { grid-column: 1 / -1; position: relative; height: 3px; margin-top: 8px; background: var(--rule); }
+  .track i { position: absolute; top: 0; bottom: 0; background: var(--ink); }
+  .track .current { background: var(--ac); }
 }

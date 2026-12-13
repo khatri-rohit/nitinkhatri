@@ -3,7 +3,7 @@ import { PageShell } from "@/components/chrome/PageShell";
 import { WorkCatalogue } from "@/components/work/WorkCatalogue";
 
 export const metadata: Metadata = {
-  title: "Work — Nitin Khatri",
+  title: "Work | Nitin Khatri",
 };
 
 export default function WorkPage() {

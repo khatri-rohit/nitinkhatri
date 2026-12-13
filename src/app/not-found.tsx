@@ -1,28 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/chrome/PageShell";
-import { RunningHead } from "@/components/sheet/RunningHead";
+import { Crosses, RunningHead } from "@/components/sheet/RunningHead";
 import { Sheet } from "@/components/sheet/Sheet";
 import s from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "Not found — Nitin Khatri",
+  title: "Not found | Nitin Khatri",
 };
 
-/** A single v2 sheet in the same system as every page: running head, poster numeral, two ways back. */
+/**
+ * A missing plate: the same sheet system as every page, the numeral out of register
+ * (the inverse of the loader), two ways back, then the shared contact sheet.
+ */
 export default function NotFound() {
   return (
     <PageShell page="other" contactZ={2}>
       <Sheet className={s.sheet} z={1} labelledBy="nf-h">
-        <RunningHead name="Not found" fact="404" />
-        <div className={s.body}>
-          <h1 id="nf-h" className={s.poster}>
-            4<span>0</span>4
+        <RunningHead name="Not found" fact="no plate" />
+        <figure className={s.plate} aria-hidden="true">
+          <span className={s.num}>
+            <span className={s.base}>404</span>
+            <span className={s.ink}>404</span>
+          </span>
+          <Crosses />
+        </figure>
+        <div className={s.text}>
+          <h1 id="nf-h" data-agent="nf-h">
+            This sheet never came off the <em>press.</em>
           </h1>
-          <p className={s.lede}>This sheet never came off the press. The page you asked for isn’t here.</p>
-          <p className={`${s.links} mono`}>
-            <Link href="/">Back home →</Link>
-            <Link href="/work">All work →</Link>
+          <p className={s.lede}>The page you asked for isn’t here.</p>
+          <p className={s.links}>
+            <Link className="cta" href="/" data-agent="home">
+              Back home →
+            </Link>
+            <Link href="/work" data-agent="nav-work">
+              All work →
+            </Link>
           </p>
         </div>
       </Sheet>

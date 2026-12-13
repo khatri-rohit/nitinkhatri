@@ -5,7 +5,7 @@ import { CATS, DISC, catBy } from "@/content/site";
 import s from "./Disciplines.module.css";
 
 /**
- * 4 · Disciplines: six rows (ID, name, description, format tags with counts) on one shared track set.
+ * 4 · Disciplines: seven rows (ID, name, description, format tags with counts) on one shared track set.
  * Each row opens that discipline's sheet on the work page (/work?d=NN).
  */
 export function Disciplines() {

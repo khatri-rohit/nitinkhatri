@@ -10,6 +10,8 @@
   --paper: #f2efe6; --paper-2: #e9e4d6; --ink: #17262a; --soft: #5f6f72; --rule: color-mix(in srgb, var(--ink) 16%, transparent);
   --ac: #e85a1e; --ac-text: #c4470f; /* accent for small text: 4.6:1 on paper */
   --night: #0c0d0c; --g: clamp(18px, 3.4vw, 48px); --e: cubic-bezier(.2,.7,.2,1);
+  /* vertical rhythm, the same on every sheet: --gap between its parts, --gap-lg around a headline and at its foot */
+  --gap: clamp(14px, 2.4vh, 24px); --gap-lg: clamp(22px, 4vh, 40px);
   --shadow: rgba(23,38,42,.22); --mark: var(--ink);
   /* type roles: poster = giant condensed caps · head = headings · text = reading · label = small captions */
   --f-poster: var(--font-archivo), "Archivo", sans-serif; --poster-w: 900; --poster-stretch: 62%; --poster-k: 1; --poster-lh: 1; --poster-shadow: none;
@@ -32,8 +34,17 @@
      ac = one emphasised word per headline, progress and active marks, large text only (3.1:1) ·
      ac-text = accent for anything under 24px (4.6:1) · rule = dividers, never text.                     */
 }
+/* Very large screens: the display sizes grow with the screen, so the reading sizes and gaps step up with them. */
+@media (min-width: 2000px) and (min-height: 1100px) {
+  :root {
+    --g: 72px; --gap: 32px; --gap-lg: 56px;
+    --fs-h3: 52px; --fs-item: 36px; --fs-lede: 30px; --fs-body: 21px; --fs-small: 19px; --fs-label: 14px;
+  }
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--paper); color: var(--ink); font: 400 var(--fs-body)/1.5 var(--f-text); -webkit-font-smoothing: antialiased; }
+/* The agent draws its own cursor (Cursor.module.css); the class is added by script, so no script means the native one. */
+html.agent-cursor, html.agent-cursor * { cursor: none !important; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
@@ -79,9 +90,10 @@ main:focus { outline: none; }
    Every section is one full screen of paper. On desktop a sheet pins at its bottom edge while the next
    slides up over it; the covered sheet eases back (scale .955, up 2vh) under a 22% ink shade, scrubbed
    to the scroll and smoothed by Lenis. Tall sheets scroll normally first, then pin. Driven by lib/sheets. */
-.sheet { position: relative; min-height: 100svh; background: var(--paper); }
+/* --hold: the pause before this sheet rises, set by lib/sheets while the pins are on */
+.sheet { position: relative; margin-top: var(--hold, 0px); min-height: 100svh; background: var(--paper); }
 .sheet + .sheet { box-shadow: 0 -1px 0 var(--rule), 0 -24px 60px -30px var(--shadow); }
-.sheet__body { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 84px var(--g) clamp(22px, 4vh, 40px); transform-origin: 50% 0%; }
+.sheet__body { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 84px var(--g) var(--gap-lg); transform-origin: 50% 0%; }
 .sheet-shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; z-index: 20; }
 .crosses i { position: absolute; width: 14px; height: 14px; pointer-events: none; }
 .crosses i::before, .crosses i::after { content: ""; position: absolute; background: var(--mark); opacity: .6; }
@@ -92,7 +104,7 @@ main:focus { outline: none; }
 
 /* ================= Contact: the same light closing sheet on every page ================= */
 .s-contact .sheet__body { padding-bottom: 0; }
-.contact__top { display: grid; gap: 3vh; margin-top: 4vh; }
+.contact__top { display: grid; gap: var(--gap-lg); margin-top: var(--gap-lg); }
 .s-contact h2 { font: var(--poster-w) calc(min(12.5vw, 19vh) * var(--poster-k))/calc(.8 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; }
 .s-contact h2 span { color: var(--ac); }
 .mailrow { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
@@ -101,16 +113,27 @@ main:focus { outline: none; }
 .copy { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--rule); border-radius: 99px; padding: 0 16px; }
 .copy:hover { border-color: var(--ink); }
 .copied { color: var(--ac-text); }
-.contact__plate { position: relative; flex: 1; min-height: 160px; margin: 4vh calc(var(--g) * -1) 0; overflow: hidden; border-top: 1px solid var(--ink); }
+.contact__plate { position: relative; flex: 1; min-height: 160px; margin: var(--gap-lg) calc(var(--g) * -1) 0; overflow: hidden; border-top: 1px solid var(--ink); }
 .contact__plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .contact__foot { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: 14px var(--g); margin-inline: calc(var(--g) * -1); background: var(--paper); border-top: 1px solid var(--ink); color: var(--soft); }
 .contact__foot a:hover { color: var(--ink); }
 
 @media (max-width: 860px) {
-  .hdr nav .hide-s { display: none; }
+  :root {
+    --g: clamp(14px, 4.8vw, 28px);
+    --fs-h2: clamp(26px, 7.2vw, 40px);
+    --fs-statement: clamp(20px, 5.4vw, 28px);
+    --fs-h3: clamp(17px, 4.6vw, 22px);
+    --fs-item: clamp(16px, 4.2vw, 20px);
+    --fs-lede: clamp(15px, 3.8vw, 18px);
+    --fs-body: 15px;
+    --fs-small: 13px;
+  }
+  .hdr nav { gap: clamp(14px, 4.4vw, 28px); } .hdr .pill { padding: 0 14px; }
   .sheet, .sheet__body { min-height: 0; }
   .sheet__body { padding-top: 76px; padding-bottom: 56px; }
-  .s-contact h2 { font-size: calc(19vw * var(--poster-k)); } .mail { font-size: 20px; }
+  .s-contact h2 { font-size: calc(clamp(32px, 11vw, 64px) * var(--poster-k)); }
+  .mail { font-size: var(--fs-item); }
   .contact__plate { min-height: 220px; flex: none; }
 }
 
@@ -127,7 +150,7 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--f-head); container-type: size;
 }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.media video { width: 100%; height: 100%; display: block; }
+.media video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .art__ph {
   position: absolute; right: 8px; bottom: 6px; z-index: 5;
   font: 500 9px/1 var(--f-label); letter-spacing: .12em; text-transform: uppercase;
@@ -232,6 +255,10 @@ html.lenis, html.lenis body { height: auto; }
 .binary__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease; }
 .binary__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
 .binary.is-live .binary__still { opacity: 0; }
+/* the scan line, with a small playhead on top */
+.binary__scan { position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; background: rgb(232 90 30 / .85); pointer-events: none; transform: translateX(-9999px); }
+.binary__scan::before { content: ""; position: absolute; left: -6px; top: 0; border: 6.75px solid transparent; border-top: 9px solid rgb(232 90 30 / .85); border-bottom: 0; }
+.binary:not(.is-live) :is(.binary__canvas, .binary__scan) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .binary__canvas { display: none; }
   .binary .binary__still { opacity: 1; }

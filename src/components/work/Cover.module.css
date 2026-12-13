@@ -1,13 +1,13 @@
 /* Cover: a printed catalogue's title page + contents (work.html) */
-.sheetCover :global(.sheet__body) { gap: clamp(14px, 2.4vh, 32px); }
+.sheetCover :global(.sheet__body) { gap: var(--gap); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; }
 
 .contents { border-top: 1px solid var(--ink); padding-top: 12px; }
 .contents__head { display: flex; justify-content: space-between; margin-bottom: 6px; }
 .contents__head span:first-child { color: var(--ink); }
-.toc { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--g); }
+.toc { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--g); }
 .toc li { border-top: 1px solid var(--rule); }
-.toc li:nth-child(-n+3) { border-top: 0; }
+.toc li:nth-child(-n+4) { border-top: 0; }
 .toc a, .toc .off { display: grid; grid-template-columns: 2.4em auto 1fr auto; align-items: baseline; padding: 8px 0 7px; }
 .toc .n { color: var(--ac-text); }
 .toc .nm { font: 500 var(--fs-lede)/1.15 var(--f-text); letter-spacing: -.01em; text-transform: none; }
@@ -17,7 +17,7 @@
 .toc a:hover .nm, .toc a:focus-visible .nm { color: var(--ac-text); }
 .toc .off { opacity: .32; }
 
-@media (max-width: 1100px) { .toc { grid-template-columns: repeat(2, 1fr); } .toc li:nth-child(3) { border-top: 1px solid var(--rule); } }
+@media (max-width: 1100px) { .toc { grid-template-columns: repeat(2, 1fr); } .toc li:nth-child(n+3) { border-top: 1px solid var(--rule); } }
 @media (max-width: 860px) {
   .toc { grid-template-columns: 1fr; } .toc li:nth-child(2) { border-top: 1px solid var(--rule); }
 }

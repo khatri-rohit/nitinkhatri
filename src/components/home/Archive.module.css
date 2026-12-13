@@ -1,11 +1,11 @@
 /* 5 · Archive: the headline, then two filmstrips that fill the rest of the sheet, running left and
    right, edge to edge. They never stop. (index.html) */
-.archive :global(.sheet__body) { padding-inline: 0; gap: clamp(14px, 2.4vh, 24px); }
+.archive :global(.sheet__body) { padding-inline: 0; gap: var(--gap); }
 .archive :global(.eyebrow) { padding-inline: var(--g); }
 .head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding-inline: var(--g); }
 .head p { font: 400 var(--fs-statement)/1.02 var(--f-text); letter-spacing: -.04em; max-width: 21ch; }
 .head p b { font-weight: 500; color: var(--ac); }
-.strips { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 1.6vh; min-height: 0; overflow: hidden; }
+.strips { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; overflow: hidden; }
 .strip { display: flex; gap: 14px; width: max-content; height: 100%; animation: strip 80s linear infinite; }
 .strip.rev { animation-direction: reverse; animation-duration: 95s; }
 .strip a { position: relative; height: 100%; display: block; overflow: hidden; flex: none; }
@@ -17,7 +17,7 @@
 @keyframes strip { to { transform: translateX(-50%); } }
 
 @media (max-width: 860px) {
-  .head { grid-template-columns: 1fr; } .head p { font-size: 30px; }
+  .head { grid-template-columns: 1fr; }
   .strips { height: 52vh; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }

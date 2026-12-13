@@ -29,28 +29,31 @@ export type ArtKind =
 export type Palette = readonly [string, string, string];
 
 /** Short discipline names, in order: the Selected work filters. */
-export const DISCIPLINES = ["Social", "Print", "Branding", "Campaign", "Motion", "Exhibition"] as const;
+export const DISCIPLINES = ["Social", "Print", "Branding", "Campaign", "Motion", "3D & CGI", "Exhibition"] as const;
 export type DisciplineShort = (typeof DISCIPLINES)[number];
 
 export type FormatSlug = keyof typeof WORK;
 
 export type Discipline = {
-  /** Zero-padded ID, 01–06. */
+  /** Zero-padded ID, 01–07. */
   n: string;
   short: DisciplineShort;
   name: string;
+  /** Two things at most, for the work page's contents: it must fit one line. */
+  note: string;
   desc: string;
   cats: FormatSlug[];
 };
 
-/** The six disciplines, each owning the formats filed under it. */
+/** The seven disciplines, each owning the formats filed under it. */
 export const DISC: Discipline[] = [
-  { n: "01", short: "Social", name: "Social media design", desc: "Match-day feeds, festive calendars and brand pages, made at volume.", cats: ["matchday", "brand-posts", "bigwater-feed", "jewellery"] },
-  { n: "02", short: "Print", name: "Flyers & print", desc: "Travel offers and academy launches, set for the feed and the noticeboard.", cats: ["travel", "academy"] },
-  { n: "03", short: "Branding", name: "Brand identity", desc: "Identity systems, packaging, labels and the merch a brand gets printed on.", cats: ["dhaaga", "taal", "packaging", "merch"] },
-  { n: "04", short: "Campaign", name: "Campaigns & ads", desc: "Static and video ads for fintech, fantasy sport and clean water, plus the thumbnails that sell them.", cats: ["ads", "contest-ads", "video-ads", "thumbnails"] },
-  { n: "05", short: "Motion", name: "Motion & video", desc: "Explainers, launch teasers, festive films, invitations and edits.", cats: ["explainers", "social-motion", "invitations", "edits"] },
-  { n: "06", short: "Exhibition", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
+  { n: "01", short: "Social", note: "Feeds & posts", name: "Social media design", desc: "Match-day feeds, festive calendars and brand pages, made at volume.", cats: ["matchday", "brand-posts", "bigwater-feed", "jewellery"] },
+  { n: "02", short: "Print", note: "Travel & sports flyers", name: "Flyers & print", desc: "Travel offers and academy launches, set for the feed and the noticeboard.", cats: ["travel", "academy"] },
+  { n: "03", short: "Branding", note: "Identity & packaging", name: "Brand identity", desc: "Identity systems, packaging, labels and the merch a brand gets printed on.", cats: ["dhaaga", "taal", "packaging", "merch"] },
+  { n: "04", short: "Campaign", note: "Ads & thumbnails", name: "Campaigns & ads", desc: "Static and video ads for fintech, fantasy sport and clean water, plus the thumbnails that sell them.", cats: ["ads", "contest-ads", "video-ads", "thumbnails"] },
+  { n: "05", short: "Motion", note: "Explainers & invites", name: "Motion & video", desc: "Explainers, launch teasers, festive films, invitations and edits.", cats: ["explainers", "social-motion", "invitations", "edits"] },
+  { n: "06", short: "3D & CGI", note: "CGI ads & product films", name: "3D & CGI", desc: "Impossible outdoor ads, product films, logo reveals and full 3D scenes.", cats: ["cgi-ads", "product-3d", "scenes-3d"] },
+  { n: "07", short: "Exhibition", note: "Booths & expos", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
 ];
 
 export type Format = {
@@ -85,6 +88,9 @@ export const CATS: Format[] = [
   fmt("social-motion", "Social & festive motion", "9 / 16", true),
   fmt("invitations", "Invitation videos", "16 / 9", true),
   fmt("edits", "Edits", "16 / 9", true),
+  fmt("cgi-ads", "CGI ads", "9 / 16", true),
+  fmt("product-3d", "Product films & logos", "16 / 9", true),
+  fmt("scenes-3d", "3D scenes", "64 / 27", true),
   fmt("booths", "Booths & structures", "16 / 9"),
   fmt("expo-posts", "Expo announcements", "1 / 1"),
   fmt("event-films", "Event films", "16 / 9", true),
@@ -96,22 +102,26 @@ export type Project = {
   client: string;
   year: string;
   d: DisciplineShort[];
-  /** The piece that stands for the project in previews. */
+  /** Where the project starts on the work page: a format, or one piece in it ("academy-7" is the 7th academy flyer). */
+  at: FormatSlug | `${FormatSlug}-${number}`;
+  /** The piece that stands for the project in previews: one a visitor also sees on arriving at `at`. */
   cover: Piece;
 };
 
-/** Selected work: the projects that will get case studies. */
+/** Selected work: each project opens its own place on the work page. */
 export const PROJECTS: Project[] = [
-  { slug: "fynxt-explainers", title: "Product explainers & ads", client: "FYNXT", year: "2025", d: ["Motion", "Campaign"], cover: WORK.ads[4] },
-  { slug: "fynxt-expo", title: "Expo booths & announcements", client: "FYNXT", year: "2026", d: ["Exhibition"], cover: WORK.booths[0] },
-  { slug: "vision11-campaign", title: "Match-day feeds & app campaign", client: "Vision11", year: "2023", d: ["Social", "Campaign"], cover: WORK.thumbnails[2] },
-  { slug: "satguru-travel", title: "Travel flyers & company film", client: "Satguru Travel × Qatar Airways", year: "2023", d: ["Print", "Motion"], cover: WORK.travel[0] },
-  { slug: "super-kings-academy", title: "Academy launch in Qatar", client: "Super Kings Academy", year: "2026", d: ["Print", "Social"], cover: WORK.academy[0] },
-  { slug: "soccer-schools-qatar", title: "Camps & season campaigns", client: "Soccer Schools Qatar", year: "2026", d: ["Print"], cover: WORK.academy[8] },
-  { slug: "dhaaga", title: "Brand book & campaign", client: "Dhaaga", year: "", d: ["Branding", "Campaign"], cover: WORK.dhaaga[0] },
-  { slug: "taal", title: "Festival identity & posters", client: "Taal", year: "", d: ["Branding"], cover: WORK.taal[0] },
-  { slug: "bigwater", title: "Clean-water campaign", client: "BigWaterProtocol", year: "", d: ["Campaign", "Social"], cover: WORK["bigwater-feed"][3] },
-  { slug: "colorcaratiers", title: "Jewellery feed", client: "ColorCaratiers", year: "", d: ["Social"], cover: WORK.jewellery[1] },
+  { slug: "cgi-ads", title: "CGI ads in real locations", client: "German TMT × FYNXT × Om Yash Projects", year: "", d: ["3D & CGI", "Campaign"], at: "cgi-ads", cover: WORK["cgi-ads"][0] },
+  { slug: "product-3d", title: "3D product films & logo reveals", client: "Malhaar", year: "", d: ["3D & CGI"], at: "product-3d", cover: WORK["product-3d"][0] },
+  { slug: "fynxt-explainers", title: "Product explainers & ads", client: "FYNXT", year: "2025", d: ["Motion", "Campaign"], at: "explainers", cover: WORK.explainers[0] },
+  { slug: "fynxt-expo", title: "Expo booths & announcements", client: "FYNXT", year: "2026", d: ["Exhibition"], at: "booths", cover: WORK.booths[0] },
+  { slug: "vision11-campaign", title: "Match-day feeds & app campaign", client: "Vision11", year: "2023", d: ["Social", "Campaign"], at: "matchday", cover: WORK.matchday[0] },
+  { slug: "satguru-travel", title: "Travel flyers & company film", client: "Satguru Travel × Qatar Airways", year: "2023", d: ["Print", "Motion"], at: "travel", cover: WORK.travel[0] },
+  { slug: "super-kings-academy", title: "Academy launch in Qatar", client: "Super Kings Academy", year: "2026", d: ["Print", "Social"], at: "academy", cover: WORK.academy[0] },
+  { slug: "soccer-schools-qatar", title: "Camps & season campaigns", client: "Soccer Schools Qatar", year: "2026", d: ["Print"], at: "academy-7", cover: WORK.academy[8] },
+  { slug: "dhaaga", title: "Brand book & campaign", client: "Dhaaga", year: "", d: ["Branding", "Campaign"], at: "dhaaga", cover: WORK.dhaaga[0] },
+  { slug: "taal", title: "Festival identity & posters", client: "Taal", year: "", d: ["Branding"], at: "taal", cover: WORK.taal[0] },
+  { slug: "bigwater", title: "Clean-water campaign", client: "BigWaterProtocol", year: "", d: ["Campaign", "Social"], at: "bigwater-feed", cover: WORK["bigwater-feed"][3] },
+  { slug: "colorcaratiers", title: "Jewellery feed", client: "ColorCaratiers", year: "", d: ["Social"], at: "jewellery", cover: WORK.jewellery[1] },
 ];
 
 /** The hero showreel's stand-in frames: placeholders until the real reel video arrives. Leave as is. */
@@ -126,7 +136,7 @@ export const SHOWREEL: { slug: string; title: string; client: string; art: ArtKi
   { slug: "gamebol-trailer", title: "Launch trailer", client: "Gamebol", art: "film", c: ["#0a0a0a", "#7cf0c8", "#f5f5f5"] },
 ];
 
-/** Brands & companies: freelance clients only (FYNXT, Satguru, Credo and Togwe were employers, so they stay off the wall). Spellings still to confirm: "Sachi Stell", "Germen TMT", "Bhikkilal's" (§ 8.4). */
+/** Brands & companies: freelance clients only (FYNXT, Satguru, Credo and Togwe were employers, so they stay off the wall). Spellings still to confirm: "Sachi Stell", "Bhikkilal's" (§ 8.4). */
 export const CLIENTS = [
   "Vision11",
   "Qatar Airways",
@@ -144,7 +154,7 @@ export const CLIENTS = [
   "Gamebol",
   "FUN88",
   "Bravia Hotel Group",
-  "Germen TMT",
+  "German TMT",
   "Sachi Stell",
   "Hypace Studio",
   "Bhikkilal's",
@@ -185,7 +195,7 @@ export const CAREER: Role[] = [
     from: 2025.08,
     to: 2026.95,
     now: true,
-    years: "Feb 2025 — now",
+    years: "Feb 2025 to now",
     text: "Product explainers, launch visuals and brand campaigns for a fintech audience, plus booth graphics and event collateral for the exhibition floor.",
   },
   {
@@ -193,7 +203,7 @@ export const CAREER: Role[] = [
     title: "Senior Graphic Designer & Motion Artist",
     from: 2023.0,
     to: 2025.08,
-    years: "2023 — 2025",
+    years: "2023 to 2025",
     text: "Joined as a graphic designer and moved into motion. Digital campaigns, animated graphics and video edits for gaming and sports brands.",
   },
   {
@@ -201,7 +211,7 @@ export const CAREER: Role[] = [
     title: "Graphic Designer",
     from: 2022.35,
     to: 2023.0,
-    years: "2022 — 2023",
+    years: "2022 to 2023",
     text: "Travel brochures and itineraries, campaign visuals, and branding for events.",
   },
   {
@@ -209,7 +219,7 @@ export const CAREER: Role[] = [
     title: "Video Production Manager",
     from: 2022.08,
     to: 2022.4,
-    years: "Feb — May 2022",
+    years: "Feb to May 2022",
     text: "3D product films, from scripting and animation through sound design and the final edit.",
   },
   {
@@ -218,7 +228,7 @@ export const CAREER: Role[] = [
     from: 2022.0,
     to: 2026.95,
     now: true,
-    years: "2022 — now",
+    years: "2022 to now",
     text: "His own studio for branding and motion, plus freelance work for Zeebu, BigWaterProtocol and ABC Conclave.",
   },
 ];
@@ -228,11 +238,15 @@ export type Tool = { name: string; use: string; disciplines: DisciplineShort[] }
 /** The toolkit: the software, and the disciplines each one serves. */
 export const TOOLS: Tool[] = [
   { name: "Photoshop", use: "Image editing", disciplines: ["Social", "Print"] },
+  { name: "Lightroom", use: "Photo grading", disciplines: ["Social", "Print"] },
   { name: "Illustrator", use: "Vector graphics", disciplines: ["Branding", "Print"] },
+  { name: "InDesign", use: "Page layout", disciplines: ["Print", "Branding"] },
   { name: "Figma", use: "UI and UX", disciplines: ["Social", "Exhibition"] },
   { name: "After Effects", use: "Motion graphics", disciplines: ["Motion", "Campaign"] },
   { name: "Premiere Pro", use: "Video editing", disciplines: ["Motion"] },
-  { name: "Blender", use: "3D and CGI", disciplines: ["Motion", "Exhibition"] },
+  { name: "Vegas Pro", use: "Video editing", disciplines: ["Motion"] },
+  { name: "Audition", use: "Sound editing", disciplines: ["Motion"] },
+  { name: "Blender", use: "3D and CGI", disciplines: ["3D & CGI", "Exhibition"] },
   { name: "AutoCAD", use: "Technical drawing", disciplines: ["Exhibition"] },
   { name: "Midjourney", use: "Concept exploration", disciplines: ["Campaign"] },
 ];

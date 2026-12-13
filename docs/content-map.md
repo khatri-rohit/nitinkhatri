@@ -6,7 +6,7 @@ This is all the work there is. The structure below is shaped around it, not the 
 
 **Out of scope:** the homepage hero banner video stays exactly as it is.
 
-> **Status (review build, 2026-12-10):** wired with raw files from `public/assets-src/`.
+> **Status (review build, 2026-12-10):** first wired with raw files; since 2026-12-14 the site uses compressed copies in `public/work/`, made by `scripts/compress-media.mjs`.
 > The source of truth is now `src/content/work.ts` (190 pieces, 24 formats; the formats in
 > `src/content/site.ts`). Edit those to reorder, swap or drop pieces. The tables below are the
 > original plan. On 2026-12-13 a second Drive folder ("3D Video Animation", 14 videos) brought back

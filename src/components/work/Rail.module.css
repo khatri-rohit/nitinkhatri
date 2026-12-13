@@ -14,4 +14,6 @@
   .rail { left: 10px; right: 10px; bottom: 10px; translate: 0 calc(100% + 24px); max-width: none; } .rail.on { translate: 0 0; }
   .rail ol { flex: 1; min-width: 0; }
 }
+/* phones: numbers only; the name does not fit beside the toggle */
+@media (max-width: 560px) { .rail a[aria-current] .nm { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rail { transition: none; } }

@@ -1,5 +1,5 @@
 /* 1 · Reel: the full screen is the showreel (index.html). Night is the only dark area; it is the video. */
-.reel :global(.sheet__body) { padding: 0; height: 100svh; min-height: 560px; background: var(--night); color: var(--paper); overflow: hidden; gap: clamp(14px, 2.4vh, 24px); }
+.reel :global(.sheet__body) { padding: 0; height: 100svh; min-height: 560px; background: var(--night); color: var(--paper); overflow: hidden; gap: var(--gap); }
 .frames { position: absolute; inset: 0; }
 .frames > div { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
 .frames > div.on { opacity: 1; }

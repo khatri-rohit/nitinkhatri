@@ -1,5 +1,5 @@
 /* Cover: a printed catalogue's title page + contents (work.html) */
-.sheetCover :global(.sheet__body) { gap: clamp(14px, 2.4vh, 32px); }
+.sheetCover :global(.sheet__body) { gap: var(--gap); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; }
 
 .contents { border-top: 1px solid var(--ink); padding-top: 12px; }

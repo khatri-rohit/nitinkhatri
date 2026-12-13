@@ -1,5 +1,5 @@
 /* 3 · Selected work: the case-study index (index.html) */
-.work :global(.sheet__body) { gap: clamp(14px, 2.4vh, 24px); }
+.work :global(.sheet__body) { gap: var(--gap); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; padding-block: 12px; border-top: 1px solid var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .chips button { position: relative; padding: 4px 0; color: var(--soft); }
@@ -35,7 +35,9 @@
 
 @media (max-width: 860px) {
   .row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 0; }
-  .row__d { display: none; } .row__title { grid-column: 1; } .row__y { grid-row: 1; grid-column: 2; }
-  .row__thumb { display: block; grid-column: 1 / -1; position: relative; aspect-ratio: 16/9; margin-top: 10px; overflow: hidden; }
+  .row__d { display: none; } .row__title { grid-column: 1; } .row__y { grid-column: 2; }
+  .row__thumb { display: block; grid-column: 1 / -1; position: relative; aspect-ratio: 16/9; margin-bottom: 8px; overflow: hidden; }
   .list.is-grid { grid-template-columns: 1fr; }
 }
+/* tablets: two projects a row */
+@media (min-width: 561px) and (max-width: 860px) { .list, .list.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; } }

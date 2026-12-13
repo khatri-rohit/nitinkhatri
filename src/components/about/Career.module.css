@@ -1,5 +1,5 @@
 /* 2 · Career: a production schedule of a career (about.html) */
-.path :global(.sheet__body) { gap: 2.6vh; }
+.path :global(.sheet__body) { gap: var(--gap); }
 .head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
 .head h2 { font: 900 var(--fs-h2)/.9 var(--f-head); letter-spacing: -.035em; max-width: 14ch; }
 .head p { max-width: 34ch; color: var(--soft); text-align: right; }
@@ -32,3 +32,4 @@
   .bar.narrow { overflow: hidden; } .bar.narrow b { position: static; color: inherit; }
   .detail { grid-template-columns: 1fr; }
 }
+@media (min-width: 561px) and (max-width: 860px) { .head h2 { font-size: 9vw; } }

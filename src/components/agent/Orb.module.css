@@ -29,3 +29,5 @@
 @media (prefers-reduced-motion: reduce) {
   .orb, .bubble { transition: none; }
 }
+/* phones: smaller, so it covers less of the text */
+@media (max-width: 560px) { .orb { --size: 60px; } }

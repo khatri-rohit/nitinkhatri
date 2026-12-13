@@ -39,19 +39,21 @@ export type Discipline = {
   n: string;
   short: DisciplineShort;
   name: string;
+  /** Two things at most, for the work page's contents: it must fit one line. */
+  note: string;
   desc: string;
   cats: FormatSlug[];
 };
 
 /** The seven disciplines, each owning the formats filed under it. */
 export const DISC: Discipline[] = [
-  { n: "01", short: "Social", name: "Social media design", desc: "Match-day feeds, festive calendars and brand pages, made at volume.", cats: ["matchday", "brand-posts", "bigwater-feed", "jewellery"] },
-  { n: "02", short: "Print", name: "Flyers & print", desc: "Travel offers and academy launches, set for the feed and the noticeboard.", cats: ["travel", "academy"] },
-  { n: "03", short: "Branding", name: "Brand identity", desc: "Identity systems, packaging, labels and the merch a brand gets printed on.", cats: ["dhaaga", "taal", "packaging", "merch"] },
-  { n: "04", short: "Campaign", name: "Campaigns & ads", desc: "Static and video ads for fintech, fantasy sport and clean water, plus the thumbnails that sell them.", cats: ["ads", "contest-ads", "video-ads", "thumbnails"] },
-  { n: "05", short: "Motion", name: "Motion & video", desc: "Explainers, launch teasers, festive films, invitations and edits.", cats: ["explainers", "social-motion", "invitations", "edits"] },
-  { n: "06", short: "3D & CGI", name: "3D & CGI", desc: "Impossible outdoor ads, product films, logo reveals and full 3D scenes.", cats: ["cgi-ads", "product-3d", "scenes-3d"] },
-  { n: "07", short: "Exhibition", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
+  { n: "01", short: "Social", note: "Feeds & posts", name: "Social media design", desc: "Match-day feeds, festive calendars and brand pages, made at volume.", cats: ["matchday", "brand-posts", "bigwater-feed", "jewellery"] },
+  { n: "02", short: "Print", note: "Travel & sports flyers", name: "Flyers & print", desc: "Travel offers and academy launches, set for the feed and the noticeboard.", cats: ["travel", "academy"] },
+  { n: "03", short: "Branding", note: "Identity & packaging", name: "Brand identity", desc: "Identity systems, packaging, labels and the merch a brand gets printed on.", cats: ["dhaaga", "taal", "packaging", "merch"] },
+  { n: "04", short: "Campaign", note: "Ads & thumbnails", name: "Campaigns & ads", desc: "Static and video ads for fintech, fantasy sport and clean water, plus the thumbnails that sell them.", cats: ["ads", "contest-ads", "video-ads", "thumbnails"] },
+  { n: "05", short: "Motion", note: "Explainers & invites", name: "Motion & video", desc: "Explainers, launch teasers, festive films, invitations and edits.", cats: ["explainers", "social-motion", "invitations", "edits"] },
+  { n: "06", short: "3D & CGI", note: "CGI ads & product films", name: "3D & CGI", desc: "Impossible outdoor ads, product films, logo reveals and full 3D scenes.", cats: ["cgi-ads", "product-3d", "scenes-3d"] },
+  { n: "07", short: "Exhibition", note: "Booths & expos", name: "Exhibition & events", desc: "Booths, expo announcements and the films from the floor.", cats: ["booths", "expo-posts", "event-films"] },
 ];
 
 export type Format = {

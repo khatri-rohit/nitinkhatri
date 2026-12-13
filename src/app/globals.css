@@ -119,7 +119,7 @@ main:focus { outline: none; }
 .contact__foot a:hover { color: var(--ink); }
 
 @media (max-width: 860px) {
-  .hdr nav .hide-s { display: none; }
+  .hdr nav { gap: clamp(14px, 4.4vw, 28px); } .hdr .pill { padding: 0 14px; }
   .sheet, .sheet__body { min-height: 0; }
   .sheet__body { padding-top: 76px; padding-bottom: 56px; }
   .s-contact h2 { font-size: calc(13.8vw * var(--poster-k)); } .mail { font-size: 20px; }
@@ -244,6 +244,10 @@ html.lenis, html.lenis body { height: auto; }
 .binary__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease; }
 .binary__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
 .binary.is-live .binary__still { opacity: 0; }
+/* the scan line, with a small playhead on top */
+.binary__scan { position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; background: rgb(232 90 30 / .85); pointer-events: none; transform: translateX(-9999px); }
+.binary__scan::before { content: ""; position: absolute; left: -6px; top: 0; border: 6.75px solid transparent; border-top: 9px solid rgb(232 90 30 / .85); border-bottom: 0; }
+.binary:not(.is-live) :is(.binary__canvas, .binary__scan) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .binary__canvas { display: none; }
   .binary .binary__still { opacity: 1; }

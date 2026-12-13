@@ -50,7 +50,6 @@ export function Header({ page }: { page: PageKey }) {
         </Link>
         <Link
           href="/about"
-          className="hide-s"
           aria-current={page === "about" ? "page" : undefined}
           data-agent="nav-about"
         >

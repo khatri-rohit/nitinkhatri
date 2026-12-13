@@ -27,9 +27,11 @@ const BOTTOM = weave(STILL_RUN.filter((_, i) => i % 2 === 1).slice(0, 14), BOTTO
 
 /** One frame of a filmstrip; it opens that format on the work page. */
 function Tile({ p, c }: Item) {
+  // A tile is as wide as its shape times a row's height (about a third of the screen): ask for that and no more.
+  const [rw, rh] = c.ratio.split("/").map(parseFloat);
   return (
     <Link href={`/work?c=${c.slug}`} style={{ aspectRatio: c.ratio }} tabIndex={-1}>
-      <Media p={p} ratio={c.ratio} sizes="(max-width: 860px) 50vw, 30vw" auto />
+      <Media p={p} ratio={c.ratio} sizes={`${Math.ceil((rw / rh) * 34)}vh`} auto />
       <span>{c.name}</span>
     </Link>
   );

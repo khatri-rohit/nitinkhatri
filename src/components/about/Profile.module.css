@@ -14,12 +14,14 @@
 .stats div { padding: 12px 12px 0 0; }
 .stats b { display: block; font: 900 min(4.2vw, 6.6vh)/1 var(--f-head); letter-spacing: -.03em; }
 
-/* desktop: "childhood." always has its own line, and the copy is set flush to its right edge. 4.42 is that
-   word's width in the poster face, in ems, so the two edges move together at every size. */
+/* desktop: "childhood." always has its own line and the copy runs to its right edge. 4.44 is that word's width
+   in the poster face, in ems. The copy is sized from the title too, so it breaks in the same places at every
+   size: the lede's two lines are 31.2 and 30.4 ems long, so at a 32nd of the width both reach the edge. */
 @media (min-width: 861px) {
   .text h1 em { display: block; }
-  .copy { max-width: calc(var(--title) * 4.42); }
-  .copy .lede { max-width: none; text-align: justify; }
+  .copy { --w: calc(var(--title) * 4.44); max-width: var(--w); }
+  .copy .lede { max-width: none; font-size: max(17px, calc(var(--w) / 31.6)); text-wrap: balance; }
+  .copy .lede + .lede { font-size: max(15px, calc(var(--w) / 39)); text-wrap: pretty; }
 }
 
 @media (max-width: 860px) {

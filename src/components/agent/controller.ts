@@ -1,16 +1,47 @@
+import gsap from "gsap";
 import { AGENT_LINES } from "@/content/agent";
+import { createHearts } from "./hearts";
+import { createGlass } from "./orb-shader";
 
-/** Hold the pointer this still, for this long, on a `data-agent` element and the orb answers. */
+/** Hold the pointer this still, for this long, on a `data-agent` element and the orb says a line. */
 const HOLD_PX = 6;
 const HOLD_MS = 600;
-const SAY_MS = 4000;
-const TRAVEL_MS = 650;
-const EDGE = 8;
+const SAY_S = 4;
+/** Seconds the orb hovers in one place before it drifts to the next. */
+const DWELL_S = [3.5, 6.5] as const;
+/** Room kept between the orb and the edges of the window: enough for the hover and its shadow. */
+const EDGE = 28;
+/** Speed, in px/s, at which the squash and the colour wash are at their strongest. */
+const FULL_SPEED = 520;
 
 type Point = { x: number; y: number };
 
 const between = (a: number, b: number) => a + Math.random() * (b - a);
-const cancel = (...ids: number[]) => ids.forEach((id) => window.clearTimeout(id));
+const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+/** How far to close a gap this frame, at any frame rate. `tau`: seconds to close about two thirds. */
+const ease = (dt: number, tau: number) => 1 - Math.exp(-dt / tau);
+
+/** One axis of the orb's path: a lead glides to the goal and the body follows it, critically damped. */
+function createAxis(start: number, smooth: number) {
+  const axis = { goal: start, lead: start, at: start, v: 0 };
+  return {
+    axis,
+    step(dt: number) {
+      axis.lead += (axis.goal - axis.lead) * ease(dt, 0.55);
+      const omega = 2 / smooth;
+      const x = omega * dt;
+      const decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+      const gap = axis.at - axis.lead;
+      const temp = (axis.v + omega * gap) * dt;
+      axis.v = (axis.v - omega * temp) * decay;
+      axis.at = axis.lead + (gap + temp) * decay;
+    },
+    jump(to: number) {
+      axis.goal = axis.lead = axis.at = to;
+      axis.v = 0;
+    },
+  };
+}
 
 /** The last line said per key, so the orb never repeats itself back to back. */
 const said = new Map<string, string>();
@@ -22,147 +53,207 @@ function lineFor(key: string): string {
   return line;
 }
 
-/**
- * Wires the orb and the cursor to the pointer. The orb never follows it: when the pointer is held on
- * an element with `data-agent`, the orb travels there and says one line; otherwise it roams the edges
- * of the viewport. `still` (reduced motion) keeps it where it starts, with no bob, blink or roaming.
- */
-export function startAgent(orb: HTMLElement, cursor: HTMLElement, still: boolean): () => void {
-  const size = orb.offsetWidth;
-  const look = size * 0.09;
-  const html = document.documentElement;
-  const bubble = orb.querySelector<HTMLElement>("[data-bubble]");
-  const ball = orb.querySelector<HTMLElement>("[data-ball]");
+/** How dark the page is at a point, 0..1: the first opaque background under it, pictures count as dark. */
+function darknessAt(x: number, y: number): number {
+  for (let el = document.elementFromPoint(x, y); el; el = el.parentElement) {
+    if (el.matches("img, video, canvas:not(.binary__canvas)")) return 0.7;
+    const color = getComputedStyle(el).backgroundColor;
+    const [r, g, b, a = 1] = (color.match(/[\d.]+(?:e-?\d+)?/g) ?? []).map(Number);
+    if (b === undefined || a < 0.5) continue;
+    const unit = color.startsWith("rgb") ? 255 : 1;
+    return clamp(1 - (0.2126 * r + 0.7152 * g + 0.0722 * b) / unit, 0, 1);
+  }
+  return 0;
+}
 
-  let pos: Point = { x: 0, y: 0 };
+/**
+ * Runs the orb and the cursor. One loop on the GSAP ticker owns everything that moves on the orb, so
+ * nothing ever restarts or fights: it hovers, drifts between random places near the edges, changes colour
+ * with its speed, its place and what it is over, and looks at the pointer. It never goes to the pointer.
+ * A click anywhere makes it throw a heart there. Holding the pointer on a `data-agent` element makes it
+ * say a line from where it is. `still` (reduced motion) keeps it in one place, without hover or flight.
+ */
+export function startAgent(root: HTMLElement, cursor: HTMLElement, still: boolean): () => void {
+  const part = (name: string) => {
+    const el = root.querySelector<HTMLElement>(`[data-${name}]`);
+    if (!el) throw new Error(`The orb has no [data-${name}]`);
+    return el;
+  };
+  const orb = part("orb");
+  const float = part("float");
+  const shadow = part("shadow");
+  const ball = part("ball");
+  const eyes = part("eyes");
+  const bubble = part("bubble");
+  const hearts = createHearts(part("hearts"), still);
+  const html = document.documentElement;
+  const size = orb.offsetWidth;
+
+  const canvas = ball.querySelector("canvas");
+  const glass = canvas && createGlass(canvas, () => ball.removeAttribute("data-gl"));
+  glass?.resize(size);
+  ball.toggleAttribute("data-gl", Boolean(glass));
+
+  const inX = (x: number) => clamp(x, EDGE, Math.max(EDGE, window.innerWidth - size - EDGE));
+  const inY = (y: number) => clamp(y, EDGE, Math.max(EDGE, window.innerHeight - size * 1.4 - EDGE));
+
+  // Different speeds on each axis bend the path into a curve.
+  const ax = createAxis(inX(window.innerWidth * 0.78), 0.75);
+  const ay = createAxis(inY(window.innerHeight * 0.66), 1.05);
+  const { axis: X } = ax;
+  const { axis: Y } = ay;
+
+  let time = 0;
+  let moveAt = between(1.5, 3);
+  let blinkAt = between(2, 4);
+  let toneAt = 0;
+  let quietAt = 0;
+  let speaking = false;
+
+  let energy = 0;
+  let phase = 0.9;
+  let dark = darknessAt(X.at + size / 2, Y.at + size / 2);
+  let darkGoal = dark;
+  let lookX = 0;
+  let lookY = 0;
+  let puff = 0; // the small swell when it throws a heart
+  let puffV = 0;
+
   let pointer: Point | null = null;
   let rest: Point | null = null;
   let target: Element | null = null;
-  let speaking = false;
   let hold = 0;
-  let silence = 0;
-  let roam = 0;
-  let blink = 0;
-  let squash = 0;
 
-  const inside = (p: Point): Point => ({
-    x: Math.min(Math.max(p.x, EDGE), window.innerWidth - size - EDGE),
-    y: Math.min(Math.max(p.y, EDGE), window.innerHeight - size - EDGE),
-  });
-
-  const travel = (p: Point) => {
-    pos = inside(p);
-    orb.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-    if (still) return;
-    window.clearTimeout(squash);
-    ball?.removeAttribute("data-travel");
-    void ball?.offsetWidth; // read the layout so the squash animation starts again
-    ball?.setAttribute("data-travel", "");
-    squash = window.setTimeout(() => ball?.removeAttribute("data-travel"), TRAVEL_MS);
-  };
-
-  const scheduleRoam = () => {
-    window.clearTimeout(roam);
-    if (still) return;
-    roam = window.setTimeout(() => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const x = w * 0.12;
-      const y = h * 0.12;
-      const midX = (w - size) / 2;
-      const midY = (h - size) / 2;
-      const edges: Point[] = [
-        { x, y },
-        { x: w - x - size, y },
-        { x, y: h - y - size },
-        { x: w - x - size, y: h - y - size },
-        { x: midX, y },
-        { x, y: midY },
-        { x: w - x - size, y: midY },
-        { x: midX, y: h - y - size },
-      ];
-      const from = pointer ?? pos;
-      const far = edges.filter(
-        (a) =>
-          Math.hypot(a.x - from.x, a.y - from.y) > size * 2 && Math.hypot(a.x - pos.x, a.y - pos.y) > size,
-      );
-      const next = far[Math.floor(Math.random() * far.length)];
-      if (next && !speaking) travel(next);
-      scheduleRoam();
-    }, between(6000, 10000));
-  };
-
-  const scheduleBlink = () => {
-    window.clearTimeout(blink);
-    if (still) return;
-    blink = window.setTimeout(() => {
-      orb.setAttribute("data-blink", "");
-      window.setTimeout(() => orb.removeAttribute("data-blink"), 140);
-      scheduleBlink();
-    }, between(2500, 4000));
+  /** A random place in the band around the edges, away from the pointer and from here. */
+  const wander = () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    for (let i = 0; i < 12; i++) {
+      const side = Math.random() < 0.5;
+      const x = inX(side ? (Math.random() < 0.5 ? between(0, 0.1) : between(0.82, 1)) * w : between(0.08, 0.86) * w);
+      const y = inY(side ? between(0.12, 0.85) * h : (Math.random() < 0.3 ? between(0.1, 0.16) : between(0.72, 0.88)) * h);
+      const farFromPointer = !pointer || Math.hypot(x + size / 2 - pointer.x, y + size / 2 - pointer.y) > size * 2.5;
+      if (farFromPointer && Math.hypot(x - X.at, y - Y.at) > size * 2.5) {
+        X.goal = x;
+        Y.goal = y;
+        return;
+      }
+    }
   };
 
   const hush = () => {
+    if (!speaking) return;
     speaking = false;
     orb.removeAttribute("data-say");
-    window.clearTimeout(silence);
-    scheduleRoam();
+    moveAt = time + between(1, 2.5);
   };
 
   const say = (el: Element) => {
-    const key = el.getAttribute("data-agent");
-    const line = key ? lineFor(key) : "";
-    if (!line || !bubble) return;
-    const at = pointer ?? pos;
-    travel({ x: at.x - size * 0.2, y: at.y - size * 0.8 }); // settles just above and right of the pointer
+    const line = lineFor(el.getAttribute("data-agent") ?? "");
+    if (!line) return;
+    // Glide to a stop instead of carrying the bubble across the page.
+    X.goal = inX(X.at + X.v * 0.35);
+    Y.goal = inY(Y.at + Y.v * 0.35);
     bubble.textContent = line;
-    const room = bubble.offsetWidth + size * 0.12;
-    const right = window.innerWidth - (pos.x + size);
-    orb.toggleAttribute("data-left", right < room && pos.x > right);
-    orb.removeAttribute("data-beat");
-    void orb.offsetWidth; // read the layout so the heart animation starts again
-    orb.setAttribute("data-beat", "");
+    orb.toggleAttribute("data-left", X.goal + size / 2 > window.innerWidth / 2);
     orb.setAttribute("data-say", "");
     speaking = true;
-    cancel(roam, silence);
-    silence = window.setTimeout(hush, SAY_MS);
+    quietAt = time + SAY_S;
+  };
+
+  const frame = (_: number, deltaMs: number) => {
+    const dt = Math.min(deltaMs / 1000, 0.05); // a tab that was asleep picks up where it left off
+    time += dt;
+
+    if (speaking && time > quietAt) hush();
+    if (!still && !speaking && time > moveAt) {
+      wander();
+      moveAt = time + between(...DWELL_S) + 2;
+    }
+    ax.step(dt);
+    ay.step(dt);
+    const cx = X.at + size / 2;
+    const cy = Y.at + size / 2;
+    const speed = Math.hypot(X.v, Y.v);
+    const pace = Math.min(speed / FULL_SPEED, 1);
+
+    // Hover: two slow waves that never line up, so the bob does not look like a loop.
+    const bob = still ? 0 : Math.sin(time * 1.57) * 7 + Math.sin(time * 0.83 + 1) * 3;
+    const sway = still ? 0 : Math.sin(time * 1.02 + 2) * 3.5;
+    const tilt = (still ? 0 : Math.sin(time * 1.02 + 0.6) * 3) + clamp(X.v / 60, -9, 9);
+
+    puffV += (-170 * puff - 13 * puffV) * dt;
+    puff += puffV * dt;
+    const stretch = pace * 0.09 * (speed > 1 ? (X.v * X.v - Y.v * Y.v) / (speed * speed) : 0);
+
+    orb.style.transform = `translate3d(${X.at.toFixed(2)}px, ${Y.at.toFixed(2)}px, 0)`;
+    float.style.transform = `translate3d(${sway.toFixed(2)}px, ${bob.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${(1 + stretch + puff).toFixed(4)}, ${(1 - stretch + puff * 0.7).toFixed(4)})`;
+    // Higher up, the shadow spreads and fades. Over dark sheets there is nothing for it to fall on.
+    const low = (bob + 10) / 20;
+    shadow.style.transform = `translate3d(${(sway * 0.4).toFixed(2)}px, 0, 0) scale(${(1.12 - low * 0.3).toFixed(3)})`;
+    shadow.style.opacity = ((0.45 + low * 0.45) * (1 - dark * 0.8) * (1 - pace * 0.35)).toFixed(3);
+
+    // Eyes: on the pointer; with none, the way it is going.
+    const gx = pointer ? pointer.x - cx : X.v;
+    const gy = pointer ? pointer.y - cy : Y.v;
+    const reach = Math.hypot(gx, gy);
+    const pull = reach > 1 ? (Math.min(reach / (pointer ? size : 200), 1) * size * 0.1) / reach : 0;
+    lookX += (gx * pull - lookX) * ease(dt, 0.09);
+    lookY += (gy * pull - lookY) * ease(dt, 0.09);
+    if (!still && time > blinkAt + 0.16) blinkAt = time + between(2.5, 4.5);
+    const shut = time > blinkAt ? Math.sin((Math.PI * (time - blinkAt)) / 0.16) : 0;
+    eyes.style.transform = `translate3d(${lookX.toFixed(2)}px, ${lookY.toFixed(2)}px, 0) scaleY(${(1 - Math.max(0, shut) * 0.9).toFixed(3)})`;
+
+    if (!glass) return;
+    if (time > toneAt) {
+      toneAt = time + 0.2;
+      darkGoal = darknessAt(cx, cy);
+    }
+    dark += (darkGoal - dark) * ease(dt, 0.35);
+    energy += (pace - energy) * ease(dt, pace > energy ? 0.25 : 0.7);
+    if (!still) phase += (0.16 + pace * 1.5) * dt;
+    glass.draw({ x: (cx / window.innerWidth) * 2 - 1, y: 1 - (cy / window.innerHeight) * 2, energy, phase, dark });
   };
 
   const onMove = (e: PointerEvent) => {
     pointer = { x: e.clientX, y: e.clientY };
     cursor.setAttribute("data-on", "");
     html.classList.add("agent-cursor"); // the custom cursor is on screen from here, so the native one can go
-    cursor.style.transform = `translate3d(${e.clientX - 2}px, ${e.clientY - 1}px, 0)`;
-    const dx = e.clientX - (pos.x + size / 2);
-    const dy = e.clientY - (pos.y + size / 2);
-    const dist = Math.hypot(dx, dy) || 1;
-    orb.style.setProperty("--look-x", `${((dx / dist) * look).toFixed(1)}px`);
-    orb.style.setProperty("--look-y", `${((dy / dist) * look).toFixed(1)}px`);
+    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
 
     const el = e.target instanceof Element ? e.target.closest("[data-agent]") : null;
     const moved = !rest || Math.hypot(e.clientX - rest.x, e.clientY - rest.y) > HOLD_PX;
     if (el === target && !moved) return;
+    if (el !== target) hush();
     target = el;
     rest = pointer;
     window.clearTimeout(hold);
-    if (el) hold = window.setTimeout(() => say(el), HOLD_MS);
-    else if (speaking) hush();
+    if (el && !speaking) hold = window.setTimeout(() => say(el), HOLD_MS);
   };
 
   const onLeave = (e: PointerEvent) => {
     if (e.relatedTarget) return; // still inside the document
-    pointer = null;
-    rest = null;
-    target = null;
+    pointer = rest = target = null;
     window.clearTimeout(hold);
     cursor.removeAttribute("data-on");
     cursor.removeAttribute("data-down");
-    orb.style.setProperty("--look-y", "0px");
-    if (speaking) hush();
+    hush();
   };
 
   const onDown = () => cursor.setAttribute("data-down", "");
   const onUp = () => cursor.removeAttribute("data-down");
+
+  const onClick = (e: MouseEvent) => {
+    // detail 0: a key press on a button or link, which has no place on screen. An open dialog covers the orb.
+    if (e.detail === 0 || (e.target instanceof Element && e.target.closest("dialog"))) return;
+    const from = { x: X.at + size / 2, y: Y.at + size / 2 };
+    hearts.throw(from, { x: e.clientX, y: e.clientY });
+    if (still) return;
+    puffV += 2.2;
+    const dist = Math.hypot(e.clientX - from.x, e.clientY - from.y) || 1;
+    X.v -= ((e.clientX - from.x) / dist) * 70; // a light recoil
+    Y.v -= ((e.clientY - from.y) / dist) * 70;
+  };
 
   // A modal dialog sits in the top layer, above the cursor: hand the pointer back to the browser while it is open.
   const onToggle = (e: Event) => {
@@ -174,41 +265,35 @@ export function startAgent(orb: HTMLElement, cursor: HTMLElement, still: boolean
   };
 
   const onResize = () => {
-    pos = inside(pos);
-    orb.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+    ax.jump(inX(X.at));
+    ay.jump(inY(Y.at));
+    glass?.resize(size); // the window may have moved to a screen with another pixel ratio
   };
 
-  const onVisibility = () => {
-    if (document.hidden) cancel(roam, blink);
-    else {
-      scheduleRoam();
-      scheduleBlink();
-    }
-  };
-
-  travel({ x: window.innerWidth * 0.74, y: window.innerHeight * 0.7 });
+  gsap.ticker.add(frame);
   orb.setAttribute("data-on", "");
-  scheduleRoam();
-  scheduleBlink();
   window.addEventListener("resize", onResize);
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerout", onLeave);
   window.addEventListener("pointerdown", onDown);
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onUp);
+  window.addEventListener("click", onClick, true);
   document.addEventListener("toggle", onToggle, true);
-  document.addEventListener("visibilitychange", onVisibility);
 
   return () => {
+    gsap.ticker.remove(frame);
+    window.removeEventListener("resize", onResize);
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerout", onLeave);
     window.removeEventListener("pointerdown", onDown);
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onUp);
-    window.removeEventListener("resize", onResize);
+    window.removeEventListener("click", onClick, true);
     document.removeEventListener("toggle", onToggle, true);
-    document.removeEventListener("visibilitychange", onVisibility);
-    cancel(hold, silence, roam, blink, squash);
+    window.clearTimeout(hold);
+    hearts.clear();
+    glass?.dispose();
     html.classList.remove("agent-cursor");
   };
 }

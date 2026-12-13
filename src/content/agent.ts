@@ -9,11 +9,7 @@ export const AGENT_LINES: Record<string, readonly string[]> = {
   "nav-email": ["The fastest way to reach him.", "One click and you're writing."],
   portrait: ["That's Nitin, drawn in 0s and 1s.", "Self-portrait, in binary.", "He drew himself in code."],
   "about-h": ["Making images since childhood. Still counting.", "It started with sketchbooks."],
-  email: [
-    "Contact Nitin Khatri at this email if you want to work with him.",
-    "Write to Nitin. He reads everything.",
-    "This inbox is open for work.",
-  ],
+  email: ["This goes straight to Nitin.", "Write to Nitin. He reads everything."],
   copy: ["One tap and the address is yours.", "Copy it. Paste it. Say hello."],
   linkedin: ["The formal side of Nitin.", "Say hello on LinkedIn."],
   "contact-h": ["Let's make the next one. That means you.", "The last sheet. The first hello."],

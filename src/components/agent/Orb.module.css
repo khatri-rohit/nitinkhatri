@@ -1,50 +1,31 @@
-/* The orb agent, sized from the reference: four lines of body text across; eyes 11% by 22% of that. */
-.orb {
-  --size: calc(4 * var(--fs-body) * 1.5);
-  --look-x: 0px;
-  --look-y: 0px;
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 60;
-  width: var(--size);
-  height: var(--size);
-  pointer-events: none;
-  opacity: 0;
-  transition: transform 650ms cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.4s ease;
-  will-change: transform;
-}
+/* The orb agent. controller.ts writes every transform here, once per frame; CSS only draws.
+   .orb is placed on the page, .float hovers inside it, .shadow stays on the "ground" below. */
+.orb { --size: 88px; position: fixed; left: 0; top: 0; z-index: 60; width: var(--size); height: var(--size); pointer-events: none; opacity: 0; transition: opacity 0.6s ease; will-change: transform; }
 .orb[data-on] { opacity: 1; }
 
-.bob { position: absolute; inset: 0; animation: bob 1.8s ease-in-out infinite; }
-@keyframes bob { 50% { translate: 0 -2px; } }
+.shadow { position: absolute; left: 14%; top: 122%; width: 72%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, rgb(120 44 12 / 0.5), rgb(160 62 20 / 0.2) 55%, transparent); will-change: transform, opacity; }
 
-.ball { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffe07a 0%, #ff8a3d 52%, #e5363a 100%); box-shadow: inset 0 calc(var(--size) * -0.05) calc(var(--size) * 0.14) #ffe9a0, 0 0 calc(var(--size) * 0.45) calc(var(--size) * 0.1) rgb(255 138 61 / 0.45); }
-.ball[data-travel] { animation: squash 650ms cubic-bezier(0.34, 1.3, 0.64, 1); }
-@keyframes squash { 35% { scale: 1.08 0.94; } }
+.float { position: absolute; inset: 0; will-change: transform; }
 
-.spot { position: absolute; left: 24%; top: 17%; width: 18%; height: 18%; border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgb(255 255 255 / 0.75) 35%, rgb(255 255 255 / 0) 70%); }
+/* The gradient is the fallback body: the canvas (orb-shader.ts) paints over it once WebGL runs. */
+.ball { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff3c4 0%, #ffc27a 18%, #fb8a3c 58%, #e8501e 100%); }
+.ball[data-gl] { background: none; }
+.ball canvas { display: none; width: 100%; height: 100%; }
+.ball[data-gl] canvas { display: block; }
 
-.eyes { position: absolute; left: 50%; top: 50%; display: flex; gap: calc(var(--size) * 0.094); transform: translate(calc(-50% + var(--look-x)), calc(-50% + var(--look-y))); transition: transform 0.14s ease-out; }
-.eye { width: calc(var(--size) * 0.11); height: calc(var(--size) * 0.22); border-radius: 999px; background: #fff; transition: transform 0.07s linear; }
-.orb[data-blink] .eye { transform: scaleY(0.12); }
+.eyes { position: absolute; left: 50%; top: 50%; display: flex; gap: calc(var(--size) * 0.094); margin: calc(var(--size) * -0.11) 0 0 calc(var(--size) * -0.157); filter: drop-shadow(0 1px 2px rgb(150 40 10 / 0.45)); }
+.eye { width: calc(var(--size) * 0.11); height: calc(var(--size) * 0.22); border-radius: 999px; background: #fff; }
 
-.bubble { position: absolute; left: calc(100% + var(--size) * 0.12); top: 50%; translate: 0 -50%; padding: 0.5em 1em; border-radius: 999px; background: #1d1d1f; color: #fff; font: 500 calc(var(--size) * 0.15) / 1.2 var(--f-text); white-space: nowrap; opacity: 0; scale: 0.6; transition: opacity 0.18s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.orb[data-left] .bubble { left: auto; right: calc(100% + var(--size) * 0.12); }
+.bubble { position: absolute; left: calc(100% + var(--size) * 0.12); top: 50%; translate: 0 -50%; padding: 0.5em 1em; border-radius: 999px; background: #1d1d1f; color: #fff; font: 500 14px / 1.2 var(--f-text); white-space: nowrap; opacity: 0; scale: 0.6; transform-origin: 0 50%; transition: opacity 0.18s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.orb[data-left] .bubble { left: auto; right: calc(100% + var(--size) * 0.12); transform-origin: 100% 50%; }
 .orb[data-say] .bubble { opacity: 1; scale: 1; }
 
-.heart { position: absolute; left: 50%; top: -16%; width: 16%; translate: -50% 0; opacity: 0; }
-.heart svg { display: block; width: 100%; height: auto; fill: #ff8495; filter: drop-shadow(0 1px 2px rgb(229 54 58 / 0.35)); }
-.orb[data-beat] .heart { animation: heart 1.4s ease-out; }
-@keyframes heart {
-  0% { opacity: 0; translate: -50% 6px; scale: 0.6; }
-  25% { opacity: 1; scale: 1.1; }
-  60% { opacity: 1; }
-  100% { opacity: 0; translate: -50% -22px; scale: 1; }
-}
+/* Hearts fly under the orb, so they come out from behind it. */
+.hearts { position: fixed; inset: 0; z-index: 59; overflow: hidden; pointer-events: none; }
+.hearts svg { position: absolute; left: -13px; top: -12px; width: 26px; height: 24px; opacity: 0; will-change: transform, opacity; }
+.hearts path { fill: #ff5a5f; }
+.hearts path + path { fill: none; stroke: #ffd0c4; stroke-width: 1.8; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb, .eyes, .bubble { transition: none; }
-  .bob, .heart { animation: none; }
-  .ball[data-travel] { animation: none; }
+  .orb, .bubble { transition: none; }
 }

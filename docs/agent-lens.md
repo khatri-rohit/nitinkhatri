@@ -10,8 +10,8 @@ Decision (v2 decision log, agent): v1 ships the opaque orb only. The lens is the
 
 ## Build path
 
-1. **State.** Add a `data-lens` attribute on the orb (`.orb` in `src/components/agent/Orb.module.css`). `agent.ts` sets it when the orb's centre is over an element with `data-agent-lens` (text blocks: the lede paragraphs, the contact heading, work titles). Test with `document.elementFromPoint` on the orb centre, throttled to one check per travel end.
-2. **Look.** In `Orb.module.css`, under `.orb[data-lens]`: `.ball` opacity 0.35, background shifted to pink-orange (`#ff9a8a` to `#e5363a`), box-shadow glow reduced. `.eye` and `.spot` stay opaque.
+1. **State.** Add a `data-lens` attribute on the orb (`.orb` in `src/components/agent/Orb.module.css`). `controller.ts` sets it when the orb's centre is over an element with `data-agent-lens` (text blocks: the lede paragraphs, the contact heading, work titles). Test with `document.elementFromPoint` on the orb centre, throttled to one check per travel end.
+2. **Look.** The body is drawn by `src/components/agent/orb-shader.ts`. Add a `uLens` uniform that eases to 1 and lowers the body's alpha to about 0.35, keeping the rim and the gloss. The eyes are separate elements and stay opaque.
 3. **The magnified text.** Two options, in order of preference:
    - **Option A, backdrop-filter (no DOM copy).** Give `.ball` `backdrop-filter: blur(0) saturate(1.2)` plus a second layer with `backdrop-filter: url(#lens)` and an SVG `feDisplacementMap` that bulges the backdrop. One SVG filter in the layout. Cost: the filter is GPU-heavy on large areas; Safari support for `url()` in `backdrop-filter` is weak. Test both before choosing.
    - **Option B, cloned text.** A fixed `<div>` clipped to the orb circle (`clip-path: circle()`), holding a copy of the text block's inner HTML, scaled 1.6x and translated so the orb centre lines up with the pointer. Update the copy on each travel end. Cost: a DOM copy per text block; images and canvas are not copied.

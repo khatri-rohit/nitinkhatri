@@ -108,6 +108,8 @@ export type Project = {
 
 /** Selected work: each project opens its own place on the work page. */
 export const PROJECTS: Project[] = [
+  { slug: "cgi-ads", title: "CGI ads in real locations", client: "German TMT × FYNXT × Om Yash Projects", year: "", d: ["3D & CGI", "Campaign"], at: "cgi-ads", cover: WORK["cgi-ads"][0] },
+  { slug: "product-3d", title: "3D product films & logo reveals", client: "Malhaar", year: "", d: ["3D & CGI"], at: "product-3d", cover: WORK["product-3d"][0] },
   { slug: "fynxt-explainers", title: "Product explainers & ads", client: "FYNXT", year: "2025", d: ["Motion", "Campaign"], at: "explainers", cover: WORK.explainers[0] },
   { slug: "fynxt-expo", title: "Expo booths & announcements", client: "FYNXT", year: "2026", d: ["Exhibition"], at: "booths", cover: WORK.booths[0] },
   { slug: "vision11-campaign", title: "Match-day feeds & app campaign", client: "Vision11", year: "2023", d: ["Social", "Campaign"], at: "matchday", cover: WORK.matchday[0] },

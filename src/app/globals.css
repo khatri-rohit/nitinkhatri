@@ -90,7 +90,8 @@ main:focus { outline: none; }
    Every section is one full screen of paper. On desktop a sheet pins at its bottom edge while the next
    slides up over it; the covered sheet eases back (scale .955, up 2vh) under a 22% ink shade, scrubbed
    to the scroll and smoothed by Lenis. Tall sheets scroll normally first, then pin. Driven by lib/sheets. */
-.sheet { position: relative; min-height: 100svh; background: var(--paper); }
+/* --hold: the pause before this sheet rises, set by lib/sheets while the pins are on */
+.sheet { position: relative; margin-top: var(--hold, 0px); min-height: 100svh; background: var(--paper); }
 .sheet + .sheet { box-shadow: 0 -1px 0 var(--rule), 0 -24px 60px -30px var(--shadow); }
 .sheet__body { position: relative; min-height: 100svh; display: flex; flex-direction: column; padding: 84px var(--g) var(--gap-lg); transform-origin: 50% 0%; }
 .sheet-shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; z-index: 20; }

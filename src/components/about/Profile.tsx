@@ -30,7 +30,7 @@ export function Profile() {
                 <h1 id="about-h" data-agent="about-h">
                     Making images since <em>childhood.</em>
                 </h1>
-                <div>
+                <div className={s.copy}>
                     <p className={s.lede}>
                         Nitin Khatri is a graphic and motion designer from
                         India. Social, print, brand, campaign, motion, 3D and

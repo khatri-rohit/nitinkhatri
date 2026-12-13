@@ -22,7 +22,7 @@ export function PageShell({
   children: ReactNode;
 }) {
   return (
-    <SheetsProvider>
+    <SheetsProvider hold={page !== "work"}>
       <a className="skip" href={skipTo}>
         {skipLabel}
       </a>

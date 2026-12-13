@@ -102,6 +102,7 @@ The **Studio (Alone FX)** sheet is commented out and stays out. Alone FX is stil
   - The covered sheet's body eases to `scale .955`, `y -2vh`, and its shade to `opacity .22` (ink), with `scrub: 0.6`.
   - Transform origin sits at the last visible screen of a tall sheet.
   - **One timeline owns both the pin and the scrub.** Separate scrub triggers on a pinned element fire one pin-length late; this was a bug in `d.js` and is fixed in v1/v2.
+- **The hold (2026-12-14):** on Home and About, a sheet that fits one screen stands still for 0.35 screens of scroll after it lands, then the next one rises with the same motion. `HOLD` in `src/lib/sheets.tsx` is the one number to tune. Not on Work: its sheets are long and hold by themselves.
 - **Re-measure** after images and fonts load. Call `refresh()` after list/grid changes and filters. Rebuild pins when Work swaps whole sheets (`rebuild()`).
 - **Anchor links** scroll via Lenis to the pin-spacer position (`docY()` measures through `.pin-spacer`).
 - **Phones and `prefers-reduced-motion`:** sheets simply stack, with no pins and no Lenis. The archive strips and reel crossfades stop.

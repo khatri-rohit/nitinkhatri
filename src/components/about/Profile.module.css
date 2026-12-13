@@ -4,15 +4,23 @@
 .portrait { position: relative; min-height: 0; }
 .portrait figcaption { position: absolute; left: 0; top: calc(100% + 14px); color: var(--soft); }
 /* title, then copy, one gap apart; the stats hold the foot, level with the portrait */
-.text { display: flex; flex-direction: column; gap: var(--gap-lg); }
+.text { --title: calc(min(9.6vw, 14.4vh) * var(--poster-k)); display: flex; flex-direction: column; gap: var(--gap-lg); }
 /* page title: the same poster voice as the home and work titles */
-.text h1 { font: var(--poster-w) calc(min(9.6vw, 14.4vh) * var(--poster-k))/calc(.84 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
+.text h1 { font: var(--poster-w) var(--title)/calc(.84 * var(--poster-lh)) var(--f-poster); font-stretch: var(--poster-stretch); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
 .text h1 em { font-style: normal; color: var(--ac); }
 .lede { font: 400 var(--fs-lede)/1.38 var(--f-text); letter-spacing: -.01em; max-width: 44ch; }
 .lede + .lede { color: var(--soft); font-size: var(--fs-body); line-height: 1.5; max-width: 58ch; margin-top: var(--gap); }
 .stats { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
 .stats div { padding: 12px 12px 0 0; }
 .stats b { display: block; font: 900 min(4.2vw, 6.6vh)/1 var(--f-head); letter-spacing: -.03em; }
+
+/* desktop: "childhood." always has its own line, and the copy is set flush to its right edge. 4.42 is that
+   word's width in the poster face, in ems, so the two edges move together at every size. */
+@media (min-width: 861px) {
+  .text h1 em { display: block; }
+  .copy { max-width: calc(var(--title) * 4.42); }
+  .copy .lede { max-width: none; text-align: justify; }
+}
 
 @media (max-width: 860px) {
   .maker :global(.sheet__body) { grid-template-columns: 1fr; }

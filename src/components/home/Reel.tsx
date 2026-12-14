@@ -1,70 +1,52 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plate } from "@/components/plate/Plate";
 import { Sheet } from "@/components/sheet/Sheet";
-import { SHOWREEL as PROJECTS } from "@/content/site";
 import { useReducedMotion } from "@/lib/hooks";
 import s from "./Reel.module.css";
 
-const SHOT = 3200; // ms per project
+const VIDEO = "/NK_Hero_Trailer_v01.mp4"; // the original file, for review: compress before it goes live
+
+const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 
 /**
- * 1 · Reel. A full-bleed showreel stand-in: one plate per selected project, crossfading with a slow
- * push-in. Bottom right: timecode, the now-playing title and client, a pause circle and "Showreel
- * 2026"; the orange progress bar runs along the bottom. Reduced motion holds the first frame.
+ * 1 · Reel. The showreel film, full bleed, muted and looping. Bottom right: timecode, a pause circle and
+ * "Showreel 2026"; the orange progress bar runs along the bottom. Reduced motion holds the first frame
+ * until the visitor presses play.
  */
 export function Reel() {
   const reduce = useReducedMotion();
-  const [paused, setPaused] = useState(false);
-  const [shot, setShot] = useState(0);
-  const [reach, setReach] = useState(1); // frames up to here exist: each is added one shot early, so its pictures don't slow the first load
-  const playing = !paused && !reduce;
-  const playingRef = useRef(playing);
+  const [choice, setChoice] = useState<boolean | null>(null); // the visitor's own play / pause, once made
+  const playing = choice ?? !reduce;
+  const videoRef = useRef<HTMLVideoElement>(null);
   const tcRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    playingRef.current = playing;
-  }, [playing]);
-
-  useEffect(() => {
-    let elapsed = 0;
-    let last = performance.now();
-    let current = 0;
+    const video = videoRef.current;
+    if (!video || !playing) return;
+    video.muted = true; // browsers only autoplay silent video, and the server HTML can lack the attribute
+    video.play().catch((e: DOMException) => {
+      if (e.name === "NotAllowedError") setChoice(false); // e.g. low power mode: show the play button
+    });
     let frame = 0;
-    const total = SHOT * PROJECTS.length;
-    const tick = (now: number) => {
-      if (playingRef.current) {
-        elapsed += Math.max(0, now - last);
-        const n = Math.floor(elapsed / SHOT) % PROJECTS.length;
-        if (n !== current) {
-          current = n;
-          setShot(n);
-          setReach((r) => Math.max(r, n + 1));
-        }
-        const sec = (elapsed % total) / 1000;
-        if (tcRef.current)
-          tcRef.current.textContent = `00:${String(Math.floor(sec)).padStart(2, "0")}:${String(Math.floor((sec % 1) * 25)).padStart(2, "0")}`;
-        if (barRef.current) barRef.current.style.transform = `scaleX(${(elapsed % total) / total})`;
-      }
-      last = now;
+    const tick = () => {
+      const { currentTime: sec, duration } = video;
+      if (tcRef.current) tcRef.current.textContent = `00:${two(sec)}:${two((sec % 1) * 25)}`;
+      if (barRef.current && duration) barRef.current.style.transform = `scaleX(${sec / duration})`;
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  const now = PROJECTS[shot];
+    return () => {
+      cancelAnimationFrame(frame);
+      video.pause();
+    };
+  }, [playing]);
 
   return (
     <Sheet className={`s-reel ${s.reel}`} z={1} label="Showreel">
       <div className={s.frames}>
-        {PROJECTS.map((p, i) => (
-          <div key={p.slug} className={i === shot ? s.on : undefined}>
-            {i <= reach && <Plate art={p.art} c={p.c} sizes="100vw" />}
-          </div>
-        ))}
+        <video ref={videoRef} src={VIDEO} preload="auto" muted loop playsInline aria-hidden="true" />
       </div>
       <div className={s.title}>
         <div>
@@ -79,15 +61,11 @@ export function Reel() {
           <span className="mono" ref={tcRef}>
             00:00:00
           </span>
-          <div>
-            <b>{now.title}</b>
-            <span className={`mono ${s.dim}`}>{now.client}</span>
-          </div>
           <div className={s.ctrl}>
             <button
               type="button"
               aria-label={playing ? "Pause showreel" : "Play showreel"}
-              onClick={() => setPaused(playing)}
+              onClick={() => setChoice(!playing)}
             >
               {playing ? "❚❚" : "▶"}
             </button>

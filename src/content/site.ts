@@ -1,7 +1,7 @@
 /**
  * Site content, ported from the locked v2 prototype (public/prototypes/v2/shared.js and the data
- * inline in index.html, about.html and work.html). The work itself is real and lives in content/work.ts;
- * the hero showreel is still a placeholder until its video arrives. Never invent facts here.
+ * inline in index.html, about.html and work.html). The work itself is real and lives in content/work.ts.
+ * Never invent facts here.
  */
 
 import { WORK, type Piece } from "./work";
@@ -123,6 +123,9 @@ export const PROJECTS: Project[] = [
   { slug: "bigwater", title: "Clean-water campaign", client: "BigWaterProtocol", year: "", d: ["Campaign", "Social"], at: "bigwater-feed", cover: WORK["bigwater-feed"][3] },
   { slug: "colorcaratiers", title: "Jewellery feed", client: "ColorCaratiers", year: "", d: ["Social"], at: "jewellery", cover: WORK.jewellery[1] },
 ];
+
+/** The hero showreel film (1080p, no sound; the original is NK_Hero_Trailer_v01.mp4 in public/assets-src). */
+export const SHOWREEL_VIDEO = "/work/hero-reel-368527.mp4";
 
 /** The hero showreel's stand-in frames: placeholders until the real reel video arrives. Leave as is. */
 export const SHOWREEL: { slug: string; title: string; client: string; art: ArtKind; c: Palette }[] = [

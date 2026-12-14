@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Sheet } from "@/components/sheet/Sheet";
 import { useReducedMotion } from "@/lib/hooks";
+import { SHOWREEL_VIDEO } from "@/content/site";
 import s from "./Reel.module.css";
-
-const VIDEO = "/work/hero-reel-368527.mp4"; // 1080p, no sound; the original is NK_Hero_Trailer_v01.mp4 in public/assets-src
 
 const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 
@@ -46,7 +45,7 @@ export function Reel() {
   return (
     <Sheet className={`s-reel ${s.reel}`} z={1} label="Showreel">
       <div className={s.frames}>
-        <video ref={videoRef} src={VIDEO} preload="auto" muted loop playsInline aria-hidden="true" />
+        <video ref={videoRef} src={SHOWREEL_VIDEO} preload="auto" muted loop playsInline aria-hidden="true" />
       </div>
       <div className={s.title}>
         <div>

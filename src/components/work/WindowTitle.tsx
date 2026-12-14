@@ -1,39 +1,39 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { Media } from "@/components/media/Media";
-import { STILL_RUN, type Format, type Piece } from "@/content/site";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useReducedMotion } from "@/lib/hooks";
+import { REDUCED_MOTION_QUERY } from "@/lib/intro";
+import { SHOWREEL_VIDEO } from "@/content/site";
 import s from "./WindowTitle.module.css";
-
-const TOP = STILL_RUN.filter((_, i) => i % 2 === 0).slice(0, 16);
-const BOTTOM = STILL_RUN.filter((_, i) => i % 2 === 1).slice(0, 16);
-
-/** One row of pieces, held twice so the -50% loop is seamless. */
-function Row({ items, rev }: { items: { p: Piece; c: Format }[]; rev?: boolean }) {
-  const all = [...items, ...items];
-  return (
-    <div className={rev ? `${s.row} ${s.rev}` : s.row}>
-      {all.map(({ p, c }, i) => (
-        <span key={i} style={{ aspectRatio: c.ratio }}>
-          <Media p={p} ratio={c.ratio} sizes="320px" />
-        </span>
-      ))}
-    </div>
-  );
-}
 
 /**
  * The Work cover's title as a window: "ALL WORK" in poster caps, set on one line as large as the
- * space allows, its letters cut out of the paper so two rows of real pieces drift past behind them
- * (opposite directions, never stopping). Outside the letters the page stays clean paper.
+ * space allows, its letters cut out of the paper so the hero showreel plays behind them, muted and
+ * looping. Outside the letters the page stays clean paper. Reduced motion holds the first frame.
  *
  * How the cut works: the heading is black type on white with `lighten`, so the work shows only where
  * the type is; a paper layer on top with `multiply` turns the white back into paper and gives the work
  * a faint printed warmth. The heading stays real text for readers and search.
  */
 export function WindowTitle({ id, children }: { id: string; children: string }) {
+  const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const h1 = useRef<HTMLHeadingElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    // The hook still reads false on its first run, so ask the browser directly before any play().
+    if (reduce || window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+      v.pause();
+      v.currentTime = 0; // hold the first frame
+      return;
+    }
+    v.muted = true; // browsers only autoplay silent video
+    // When the browser blocks autoplay, the first frame stays on show, as it does for reduced motion.
+    void v.play().catch(() => undefined);
+  }, [reduce]);
 
   // Fit to the width, capped by the height left on the sheet: one line, or a word per line when the
   // sheet is tall enough for that to set bigger.
@@ -62,10 +62,7 @@ export function WindowTitle({ id, children }: { id: string; children: string }) 
   return (
     <div ref={box} className={s.box}>
       <div className={s.window}>
-        <div className={s.reel} aria-hidden="true">
-          <Row items={TOP} />
-          <Row items={BOTTOM} rev />
-        </div>
+        <video ref={video} className={s.film} src={SHOWREEL_VIDEO} muted loop playsInline preload="auto" aria-hidden="true" />
         <h1 ref={h1} id={id} className={s.type}>
           {children.split(" ").map((w, i) => (
             <span key={i}>{(i ? " " : "") + w}</span>

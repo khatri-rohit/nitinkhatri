@@ -90,7 +90,7 @@ export function Loader() {
         </span>
       </div>
       <div className="intro__plate" aria-hidden="true">
-        <Image src="/assets/portrait-binary.webp" alt="" width={900} height={1110} preload sizes="(max-width: 860px) 40vw, 26vw" />
+        <Image src="/assets/portrait-binary.webp" alt="" width={900} height={1110} preload sizes="(max-width: 860px) 62vw, 26vw" />
         <Crosses />
       </div>
       <div className="intro__foot eyebrow" aria-hidden="true">

@@ -5,7 +5,7 @@ import { Sheet } from "@/components/sheet/Sheet";
 import { useReducedMotion } from "@/lib/hooks";
 import s from "./Reel.module.css";
 
-const VIDEO = "/NK_Hero_Trailer_v01.mp4"; // the original file, for review: compress before it goes live
+const VIDEO = "/work/hero-reel-368527.mp4"; // 1080p, no sound; the original is NK_Hero_Trailer_v01.mp4 in public/assets-src
 
 const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 

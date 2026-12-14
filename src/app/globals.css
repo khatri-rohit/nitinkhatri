@@ -243,10 +243,14 @@ html.lenis, html.lenis body { height: auto; }
 .intro__foot b { font-weight: 500; color: var(--ink); }
 .intro__skip { position: absolute; top: 18px; right: var(--g); }
 .intro__skip:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-@media (max-width: 860px) {
-  .intro__mark { font-size: 27vw; }
-  .intro__plate { top: 14%; translate: none; width: 40vw; }
+/* Upright phones and tablets: the portrait stands above the name, in flow so the two never overlap, and both
+   take the smaller of width and height so they clear the skip button and the counter. */
+@media (max-width: 860px) and (orientation: portrait) {
+  .intro__mark { font-size: min((100vw - 2 * var(--g)) / 2.7, 24svh); }
+  .intro__plate { position: relative; order: -1; align-self: flex-end; right: auto; top: auto; translate: none; width: min(62vw, 29svh); margin-bottom: 24px; }
 }
+/* Phones on their side keep the side-by-side layout, with the portrait held clear of the skip button. */
+@media (max-height: 480px) { .intro__plate { width: min(26vw, (100svh - 130px) * .81); } }
 @media (prefers-reduced-motion: reduce) { .intro, .intro-play .intro { display: none; } .intro-play body { overflow: visible; } }
 
 /* ================= Binary portrait: the plate drawn in 0s and 1s =================

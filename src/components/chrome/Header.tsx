@@ -77,7 +77,7 @@ export function Header({ page, reelSrc }: { page: PageKey; reelSrc: string }) {
                         page === "reel" ? undefined : () => warmReel(reelSrc)
                     }
                 >
-                    Reel
+                    Showreel
                 </Link>
                 <Link
                     href="/about"

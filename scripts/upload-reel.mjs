@@ -14,12 +14,15 @@ import { put } from "@vercel/blob";
 const FILE = "public/assets/Nitin_Khatri_Portfolio_Motion_v6.mp4";
 const PATH = "reel/Nitin_Khatri_Portfolio_Motion_v6.mp4";
 
-if (!process.env.BLOB_READ_WRITE_TOKEN) {
+const token = process.env.BLOB_READ_WRITE_TOKEN;
+if (!token) {
     console.error(
         "Missing BLOB_READ_WRITE_TOKEN. Run: vercel env pull .env.local --yes",
     );
     process.exit(1);
 }
+
+delete process.env.VERCEL_OIDC_TOKEN;
 if (!existsSync(FILE)) {
     console.error(`Missing ${FILE}`);
     process.exit(1);
@@ -32,6 +35,7 @@ console.log(
 
 const blob = await put(PATH, Readable.toWeb(createReadStream(FILE)), {
     access: "public",
+    token,
     multipart: true,
     addRandomSuffix: false,
     allowOverwrite: true,

@@ -1,0 +1,225 @@
+/* Screening room: the film is letterboxed on night. The title card holds until play; the HUD
+   takes over once the sitting has started. */
+.theatre :global(.sheet__body) {
+    padding: 0;
+    height: 100dvh;
+    min-height: 100svh;
+    background: var(--night);
+    color: var(--paper);
+    overflow: hidden;
+}
+.stage {
+    position: absolute;
+    inset: 0;
+    background: #000;
+}
+.film {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+.stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.42),
+        transparent 28%,
+        transparent 55%,
+        rgba(0, 0, 0, 0.82)
+    );
+    transition: opacity 0.5s var(--e);
+}
+.stage[data-live="true"]::after {
+    opacity: 0.45;
+}
+
+.card {
+    position: absolute;
+    left: var(--g);
+    right: var(--g);
+    bottom: calc(clamp(28px, 6vh, 64px) + env(safe-area-inset-bottom, 0px));
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 14px 24px;
+    transition:
+        opacity 0.45s var(--e),
+        translate 0.45s var(--e);
+}
+.card .kicker,
+.card h1,
+.card .lede {
+    grid-column: 1;
+}
+.play {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: end;
+}
+.stage[data-started="true"] .card {
+    opacity: 0;
+    translate: 0 12px;
+    pointer-events: none;
+}
+.kicker {
+    color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.theatre h1 {
+    font: var(--poster-w) min(18vw, 22vh)/0.8 var(--f-poster);
+    font-stretch: var(--poster-stretch);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+.lede {
+    max-width: 36ch;
+    font-size: var(--fs-lede);
+    line-height: 1.38;
+}
+.play {
+    width: 64px;
+    height: 64px;
+    margin-top: 8px;
+    border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+.play:hover {
+    border-color: var(--paper);
+    background: color-mix(in srgb, var(--paper) 8%, transparent);
+}
+.play:disabled {
+    opacity: 0.5;
+}
+
+.hud {
+    position: absolute;
+    left: var(--g);
+    right: var(--g);
+    bottom: calc(clamp(22px, 4vh, 40px) + env(safe-area-inset-bottom, 0px));
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 52px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--e);
+}
+.stage[data-live="true"] .hud,
+.stage[data-started="true"]:hover .hud,
+.stage[data-started="true"]:focus-within .hud {
+    opacity: 1;
+    pointer-events: auto;
+}
+.round {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+    display: grid;
+    place-items: center;
+}
+.round:hover,
+.round[aria-pressed="true"] {
+    border-color: var(--paper);
+}
+.scrub {
+    flex: 1;
+    min-width: 0;
+    height: 2px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: color-mix(in srgb, var(--paper) 22%, transparent);
+    accent-color: var(--ac);
+}
+.scrub::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ac);
+    border: 0;
+}
+.scrub::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ac);
+    border: 0;
+}
+.bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--ac);
+    z-index: 5;
+    transform: scaleX(0);
+    transform-origin: 0 0;
+}
+
+@media (max-width: 860px) {
+    .card {
+        grid-template-columns: 1fr;
+    }
+    .play {
+        grid-column: 1;
+        grid-row: auto;
+        width: 56px;
+        height: 56px;
+    }
+    .theatre h1 {
+        font-size: clamp(40px, 18vw, 72px);
+    }
+    .hud {
+        gap: 8px;
+        padding-left: 0;
+    }
+    .stage[data-started="true"] .hud {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (max-height: 500px) {
+    .theatre h1 {
+        font-size: min(12vw, 16vh);
+    }
+    .lede {
+        display: none;
+    }
+    .play {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (hover: none) {
+    .stage[data-started="true"] .hud {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .hud,
+    .stage::after {
+        transition: none;
+    }
+}

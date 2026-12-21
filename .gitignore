@@ -23,6 +23,8 @@
 # raw portfolio work from the Drive (review only, never committed)
 /public/assets-src/
 /assets-src/
+# Master reel is 287MB: GitHub and Vercel reject it. Serve locally; production uses REEL_VIDEO.
+/public/assets/Nitin_Khatri_Portfolio_Motion_v6.mp4
 
 # misc
 .DS_Store

@@ -1,0 +1,84 @@
+/* Light table: the CV sits as press proofs on a slightly warmer ground than the running head. */
+.folio :global(.sheet__body) {
+    gap: var(--gap-lg);
+    padding-bottom: var(--gap-lg);
+}
+.head {
+    display: grid;
+    justify-items: start;
+    gap: var(--gap);
+    max-width: 54ch;
+}
+.folio h1 {
+    font: var(--poster-w)
+        calc(min(9.2vw, 14vh) * var(--poster-k))/calc(0.84 * var(--poster-lh))
+        var(--f-poster);
+    font-stretch: var(--poster-stretch);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.folio h1 em {
+    font-style: normal;
+    color: var(--ac);
+}
+.lede {
+    font: 400 var(--fs-lede)/1.38 var(--f-text);
+    letter-spacing: -0.01em;
+}
+
+.table {
+    list-style: none;
+    display: grid;
+    gap: clamp(36px, 6vh, 72px);
+    margin: var(--gap-lg) calc(var(--g) * -1) 0;
+    padding: var(--gap-lg) var(--g) calc(var(--gap-lg) + 28px);
+    background: var(--paper-2);
+    border-top: 1px solid var(--rule);
+}
+.plate {
+    position: relative;
+    width: min(100%, 840px);
+    margin: 0 auto 28px;
+    background: #fff;
+    box-shadow: 0 28px 64px -36px var(--shadow);
+}
+.plate canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.slot {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+}
+.plate figcaption {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 12px);
+}
+.blank {
+    min-height: min(72vh, 640px);
+    display: grid;
+    place-items: center;
+    gap: var(--gap);
+    padding: var(--gap-lg);
+    background: var(--paper);
+}
+
+@media (max-width: 860px) {
+    .folio h1 {
+        font-size: calc(clamp(36px, 12vw, 64px) * var(--poster-k));
+    }
+    .table {
+        gap: 48px;
+        padding-bottom: 56px;
+    }
+}
+
+@media (min-width: 861px) {
+    .folio h1 em {
+        display: block;
+    }
+}

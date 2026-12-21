@@ -9,7 +9,14 @@ const TITLE = "Nitin Khatri | Graphic & motion designer";
 const DESCRIPTION =
     "Graphic and motion designer from India. Brand, campaign, motion and 3D for fintech, sport and travel.";
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000";
+
 export const metadata: Metadata = {
+    metadataBase: new URL(siteUrl),
     title: TITLE,
     description: DESCRIPTION,
     applicationName: "Nitin Khatri",

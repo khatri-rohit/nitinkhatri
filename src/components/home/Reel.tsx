@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Sheet } from "@/components/sheet/Sheet";
 import { useReducedMotion } from "@/lib/hooks";
@@ -69,6 +70,9 @@ export function Reel() {
               {playing ? "❚❚" : "▶"}
             </button>
             <span className="mono">Showreel 2026</span>
+            <Link className="mono" href="/reel" data-agent="nav-reel">
+              Full reel
+            </Link>
           </div>
         </div>
       </div>

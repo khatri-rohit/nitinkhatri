@@ -5,8 +5,12 @@
 export const AGENT_LINES: Record<string, readonly string[]> = {
   home: ["Nitin Khatri. Remember the name.", "Back to the start."],
   "nav-work": ["The work, all in one place.", "Go on, have a look."],
+  "nav-reel": ["The motion, with sound.", "Sixteen minutes. Sit down."],
   "nav-about": ["The person behind the pixels.", "Want to know who made this?"],
+  "nav-cv": ["The paper they keep.", "Eight plates. One file."],
   "nav-email": ["The fastest way to reach him.", "One click and you're writing."],
+  "reel-h": ["The motion, in one sitting.", "Sound on."],
+  "cv-h": ["The file they keep.", "Eight plates from the press."],
   portrait: ["That's Nitin, drawn in 0s and 1s.", "Self-portrait, in binary.", "He drew himself in code."],
   "about-h": ["Making images since childhood. Still counting.", "It started with sketchbooks."],
   email: ["This goes straight to Nitin.", "Write to Nitin. He reads everything."],

@@ -8,6 +8,8 @@
 .lede { max-width: 36ch; margin-top: 18px; font-size: var(--fs-lede); line-height: 1.38; }
 .now { text-align: right; display: grid; gap: 10px; justify-items: end; }
 .ctrl { display: flex; gap: 10px; align-items: center; }
+.ctrl a { border-bottom: 1px solid color-mix(in srgb, var(--paper) 45%, transparent); padding-bottom: 2px; }
+.ctrl a:hover { border-color: var(--paper); }
 .ctrl button { border: 1px solid rgba(242,239,230,.3); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
 .ctrl button:hover { border-color: var(--paper); }
 .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ac); z-index: 4; width: 100%; transform: scaleX(0); transform-origin: 0 0; }
